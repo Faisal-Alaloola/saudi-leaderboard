@@ -1,0 +1,22 @@
+name: Something is wrong or missing
+description: An organization, a city or a number that doesn't look right
+labels: [data]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Most cases can be fixed on GitHub itself: open "Get on the list" on the site and check your username there. The ranking updates once a day.
+        Issues are public. Please don't write anything about another person.
+  - type: input
+    id: what
+    attributes:
+      label: Organization or city
+      placeholder: "@your-company"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what did you expect?
+    validations:
+      required: true

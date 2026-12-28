@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg?3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?3">
+<link rel="manifest" href="site.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saudi Arabia GitHub Leaderboard</title>
+<!--slot description--><meta name="description" content="The organizations and cities in Saudi Arabia with the most GitHub contributions over the last 365 days, public and private. Updated every day.">
+<link rel="canonical" href="https://gh-leaderboard.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Saudi Arabia GitHub Leaderboard"><meta property="og:url" content="https://gh-leaderboard.com/">
+<meta property="og:title" content="Who’s shipping in Saudi Arabia"><meta property="og:description" content="The organizations and cities in Saudi Arabia with the most GitHub contributions over the last 365 days, public and private. Updated every day.">
+<meta property="og:image" content="https://gh-leaderboard.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Who’s shipping in Saudi Arabia: organizations and cities, ranked by GitHub contributions"><meta name="twitter:card" content="summary_large_image">
+<!--structured data--><!--/slot-->
+<style>
+body{margin:0}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/plex-latin-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/plex-latin-500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/plex-latin-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/plex-arabic-500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/plex-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+
+/* Neutral ink, green for the busiest month and for moving up. Dark only, on purpose. */
+:root{background:var(--ground);--ground:#0d0e11;--surface:#15171b;--raised:#23262c;--line:#24272d;--line-strong:#3a3f48;--edge:#757d89;--ink:#d9dce1;--strong:#fafbfc;--soft:#b3b9c3;--muted:#8f96a2;--bar:#6b7380;--peak:#5ba368;--accent-text:#7cc58a;--up:#5cba85;--down:#f08a7d;--focus:#5cba85;--wash:#181a1f;color-scheme:dark}
+
+.lb{container:lb/inline-size;min-height:100vh;background:var(--ground);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;text-align:start}
+.lb *,.lb *::before{box-sizing:border-box}
+.lb h1,.lb h2,.lb h3,.lb p,.lb ol,.lb dl,.lb dd{margin:0;padding:0}
+.lb ol{list-style:none}
+.lb h1,.lb h2,.lb h3,.say-fig{font-family:"Bricolage Grotesque","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:600;color:var(--strong)}
+.fig{font-weight:500;color:var(--strong)}
+.lb h1{font-size:34px;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.lb h2{font-size:28px;line-height:1.08;letter-spacing:-.01em}
+.lb h3{font-size:18px;line-height:1.17;letter-spacing:-.01em}
+.lb button,.lb input,.lb select{font:inherit;color:inherit;letter-spacing:inherit}
+.lb button{cursor:pointer;background:none;border:0;padding:0}
+.lb a{color:inherit;text-decoration:none}
+.lb a:hover{text-decoration:underline;text-underline-offset:3px}
+.lb :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.lb svg{flex:none;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1336px;margin:0 auto;padding:0 24px}
+.lede{font-size:18px;line-height:1.4;color:var(--soft);max-width:34rem;text-wrap:pretty}
+.small{font-size:14px;color:var(--soft)}
+.n{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:400;font-size:14px;letter-spacing:0;color:var(--soft)}
+
+/* Controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px!important;border-radius:10px;font-size:14px!important;font-weight:500!important;color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge);white-space:nowrap;transition:background .15s,transform .15s}
+.lb .btn:hover{background:var(--raised);text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn-round{width:44px;padding:0!important}
+.seg{display:inline-flex;gap:2px}
+.seg button{min-width:44px;min-height:44px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:500;color:var(--soft)}
+.seg button:hover{background:var(--raised);color:var(--strong)}
+.seg button[aria-pressed="true"]{background:var(--strong);color:var(--ground)}
+.mins{display:flex;align-items:center;gap:8px;min-width:0}
+.lb .pick{appearance:none;flex:0 1 auto;min-width:0;max-width:260px;padding-inline-end:38px!important;text-overflow:ellipsis;background:right 14px center/16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23808894'%3E%3Cpath d='M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z'/%3E%3C/svg%3E")}
+.lb .pick:hover{background-color:var(--raised)}.pick option{background:var(--ground);color:var(--ink)}
+.find{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 18px;border-radius:12px;background:var(--ground);box-shadow:inset 0 0 0 1.5px var(--strong);color:var(--soft)}
+.find:focus-within{box-shadow:inset 0 0 0 2.5px var(--focus)}
+.find input{flex:1 1 0;width:0;min-width:0;height:48px;background:none;border:0;outline:0!important;color:var(--strong);font-size:18px}
+.lb input::placeholder{color:var(--soft);opacity:1}
+
+/* Opening */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}
+.site,.site a{display:flex;align-items:center;gap:10px}.site{font-size:14px;line-height:1.25}.site span span{white-space:nowrap}.palm{width:34px;height:30px;flex:none}
+.nav,.tools{display:flex;gap:8px;align-items:center}
+.open{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 0 24px}
+.say,.seek{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:10px}
+.seek{gap:8px}
+.seek label{font-size:18px;line-height:1.17}
+.say .lede{font-size:16px}
+
+/* Table */
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px}
+.ctl{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 0 2px}.keys{margin-inline-start:auto}.ctl>.mins:first-child{flex:1 1 130px}.ctl>.mins:first-child .pick{flex:1}.ctl>.mins:first-child .small{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}.ctl .seg button{padding:0 8px;white-space:nowrap}.lb .ctl .pick{padding:0 32px 0 12px!important;background-position:right 10px center}
+.lb .seg button:disabled{color:var(--muted);opacity:.55;cursor:default;background:none}
+.lb .sort{min-height:32px;font-size:12px;color:var(--muted);text-align:inherit}.lb .sort:hover{color:var(--strong)}
+.tabs{display:flex;gap:16px;width:100%;border-bottom:1px solid var(--strong)}
+.tabs button{position:relative;min-height:56px;font-size:22px;letter-spacing:-.01em;line-height:56px;white-space:nowrap}
+.lb .tabs button{font-family:"Bricolage Grotesque","IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:18px;color:var(--soft)}.tabs .n{font-size:13px}
+.lb .tabs button:hover{color:var(--strong)}
+.lb .tabs button[aria-pressed="true"]{color:var(--strong)}
+.tabs button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--strong)}
+.lb table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.lb th,.lb td{padding:16px 0;text-align:start;vertical-align:top;border-bottom:1px solid var(--line);font-weight:400}
+.lb thead th{padding:14px 0 10px;font-size:12px;color:var(--muted)}
+.lb .num{text-align:end}
+.wide{display:none}
+.rk{width:50px}.tt{width:100px}
+.rk .fig{display:block;font-size:22px;line-height:28px}
+.tt .fig{display:block;font-size:20px;line-height:28px}
+.rk .long{font-size:13px}.lb .tt .fig.long{font-size:18px}.lead3 .rk .fig{font-size:28px}.lead3 .tt .fig{font-size:22px}
+.lb tbody tr:hover>*,.lb tr.is-on>*{background:var(--wash)}
+.lb tr.is-on:not(.det)>*{border-bottom-color:transparent}
+.who{display:flex;align-items:flex-start;gap:10px}
+.who>div{min-width:0}
+/* One tile size for all. Logos sit slightly enlarged in a rounded tile, so a logo's own rounded corners never show. */
+.av{position:relative;display:block;width:36px;height:36px;flex:none;overflow:hidden;border-radius:50%;background:var(--raised)}
+.av img{display:block;width:100%;height:100%;object-fit:cover}
+.av-o{border-radius:28%;background:#fff}.av-o img{transform:scale(1.05)}
+.av-o::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(128 136 148/.3)}
+.lb .nm{display:block;padding-inline-end:20px;text-align:start;font-weight:500;color:var(--strong);line-height:1.35;overflow-wrap:anywhere}
+.lb tbody tr:not(.det){cursor:pointer}
+.lb .chev{display:inline-block;vertical-align:-3px;margin-inline:4px -20px;color:var(--soft);transition:transform .2s}
+.nm[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.us{display:block;font-size:14px;line-height:1.45;color:var(--soft);overflow-wrap:anywhere}
+/* Crowns for the top 3 */
+.cr{position:relative;flex:none}.cr>svg{position:absolute;top:-13px;inset-inline-start:-10px;width:26px;transform:rotate(-20deg);pointer-events:none}
+.cr>.av:not(.av-o)+svg{top:-12px;inset-inline-start:-6px}
+.cr-1{--c:#ffc83d;--d:#d9921a}.cr-2{--c:#dfe4ea;--d:#98a3b0}.cr-3{--c:#dd935d;--d:#9f5b2e}
+.nt .av{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-inline-end:6px}
+.nt{overflow-wrap:anywhere;display:block;font-size:12px;line-height:1.5;color:var(--soft);margin-top:2px}
+.ch{display:inline-flex;align-items:center;gap:2px;font-size:14px;line-height:20px;color:var(--soft);white-space:nowrap}
+.ch-up{color:var(--up);font-weight:500}.ch-down{color:var(--down);font-weight:500}.ch-none{color:var(--muted)}
+.ch-new{font-size:12px;font-weight:500;color:var(--strong);padding:0 6px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--edge)}
+.spark{display:flex;align-items:flex-end;gap:2px;height:20px;width:80px;margin:6px 0 0 auto}
+.spark i{flex:1;min-width:0;background:var(--bar);border-radius:1px}
+.lb i.peak{background:var(--peak)}
+/* The current month, not finished yet */
+.lb i.now,.promo i.now{--c:var(--bar);background:repeating-linear-gradient(135deg,var(--c) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1px var(--c)}.lb i.peak.now,.promo i.peak.now{--c:var(--peak)}.lb .days{margin:10px 0 0}
+
+/* Open row */
+.lb tr.is-on>:first-child{box-shadow:-12px 0 0 var(--wash)}.lb tr.is-on>.tt{box-shadow:12px 0 0 var(--wash)}.lb .det>td.slim{box-shadow:-12px 0 0 var(--wash),12px 0 0 var(--wash)}
+.lb .det>td{padding:0 0 24px}
+.more{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:8px 0 0}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:14px}
+.col{display:grid;gap:6px;text-align:center}
+.col b{font-weight:400;font-size:11px;line-height:16px;color:var(--soft)}
+.col .val{display:none}
+mark{background:none;color:var(--accent-text)}
+/* Pointing at a month marks it in both charts */
+.cols:has(.is-at) .col:not(.is-at) .rod{opacity:.45}.col.is-at b{color:var(--strong)}.col .rod{transition:opacity .15s}
+/* A year of days */
+.cal{margin-top:24px}.cal-m{display:grid;margin:12px 0 4px;font-size:12px;line-height:16px;color:var(--soft);white-space:nowrap}.cal-m span{grid-row:1;min-width:0}.cal svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.cal .c0{fill:color-mix(in srgb,var(--edge) 20%,transparent)}.cal .c1{fill:color-mix(in srgb,var(--peak) 38%,var(--wash))}.cal .c2{fill:color-mix(in srgb,var(--peak) 68%,var(--wash))}.cal .c3{fill:var(--peak)}.cal .c4{fill:var(--accent-text)}.cal rect{fill:none;stroke:var(--strong);stroke-width:1.5}
+@container lb (max-width:759.9px){#reset:not([hidden])~.keys{display:none}}
+.rod{display:flex;align-items:flex-end;height:112px;border-bottom:1px solid var(--edge)}
+.rod i{flex:1;background:var(--bar);border-radius:2px 2px 0 0}
+.gap{display:grid;gap:20px;align-content:space-between}
+.gap dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px solid var(--line-strong)}
+.gap dt{font-size:14px;color:var(--soft)}.gap dd{font-size:20px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+/* A city's top 3 organizations, the first in the middle and highest */
+.pod ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-items:end}.pod li{grid-row:1;text-align:center}.pod li:nth-child(1){grid-column:2}.pod li:nth-child(2){grid-column:1}.pod li:nth-child(3){grid-column:3}
+.pod a{display:grid;justify-items:center;color:var(--strong);text-decoration:none;font-size:14px;line-height:20px}.pod a:hover bdi{text-decoration:underline}.pod bdi{max-width:100%;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod .av{width:40px;height:40px}.pod .small{line-height:18px}
+.pod b{display:block;width:100%;margin-top:8px;border-radius:6px 6px 0 0;background:var(--raised);font-size:18px;font-weight:600;line-height:28px}.pod li:nth-child(1) b{padding-bottom:32px;background:var(--peak);color:var(--ground)}.pod li:nth-child(2) b{padding-bottom:14px}
+.foot{display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 0 0}
+.goto{display:flex;align-items:center;gap:10px}.lb .goto input{width:112px;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--ground);color:var(--strong);box-shadow:inset 0 0 0 1px var(--edge);font-size:16px}
+.prev{display:flex;justify-content:center;padding:16px 0 4px}
+.lb tbody tr{scroll-margin-top:96px}.lb .nm{scroll-margin-top:80px}
+.wait{min-height:130vh}  /* keeps the end of the page in its place until the list is there */
+.empty{padding:72px 0;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+
+/* Badges */
+.bdg{position:relative;display:inline-block;width:var(--s);flex:none;line-height:0}
+.bdg img{display:block;width:100%;height:auto}
+.mx{position:absolute;right:-8%;bottom:-3%;padding:0 .4em;border-radius:99px;color:#14171c;font-weight:600;font-size:max(12px,calc(var(--s)*.17));line-height:1.35;box-shadow:0 0 0 2px #fff;letter-spacing:-.02em}
+.row{--s:30px;display:flex;align-items:center}
+.row .bdg+.bdg{margin-inline-start:-9px}
+.row.slim{margin-top:10px}
+.row .mo{font-size:14px;font-weight:500;color:var(--soft);margin-inline-start:10px;white-space:nowrap}
+.is-on .row{display:none}
+.bx{margin-top:28px;padding-top:24px;border-top:1px solid var(--line-strong)}
+.lb .bx-h{font-size:22px}.bx-p{margin-top:4px!important}
+.bx-g{display:grid;gap:28px;margin-top:20px}
+.card{order:-1}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 4px;margin:0 -4px}
+.lb .bs{--s:60px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 2px;border-radius:12px}
+.lb .bs:hover{background:var(--raised)}
+.lb .bs[aria-pressed="true"]{background:var(--ground);box-shadow:inset 0 0 0 2px var(--strong)}
+.bs .bdg{transition:transform .2s}.bs:hover .bdg{transform:rotate(-5deg) scale(1.05)}
+.bs-n{font-size:12px;line-height:1.25;font-weight:500;text-align:center;text-wrap:balance;overflow-wrap:break-word;max-width:100%}
+.lb h4{margin:0;font:600 24px/1.1 "Bricolage Grotesque","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.015em;color:var(--strong);text-wrap:balance}
+.card-a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.card .big{--s:116px}
+.card-l{font-size:17px;line-height:1.35;margin-top:8px!important;text-wrap:pretty}
+.card-r{margin-top:18px!important;font-size:14px;line-height:1.45;color:var(--soft);min-height:41px;text-wrap:pretty}
+.card dl{margin-top:14px}
+.card dl>div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line-strong)}
+.card dt{font-size:14px;color:var(--soft)}
+
+/* Badge list and share windows */
+.lb .btn-solid{background:var(--strong);color:var(--ground);box-shadow:none;padding:0 28px!important}.lb .btn-solid:hover{background:var(--ink)}
+.lb .tl{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--edge);flex:none}
+/* Rank by month, under the months it belongs to. Its sides reach half a gap further than the bars, so that each point stands under its bar. */
+.rl{position:relative;height:72px;margin:32px -3px 34px;touch-action:pan-y}.rl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.rl path{fill:none;stroke:var(--bar);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.rl i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--wash)}.lb .rl .peak{background:var(--peak)}.lb .rl-t{margin-top:24px}
+.rl b{display:none;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-style:normal;font-weight:500;font-size:13px;line-height:18px;color:var(--strong)}.rl .low b{bottom:auto;top:12px}.rl .named b,.rl.on .is-at b{display:block}.rl.on i:not(.is-at) b{display:none}.rl.on i:not(.is-at){opacity:.45}
+/* Public and private work in an open row */
+.split{display:grid;gap:8px}.split div{display:flex;gap:2px;height:12px}.split i{display:block;min-width:3px;border-radius:3px;background:var(--bar)}.split div i:first-child{background:var(--peak)}.split p b{font-weight:500;color:var(--strong)}
+.bx-t{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+html:has(dialog[open]){overflow:hidden}
+.dlg{box-sizing:border-box;width:100%;max-width:none;max-height:calc(100% - 56px);margin:auto 0 0;padding:0 20px 24px;border:0;border-radius:20px 20px 0 0;background:var(--surface);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+/* Two rows side by side */
+.vs-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px}.vs-f input{flex:1 1 220px;max-width:360px;font:inherit;font-size:16px;cursor:text;background:transparent;border:0;color:var(--strong);box-shadow:inset 0 0 0 1px var(--edge)}.lb #vs-e:empty{display:none}
+.vs{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:16px}.lb .vs th,.lb .vs td{padding:11px 0;border-top:1px solid var(--line-strong);text-align:end;vertical-align:baseline;font-weight:400;overflow-wrap:anywhere}.lb .vs th:first-child{text-align:start;font-size:14px;color:var(--soft);width:38%}
+.lb .vs thead th{border:0;font-weight:600;color:var(--strong);padding-inline-start:12px}.lb .vs td{font-size:17px;color:var(--soft)}.lb .vs .win{color:var(--strong);font-weight:600}
+.vs-l{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}.vs-c{display:flex;gap:6px;height:120px;margin-top:22px}.vs-c div{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}.vs-c span{flex:1;display:flex;align-items:flex-end;gap:2px;min-height:0}.vs-c i{flex:1;background:var(--bar);border-radius:2px 2px 0 0;min-height:1px}.lb .vs-c .a,.vs th .a{background:var(--peak)}.vs-c b{font-size:11px;font-weight:400;color:var(--soft);text-align:center}
+.vs-n{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.vs th i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--bar);margin-inline-end:7px}
+.lb .why{all:unset;position:relative;cursor:pointer;font-size:12px;color:inherit;white-space:nowrap;text-decoration:underline dotted 1px;text-underline-offset:4px}
+.lb .why::after{content:"";position:absolute;inset:-14px -8px}
+.lb .why:hover{color:var(--strong);background:none}
+.lb .why:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+.lb dt .why{font-size:inherit}
+#who h3{margin:20px 0 8px;font-size:17px}#who ul{display:grid;gap:8px;margin:0;padding-inline-start:20px}#who p,#who li{line-height:1.5;text-wrap:pretty}#who>p{margin-top:12px}
+.dlg::backdrop{background:rgb(13 14 17/.55)}
+.dlg-h{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 8px;background:inherit}
+.lb .dlg h2{font-size:22px;line-height:1.15}
+.dlg-h .btn{box-shadow:none;margin-inline-end:-12px;flex:none}
+.dlg-g{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:12px}
+.pv{display:grid;place-items:center}
+.pv canvas{display:block;width:100%;height:auto;border-radius:12px}.pv .tall{width:min(100%,250px)}
+.pk{display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;margin:8px -20px 0;padding:4px 20px 6px;scrollbar-width:none}
+.lb .pk .bs{--s:40px;padding:6px;border-radius:50%;flex:none}
+.shp{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.to{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
+.to p,.lb .to #send{grid-column:1/-1}.rp{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding-top:4px}.rp img{display:block;height:24px;width:auto}.lb .to #send{min-height:48px}.lb .to [hidden]{display:none}.to .btn{padding:0 8px!important;grid-column:span 2}.to .half{grid-column:span 3;min-height:48px}
+.ky-g{display:grid;gap:28px;margin-top:24px}
+.lb .ky-g h3{font-size:17px;line-height:1.2;padding-bottom:10px;border-bottom:1px solid var(--line-strong)}
+.ky-g ul{list-style:none;margin:0;padding:0}
+.ky-g li{--s:52px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:14px 0 2px}
+.lb .ky-g h4{font-size:15px;line-height:1.25}
+.lb .ky-g p{font-size:14px;line-height:1.4;margin:3px 0 0}.lb .ky-g .ky-h{font-size:13px;color:var(--soft)}
+
+/* Name and line of the badge under the mouse. Outside .lb, so that it is placed against the window. */
+.tip{position:fixed;z-index:9;left:0;top:0;width:max-content;max-width:min(260px,calc(100vw - 16px));padding:10px 14px;border-radius:10px;background:var(--strong);color:var(--ground);font:400 14px/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif;text-wrap:balance;pointer-events:none;box-shadow:0 6px 20px #0003}
+.tip b{display:block;font-weight:600}
+
+/* Links in text, and the fold-out lists of the two side pages, which build.py gives these styles */
+.lb h2{text-wrap:balance}
+.lk{text-decoration:underline!important;text-underline-offset:3px;font-weight:500;color:var(--strong)!important}
+.lb .rule ol{list-style:decimal;padding-inline-start:22px;padding-top:4px;padding-bottom:8px}
+.rule li{padding-inline-start:4px}.rule li::marker{color:var(--soft)}
+.rule summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-weight:500;color:var(--strong)}
+.rule summary::-webkit-details-marker{display:none}
+.rule[open] summary svg{transform:rotate(180deg)}
+
+/* The pages */
+.pages{display:flex;gap:4px;font-size:16px;font-weight:500;order:3;width:100%;padding:4px;border-radius:14px;background:var(--raised);color:var(--ink)}
+.lb .pages a{white-space:nowrap;display:flex;flex:1;align-items:center;justify-content:center;min-height:44px;padding:0 6px;border-radius:10px}
+.lb .pages a:hover{color:var(--strong);text-decoration:none}
+.lb .pages a[aria-current]{background:var(--ground);color:var(--strong);box-shadow:0 1px 3px #0002}
+.lb .top:has(.pages){flex-wrap:wrap;gap:4px 12px}
+.pages~.nav{order:2}.lb .top .site{flex:1 1 0}
+
+/* Way into another page */
+.lb .promo{display:none;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px;margin-bottom:40px;border-radius:16px;background:var(--surface);transition:background .15s}
+.lb .promo:hover{background:var(--raised);text-decoration:none}
+.promo h2{font-size:24px;line-height:1.15}.promo p{margin-top:6px!important;font-size:16px;color:var(--soft);max-width:38rem;text-wrap:pretty}
+.promo .go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--strong);color:var(--ground)}
+.promo .spark{display:none}
+
+@container lb (min-width:760px){
+.lb .promo{display:grid;grid-template-columns:minmax(0,1fr) 140px auto;gap:28px;padding:28px 32px;margin-bottom:64px}
+.lb .promo h2{font-size:28px}.promo .spark{display:flex;width:auto;height:64px;gap:4px;margin:0}
+.pages{order:0;width:auto;margin-inline-start:auto;margin-inline-end:8px}
+.lb .top:has(.pages){gap:12px;flex-wrap:nowrap}
+.lb tr.is-on>:first-child,.lb tr.is-on>.tt{box-shadow:none}
+.slim,.lb td.slim{display:none}.wide{display:table-cell}
+.wrap{padding-left:48px;padding-right:48px}
+.lb h1{font-size:56px;line-height:.98;letter-spacing:-.035em}.lb h2{font-size:48px;letter-spacing:-.025em}.lede,.say .lede{font-size:20px;line-height:1.33}.seek{gap:12px}.seek label{font-size:20px}
+.lb .pages a{padding:0 10px}
+.open{gap:28px;padding:48px 0 56px}.seek{max-width:34rem}
+.say{gap:16px}
+.bar{border-bottom:1px solid var(--strong)}
+.bar{flex-wrap:nowrap}.ctl{padding:12px 0 4px;gap:4px 28px}.ctl>.mins:first-child,.ctl>.mins:first-child .pick{flex:0 1 auto}.ctl>.mins:first-child .small{position:static;clip-path:none;width:auto}.ctl .seg button{padding:0 12px}
+.tabs{gap:36px;width:auto;border:0}.lb .tabs button{font-size:28px;min-height:64px;line-height:64px}.tabs .n{font-size:14px}
+.lb td,.lb th{padding:18px 0;vertical-align:middle}
+.lb td:first-child,.lb th:first-child{padding-inline-start:12px}.lb td.tt,.lb th.tt{padding-inline-end:12px}
+.rk{width:8%}.tt{width:15%}
+.lb #table thead th{position:sticky;top:0;z-index:1;background:var(--ground)}
+.rk .fig{font-size:28px;line-height:40px;letter-spacing:-.02em}.rk .long{font-size:20px}.lb .tt .fig.long{font-size:18px}
+.tt .fig{font-size:24px;line-height:32px;letter-spacing:-.01em}
+.who{align-items:center;gap:16px;padding-inline-end:24px}
+.av{width:48px;height:48px}.cr>svg{top:-17px;inset-inline-start:-13px;width:34px}.cr>.av:not(.av-o)+svg{top:-16px;inset-inline-start:-8px}
+.spark{height:36px;width:76%;margin:0}
+.lead3>td,.lead3>th{padding:26px 0}
+.lead3 .rk .fig{font-size:48px;line-height:56px;letter-spacing:-.03em;font-weight:500}
+.lead3 .tt .fig{line-height:44px;letter-spacing:-.02em}
+.lead3 .nm{font-size:20px}
+.lead3 .spark{height:52px}
+.lb .det>td{padding:0 12px 32px}
+.more{gap:32px 56px;padding:4px 0 0 17%}
+.col b{font-size:12px}.col .val{display:block;font-size:11px;letter-spacing:-.02em}
+.cols{gap:8px}.rl{margin-inline:-4px}
+/* Too narrow for a badge column: it closes, and the badges stay under the name. */
+.lb .bc{width:0!important;padding:0;font-size:0}.bc .row{display:none}
+.lb .row.slim{display:flex}.lb .is-on .row{display:none}
+.lead3 .tt .fig{font-size:22px}
+.bx{margin:32px 0 0 17%;padding-top:32px}
+.lb .bx-h{font-size:28px}
+.shelf{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px;align-content:start;margin:0 -8px}
+.lb .bs{--s:84px;gap:12px;padding:12px 6px}.bs-n{font-size:13px}
+.dlg{width:min(1040px,100% - 48px);max-height:calc(100% - 80px);margin:auto;border-radius:20px;padding:0 32px 32px}
+.dlg.key{width:min(1280px,100% - 48px)}#versus{width:min(680px,100% - 48px)}#who{width:min(560px,100% - 48px)}.vs-c{height:160px}
+.lb .dlg h2{font-size:28px}.dlg-h{padding:24px 0 6px}
+.dlg-g{grid-template-columns:minmax(0,1fr) 300px;gap:40px;margin-top:14px}
+.pv{min-height:430px}.pv .tall{width:344px}
+.dlg-s{display:flex;flex-direction:column}
+.pk{flex-wrap:wrap;overflow:visible;margin:8px -6px 0;padding:0}.lb .pk .bs{--s:44px}
+.shp{margin-top:20px;padding-top:12px;border-top:1px solid var(--line-strong)}
+.to{margin-top:auto;padding-top:20px}
+.ky-g{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px;gap:28px 32px}
+}
+@container lb (min-width:1100px){
+.lb .bc{width:12%!important;padding:18px 0;font-size:inherit}.lb thead .bc{padding:14px 0 10px;font-size:12px}.lb .bc .row{display:flex}.lb .row.slim,.lb .is-on .row{display:none}
+.lead3 .tt .fig{font-size:34px}.lb .tt .fig.long{font-size:28px}
+.more{grid-template-columns:minmax(0,1fr) 360px}
+.ky-g{grid-template-columns:repeat(4,minmax(0,1fr))}.ky-g li{padding-top:12px}
+.bx-g{grid-template-columns:minmax(0,1fr) 360px;gap:56px;margin-top:24px}
+.card{order:0}.card-a{grid-template-columns:minmax(0,1fr);gap:20px}.card .big{--s:184px}
+.lb h4{font-size:28px}.card-l{font-size:18px}
+}
+@container lb (min-width:1000px){
+.site{font-size:16px}.lb h1{font-size:88px;max-width:8em}.say{gap:24px}
+.lb .promo{grid-template-columns:minmax(0,1fr) 220px auto;gap:40px}.lb .promo h2{font-size:32px}
+.open{grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:64px;align-items:end;padding:72px 0 88px}.seek{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.lb *{transition:none!important}}
+/* A phone on its side: the picture of the share window leaves room for its buttons */
+@media (max-height:500px){.dlg-g{align-items:start}.pv{min-height:0}.pv canvas,.pv .tall{width:auto;max-width:100%;max-height:60vh}}
+/* iPhones zoom in on a field with smaller text, and stay there */
+@media (pointer:coarse){.lb select.btn,.lb input.btn{font-size:16px!important}}
+[hidden]{display:none!important}
+/* Phones: the ranking starts on the first screen, and the filters are one row that slides */
+@container lb (max-width:759.9px){
+#lead{gap:12px;padding:12px 0 8px}#lead h1{font-size:28px}#lead .lede,.loaded #when,.lb .jo-w{display:none}
+#table thead th{height:0;padding:0;border:0;font-size:0;line-height:0}#table thead :is(.sort,.why){display:none}
+.seek{grid-template-columns:minmax(0,1fr) auto;align-items:center}.seek .find,.seek #when{grid-column:1/-1}.lb .seek .jo{grid-area:1/2;margin:0;font-size:14px}.seek .find{min-height:52px}
+.lb .ctl{flex-wrap:nowrap;gap:8px;margin-inline:-24px;padding:10px 24px 6px;overflow-x:auto;scrollbar-width:none}.ctl::-webkit-scrollbar{display:none}
+.lb .ctl>*,.lb .ctl>.mins:first-child,.lb .ctl>.mins:first-child .pick{flex:none}.ctl>*{white-space:nowrap}#by .pick{max-width:170px}.lb .ctl .keys{margin-inline-start:4px}
+.rk{width:44px}.tt{width:92px}.lb td,.lb tbody th{padding:12px 0}.lb .row.slim{margin-top:6px}
+/* An organization's username shows when its row is open, or when the search matched it */
+.o:not(.is-on) .us:not(:has(mark)){display:none}
+/* The year starts at its newest days: right to left puts the slider there */
+.cal-s{direction:rtl;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding:0 12px 2px}.cal-s::-webkit-scrollbar{display:none}.cal-s>div{direction:ltr;width:846px}
+.cal-s{--l:56px;--r:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}.cal-s.all{--l:0px}.cal-s.back{--r:56px}
+.cal-h{display:flex;justify-content:space-between;gap:12px}.cal-h p{white-space:nowrap}.cal-k{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--soft)}.cal-k i{width:11px;height:11px;border-radius:2px}.cal-k i:first-of-type{margin-inline-start:2px}.cal-k i:last-of-type{margin-inline-end:2px}
+.k0{background:color-mix(in srgb,var(--edge) 20%,transparent)}.k1{background:color-mix(in srgb,var(--peak) 38%,var(--wash))}.k2{background:color-mix(in srgb,var(--peak) 68%,var(--wash))}.k3{background:var(--peak)}.k4{background:var(--accent-text)}
+.lb .cal-i{margin-top:10px;font-size:12px}.cal-i.done{visibility:hidden}.lb .cal svg{touch-action:auto}
+/* While searching, only the field, the lists and the matches stay, so that they fit above the keyboard */
+.lb.seeking :is(.top,.say,.seek label,.jo,.ctl){display:none}.seeking header{position:sticky;top:0;z-index:3;background:var(--ground)}.lb.seeking #lead{padding:8px 0}.seeking .bar{scroll-margin-top:68px}
+}
+@container lb (max-width:374px){.cal-h:has(.at) .cal-k{display:none}}  /* the longest dates need the whole line */
+@container lb (max-width:350px){.lb .ctl{margin-inline:-16px;padding-inline:16px}}
+/* Smaller phones, so the header and the filters keep their rows */
+@container lb (max-width:430px){.palm{width:30px;height:27px}.site,.site a{gap:8px}}
+@container lb (max-width:385px){.top{gap:4px 8px}.site,.site a{gap:6px}.site{font-size:13px}.ctl .seg button{padding:0 6px}.top .btn{padding:0 10px!important;gap:6px}.tabs{gap:12px}.lb .tabs button{font-size:15px}}
+@container lb (max-width:350px){.wrap{padding:0 16px}.site{font-size:13px}.lb .pages{font-size:15px}.lb .pages a{padding:0 4px}.top .btn>svg{display:none}.av{width:28px;height:28px}.who{gap:8px}.rk{width:42px}.tt{width:92px}.tt .fig{font-size:18px}}
+/* Links to the join page */
+.lb a.solid{background:var(--strong);color:var(--ground);box-shadow:none}.lb a.solid:hover{background:var(--ink)}
+.empty h3{overflow-wrap:anywhere}.lb .jo{font-size:16px;margin-top:4px}
+
+/*sun: build.py copies the parts marked "sun" into the other pages*/
+/* The light mode button. There is no light mode: each click plays one of four endings, then the button comes back. */
+.sun{flex:none;z-index:6}
+.s-back .s-ib{animation:s-back .3s ease-out}@keyframes s-back{from{opacity:0;transform:scale(.7)}}
+.sun .s-ib{position:absolute;inset:0}
+.sun:not(.s-go) .s-ic:not(.sv-a),.sun.sv-a .s-ic:not(.sv-a),.sun.sv-b .s-ic:not(.sv-b),.sun.sv-c .s-ic:not(.sv-c),.sun.sv-d .s-ic:not(.sv-d){display:none}
+.s-id{position:relative;width:44px;height:44px;--y:#ffc83d;--sx:-50%}
+.s-ib{display:block;position:relative;width:44px;height:44px;padding:0;border-radius:10px;overflow:hidden;color:var(--ink)}
+.s-ib::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--edge)}
+button.s-ib{cursor:pointer;border:0;background:none}.s-id:not(.s-go) button.s-ib:hover{background:var(--raised)}.s-ic,.s-rig{display:block;width:44px;height:44px}
+.s-rig *{transform-box:view-box;transform-origin:22px 22px}
+.s-ry{stroke:currentColor;stroke-width:1.5}.s-w{stroke:currentColor;stroke-width:1.5}.s-y{fill:var(--y);transform:scale(0)}
+.s-gl,.s-mo,.s-ey,.s-oh,.s-moon,.s-cor,.s-gem,.s-eyes{opacity:0}
+.lb .s-is{box-shadow:0 0 0 1px var(--edge);position:absolute;left:50%;top:55px;font-size:13px;font-weight:500;line-height:18px;white-space:nowrap;color:var(--strong);background:var(--raised);border-radius:8px;padding:7px 12px;margin:0;opacity:0;transform:translateX(var(--sx));transform-origin:var(--so,50%) -6px}
+.lb .s-is:empty{visibility:hidden}.s-is::before{content:"";position:absolute;left:50%;top:-4px;width:10px;height:10px;margin-left:-5px;border-radius:2px;background:inherit;transform:rotate(45deg)}
+.sv-a{--t:2.4s}.sv-b{--t:2.6s}.sv-c{--t:3s}.sv-d{--t:2.6s}
+.s-go .s-ib,.s-go .s-ib::after,.s-go .s-is,.s-go .s-rig *{animation-duration:var(--t);animation-fill-mode:both;animation-timing-function:ease-in-out}
+/* shared: the white icon grows into the yellow sun */
+.s-go .s-ry{animation-name:i-ray}.s-go .s-rays{animation-name:i-rays;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}.s-go .s-w{animation-name:i-w}.s-go .s-y{animation-name:i-y}
+.s-go .s-is{animation-name:i-say}.s-go .s-ib{animation-name:i-btn}
+@keyframes i-ray{0%,3%{stroke:currentColor}9%,100%{stroke:var(--y)}}
+@keyframes i-rays{0%,3%{transform:scale(.86)}14%{transform:scale(1.62) rotate(52deg)}18%,100%{transform:scale(1.5) rotate(45deg)}}
+@keyframes i-w{0%,3%{opacity:1;transform:none}9%,100%{opacity:0;transform:scale(1.8)}}
+@keyframes i-y{0%,3%{transform:scale(.3);opacity:0}5%{opacity:1}13%{transform:scale(1.1)}17%,100%{transform:none;opacity:1}}
+@keyframes i-say{0%,15%{opacity:0;transform:translateX(var(--sx)) scale(.6)}20%{opacity:1;transform:translateX(var(--sx)) scale(1.06)}23%,66%{opacity:1;transform:translateX(var(--sx))}71%,100%{opacity:0;transform:translateX(var(--sx)) scale(.85)}}
+@keyframes i-btn{0%{transform:none}3%{transform:scale(.9)}9%{transform:scale(1.03)}13%,86%{transform:none;opacity:1}100%{transform:scale(.7);opacity:0}}
+/* a: glasses, then it drops */
+.sv-a.s-go .s-gl{animation-name:a-gl}.sv-a.s-go .s-mo{animation-name:a-mo}.sv-a.s-go .s-body{animation-name:a-body}
+@keyframes a-gl{0%,17%{opacity:1;transform:translateY(-34px) rotate(-14deg);animation-timing-function:cubic-bezier(.6,0,.9,.6)}28%{transform:translateY(1.6px)}32%,100%{opacity:1;transform:none}}
+@keyframes a-mo{0%,28%{opacity:0;transform:scaleX(.4)}33%,100%{opacity:1;transform:none}}
+@keyframes a-body{0%,27%{transform:none}30%{transform:translateY(1.6px) scale(1.07,.92)}35%{transform:none}40%{transform:rotate(-13deg)}58%{transform:rotate(-13deg)}63%{transform:none;animation-timing-function:cubic-bezier(.3,0,.4,1)}70%{transform:translateY(-3.500px) scale(.96,1.05);animation-timing-function:cubic-bezier(.7,0,.9,.5)}81%,100%{transform:translateY(46px) scale(.94,1.1)}}
+/* b: an eclipse */
+.sv-b .s-moon{fill:var(--ground)}.sv-b .s-cor{stroke:#fff2cc;stroke-width:1.300}.sv-b .s-gem{fill:#fff}
+.sv-b.s-go .s-rays{animation-name:b-rays}.sv-b.s-go .s-y{animation-name:b-y}.sv-b.s-go .s-moon{animation-name:b-moon}.sv-b.s-go .s-cor{animation-name:b-cor}.sv-b.s-go .s-gem{animation-name:b-gem}
+@keyframes b-rays{0%,3%{transform:scale(.86)}14%{transform:scale(1.62) rotate(52deg)}18%,34%{transform:scale(1.5) rotate(45deg);opacity:1}48%,100%{transform:scale(.9) rotate(90deg);opacity:0}}
+@keyframes b-y{0%,3%{transform:scale(.3);opacity:0}5%{opacity:1}13%{transform:scale(1.1)}17%,54%{transform:none;opacity:1}56%,100%{opacity:0}}
+@keyframes b-moon{0%,27%{opacity:1;transform:translate(34px,-14px);animation-timing-function:cubic-bezier(.45,0,.2,1)}54%,100%{opacity:1;transform:none}}
+@keyframes b-cor{0%,50%{opacity:0;transform:scale(.96)}55%{opacity:1;transform:none}70%{opacity:.75}82%,100%{opacity:0;transform:scale(1.04)}}
+@keyframes b-gem{0%,50%{opacity:0;transform-origin:29.8px 14.2px;transform:scale(0)}57%{opacity:1;transform-origin:29.8px 14.2px;transform:scale(1.35)}68%,100%{opacity:0;transform-origin:29.8px 14.2px;transform:scale(0)}}
+/* c: lights out, two eyes */
+.sv-c.s-go .s-ib{animation-name:c-btn}.sv-c.s-go .s-rays{animation-name:c-off}.sv-c.s-go .s-w{animation-name:c-off}.sv-c.s-go .s-ry{animation-name:none}.sv-c.s-go .s-y{animation-name:none}.sv-c.s-go .s-is{animation-name:c-say}
+.sv-c.s-go .s-eyes{animation-name:c-eyes}.sv-c.s-go :is(.s-e1,.s-e2){animation-name:c-lid}.sv-c.s-go .s-pu{animation-name:c-look}
+@keyframes c-btn{0%{transform:none;background:transparent}3%{transform:scale(.9)}8%{transform:none;background:#000}88%{transform:none;opacity:1;background:#000}100%{transform:scale(.7);opacity:0;background:#000}}
+@keyframes c-off{0%,3%{opacity:1;transform:none}8%,100%{opacity:0;transform:scale(.2)}}
+@keyframes c-eyes{0%,14%{opacity:0}15%,84%{opacity:1}85%,100%{opacity:0}}
+@keyframes c-lid{0%,16%{transform:scaleY(.06)}20%,30%{transform:none}32%{transform:scaleY(.06)}34%,74%{transform:none}78%,79%{transform:scaleY(.06)}84%,100%{transform:scaleY(.02)}}
+@keyframes c-look{0%,38%{transform:none}42%,51%{transform:translateX(-2.2px)}55%,64%{transform:translateX(2.2px)}68%,100%{transform:none}}
+@keyframes c-say{0%,21%{opacity:0;transform:translateX(var(--sx)) scale(.6)}25%{opacity:1;transform:translateX(var(--sx)) scale(1.06)}28%,74%{opacity:1;transform:translateX(var(--sx))}79%,100%{opacity:0;transform:translateX(var(--sx)) scale(.85)}}
+/* d: it falls apart */
+.sv-d.s-go .s-ey{animation-name:d-ey}.sv-d.s-go .s-oh{animation-name:d-oh}
+.sv-d.s-go .s-rays{animation-name:d-rays}
+.sv-d.s-go .s-body{animation-name:d-body}
+@keyframes d-rays{0%,3%{transform:scale(.86)}14%{transform:scale(1.62)}18%,100%{transform:scale(1.5)}}
+@keyframes d-ey{0%,17%{opacity:0;transform:none}20%,30%{opacity:1;transform:none}38%,60%{opacity:1;transform:translateY(2.2px)}66%,100%{opacity:1;transform:translateY(-1px)}}
+@keyframes d-oh{0%,38%{opacity:0;transform:scale(.4)}44%,100%{opacity:1;transform:none}}
+@keyframes d-body{0%,63%{transform:none}67%{transform:translateX(-1px)}69%{transform:translateX(1px)}71%{transform:translateX(-1px)}73%{transform:none;animation-timing-function:cubic-bezier(.7,0,.9,.5)}83%,100%{transform:translateY(44px)}}
+@keyframes d-r1{0%,3%{stroke:currentColor;transform:none}9%{stroke:var(--y)}27%{stroke:var(--y);transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.6)}40%,100%{stroke:var(--y);transform:translate(5px,30px) rotate(20deg)}}
+.sv-d.s-go .s-r1{animation-name:d-r1}
+@keyframes d-r3{0%,3%{stroke:currentColor;transform:none}9%{stroke:var(--y)}30.5%{stroke:var(--y);transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.6)}43.5%,100%{stroke:var(--y);transform:translate(-5px,30px) rotate(-20deg)}}
+.sv-d.s-go .s-r3{animation-name:d-r3}
+@keyframes d-r0{0%,3%{stroke:currentColor;transform:none}9%{stroke:var(--y)}34%{stroke:var(--y);transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.6)}47%,100%{stroke:var(--y);transform:translate(5px,30px) rotate(20deg)}}
+.sv-d.s-go .s-r0{animation-name:d-r0}
+@keyframes d-r5{0%,3%{stroke:currentColor;transform:none}9%{stroke:var(--y)}37%{stroke:var(--y);transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.6)}50%,100%{stroke:var(--y);transform:translate(-5px,30px) rotate(-20deg)}}
+.sv-d.s-go .s-r5{animation-name:d-r5}
+@keyframes d-r7{0%,3%{stroke:currentColor;transform:none}9%{stroke:var(--y)}40%{stroke:var(--y);transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.6)}53%,100%{stroke:var(--y);transform:translate(5px,30px) rotate(20deg)}}
+.sv-d.s-go .s-r7{animation-name:d-r7}
+@keyframes d-r4{0%,3%{stroke:currentColor;transform:none}9%{stroke:var(--y)}43%{stroke:var(--y);transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.6)}56%,100%{stroke:var(--y);transform:translate(-5px,30px) rotate(-20deg)}}
+.sv-d.s-go .s-r4{animation-name:d-r4}
+@keyframes d-r2{0%,3%{stroke:currentColor;transform:none}9%{stroke:var(--y)}46%{stroke:var(--y);transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.6)}59%,100%{stroke:var(--y);transform:translate(5px,30px) rotate(20deg)}}
+.sv-d.s-go .s-r2{animation-name:d-r2}
+@keyframes d-r6{0%,3%{stroke:currentColor;transform:none}9%{stroke:var(--y)}49%{stroke:var(--y);transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.6)}62%,100%{stroke:var(--y);transform:translate(5px,30px) rotate(20deg)}}
+.sv-d.s-go .s-r6{animation-name:d-r6}
+@media (max-width:1400px){.sun{--sx:calc(-100% + 30px);--so:calc(100% - 30px)}.sun .s-is::before{left:auto;right:25px;margin:0}}
+@media (prefers-reduced-motion:reduce){.s-id :is(.s-ib,.s-is,.s-rig *),.s-id .s-ib::after{animation:none!important}.s-go .s-is{opacity:1;transform:translateX(var(--sx))}}
+/*end sun*/
+@container lb (min-width:1000px){.lb .pages a{padding:0 18px}}
+/*note: the styles of the notes at the end of every page*/
+/* What to know before comparing, above the footer of every page */
+.dn{background:var(--surface);border-block:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--soft)}.dn b{font-weight:600;color:var(--strong)}
+.dn summary{display:grid;gap:0;padding-top:10px;cursor:pointer;list-style:none}.dn summary::-webkit-details-marker{display:none}
+.dn .rm{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:500;color:var(--strong);white-space:nowrap}.dn details[open] .rm svg{transform:rotate(180deg)}
+.dn .dl{display:grid;gap:36px;padding-top:20px;padding-bottom:36px}.lb .dn h2{font-size:22px;line-height:1.2;letter-spacing:-.01em;padding-bottom:12px;border-bottom:1px solid var(--line-strong)}
+.dn ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:18px}.lb .dn h3{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1.35;letter-spacing:0;margin-bottom:4px;text-wrap:balance}.dn li p{max-width:34rem;text-wrap:pretty}
+.ft{display:grid;gap:20px;padding-top:28px;padding-bottom:40px}.lb .ft p{font-size:14px;color:var(--soft)}.ft a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:500;color:var(--strong)}
+@container lb (min-width:760px){.dn summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:0}.dn .dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-top:28px;padding-bottom:48px}.dn ul{gap:22px;margin-top:20px}
+.ft{grid-template-columns:1fr auto;align-items:center}}
+@container lb (min-width:1100px){.dn .dl{gap:64px}}
+/* Who made it */
+.by{display:grid;gap:56px;padding-top:72px;padding-bottom:72px}.by h2{margin-bottom:0}.by .av{display:block;flex:none;width:40px;height:40px;overflow:hidden;border-radius:50%;background:var(--raised)}.by .av img{display:block;width:100%;height:100%;object-fit:cover}.by .us{display:block;min-width:0;margin:0;font-size:14px;line-height:1.45;color:var(--soft)}.by a{text-decoration:none}.by .ac{margin-top:24px!important}.by .ow{display:inline-flex;align-items:center;gap:16px;margin-top:24px}.by .ow b{display:block;font-weight:500;font-size:20px;line-height:1.3;color:var(--strong)}.by .ow .av{width:64px;height:64px}
+.lb .co .lede{font-size:16px;margin-top:8px}.by ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 20px}.by li a{display:flex;align-items:center;gap:12px;min-height:56px}.by li .us{color:var(--ink)}
+@container lb (min-width:760px){.by{grid-template-columns:1fr 2fr;gap:64px;padding-top:96px;padding-bottom:96px}}
+/*end note*/
+#counted,#moves{margin-top:20px}#counted:not([hidden])+#moves{margin-top:10px}#counted .lk{font-weight:500}
+@container lb (min-width:760px){#counted+#moves{margin-top:20px!important}}
+</style>
+<div class="lb">
+<header class="wrap">
+<div class="top"><p class="site say-fig"><svg class="palm" viewBox="2.4 3.7 28.7 25.5" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20.1 23.06V10.6M20.1 10.6C17.23 6.91 11.9 7.73 10.67 13.47M20.1 10.6C22.97 6.91 28.3 7.73 29.53 13.47M20.1 10.6C19.28 7.32 16.82 5.27 13.95 5.27M20.1 10.6C20.92 7.32 23.38 5.27 26.25 5.27" stroke="#5ba368" stroke-width="3.1"/><path d="M3.9 17.2l4.4 4.5-4.4 4.5M12.8 27.7H27.4" stroke="#c4ebca" stroke-width="3"/></g></svg><span>Saudi Arabia <span>GitHub Leaderboard</span></span></p>
+<nav class="pages" aria-label="Pages"><a href="index.html" aria-current="page">Leaderboard</a><a href="insights.html">Insights</a><a href="how.html">How it works</a></nav>
+<div class="nav"><div class="tools">
+<button type="button" class="btn" id="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"></path></svg><span aria-live="polite">Share</span></button>
+<!--sun--><div class="sun s-id" id="light-mode">
+    <button type="button" class="s-ib" aria-label="Use light mode">
+      <span class="s-ic sv-a"><svg class="s-rig" viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="s-body"><g class="s-rays"><path class="s-ry s-r0" d="M29.60 22.00L32.40 22.00"></path><path class="s-ry s-r1" d="M27.37 27.37L29.35 29.35"></path><path class="s-ry s-r2" d="M22.00 29.60L22.00 32.40"></path><path class="s-ry s-r3" d="M16.63 27.37L14.65 29.35"></path><path class="s-ry s-r4" d="M14.40 22.00L11.60 22.00"></path><path class="s-ry s-r5" d="M16.63 16.63L14.65 14.65"></path><path class="s-ry s-r6" d="M22.00 14.40L22.00 11.60"></path><path class="s-ry s-r7" d="M27.37 16.63L29.35 14.65"></path></g><circle class="s-w" cx="22" cy="22" r="4.700"></circle><circle class="s-y" cx="22" cy="22" r="10"></circle><g class="s-gl"><path d="M14.200 18.800H29.800" stroke="#14171c" stroke-width="1.500"></path><path d="M14.600 18.800H21.200V20.400A3.300 3.300 0 0 1 14.600 20.400ZM22.800 18.800H29.400V20.400A3.300 3.300 0 0 1 22.800 20.400Z" fill="#14171c" stroke="#14171c" stroke-width=".8"></path></g><path class="s-mo" d="M18.500 26.200Q22 28.800 25.500 26.200" stroke="#14171c" stroke-width="1.500"></path></g></svg></span>
+      <span class="s-ic sv-b"><svg class="s-rig" viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="s-body"><g class="s-rays"><path class="s-ry s-r0" d="M29.60 22.00L32.40 22.00"></path><path class="s-ry s-r1" d="M27.37 27.37L29.35 29.35"></path><path class="s-ry s-r2" d="M22.00 29.60L22.00 32.40"></path><path class="s-ry s-r3" d="M16.63 27.37L14.65 29.35"></path><path class="s-ry s-r4" d="M14.40 22.00L11.60 22.00"></path><path class="s-ry s-r5" d="M16.63 16.63L14.65 14.65"></path><path class="s-ry s-r6" d="M22.00 14.40L22.00 11.60"></path><path class="s-ry s-r7" d="M27.37 16.63L29.35 14.65"></path></g><circle class="s-w" cx="22" cy="22" r="4.700"></circle><circle class="s-y" cx="22" cy="22" r="10"></circle></g><circle class="s-moon" cx="22" cy="22" r="11"></circle><circle class="s-cor" cx="22" cy="22" r="11"></circle><circle class="s-gem" cx="29.800" cy="14.200" r="2.200"></circle></svg></span>
+      <span class="s-ic sv-c"><svg class="s-rig" viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="s-body"><g class="s-rays"><path class="s-ry s-r0" d="M29.60 22.00L32.40 22.00"></path><path class="s-ry s-r1" d="M27.37 27.37L29.35 29.35"></path><path class="s-ry s-r2" d="M22.00 29.60L22.00 32.40"></path><path class="s-ry s-r3" d="M16.63 27.37L14.65 29.35"></path><path class="s-ry s-r4" d="M14.40 22.00L11.60 22.00"></path><path class="s-ry s-r5" d="M16.63 16.63L14.65 14.65"></path><path class="s-ry s-r6" d="M22.00 14.40L22.00 11.60"></path><path class="s-ry s-r7" d="M27.37 16.63L29.35 14.65"></path></g><circle class="s-w" cx="22" cy="22" r="4.700"></circle><circle class="s-y" cx="22" cy="22" r="10"></circle></g><g class="s-eyes"><g class="s-e1"><ellipse cx="14.500" cy="22" rx="5" ry="6" fill="#fff"></ellipse><circle class="s-pu" cx="14.500" cy="22" r="2.600" fill="#0d0e11"></circle></g><g class="s-e2"><ellipse cx="29.500" cy="22" rx="5" ry="6" fill="#fff"></ellipse><circle class="s-pu" cx="29.500" cy="22" r="2.600" fill="#0d0e11"></circle></g></g></svg></span>
+      <span class="s-ic sv-d"><svg class="s-rig" viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="s-body"><g class="s-rays"><path class="s-ry s-r0" d="M29.60 22.00L32.40 22.00"></path><path class="s-ry s-r1" d="M27.37 27.37L29.35 29.35"></path><path class="s-ry s-r2" d="M22.00 29.60L22.00 32.40"></path><path class="s-ry s-r3" d="M16.63 27.37L14.65 29.35"></path><path class="s-ry s-r4" d="M14.40 22.00L11.60 22.00"></path><path class="s-ry s-r5" d="M16.63 16.63L14.65 14.65"></path><path class="s-ry s-r6" d="M22.00 14.40L22.00 11.60"></path><path class="s-ry s-r7" d="M27.37 16.63L29.35 14.65"></path></g><circle class="s-w" cx="22" cy="22" r="4.700"></circle><circle class="s-y" cx="22" cy="22" r="10"></circle><g class="s-ey"><circle cx="18.600" cy="20.500" r="1.700" fill="#14171c"></circle><circle cx="25.400" cy="20.500" r="1.700" fill="#14171c"></circle></g><circle class="s-oh" cx="22" cy="26" r="1.700" fill="#14171c"></circle></g></svg></span></button>
+    <p class="s-is" role="status"></p>
+  </div><!--end sun-->
+</div></div></div>
+<div class="open" id="lead">
+<div class="say"><h1>Who’s shipping in Saudi Arabia&nbsp;🇸🇦</h1>
+<p class="lede"><!--slot lede-->Organizations, ranked by their people’s GitHub contributions over the last 365 days, public and private.<!--/slot--></p></div>
+<div class="seek"><label class="say-fig" for="find"><!--slot find-->Find your organization<!--/slot--></label>
+<div class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"></path></svg><input id="find" type="search" dir="auto" placeholder="Organization or city" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="tl" id="done" hidden>Done</button></div>
+<p class="small" id="when"><noscript>Charts, badges and search need JavaScript.</noscript></p><script>document.getElementById('when').textContent='Loading the ranking.'</script>
+<p class="jo"><span class="jo-w">Not on the list? </span><a class="lk" href="join.html">Get on <span class="jo-w">it</span><span class="slim">the list</span></a></p></div>
+</div>
+<a class="promo" href="insights.html"><div><h2>See the year in charts</h2><p>How the year grew, who reached agent speed first, the race for first place and the pull of the holidays.</p></div><div class="spark" id="year" aria-hidden="true"></div><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</header>
+<!--ranking as text-->
+<main class="wait">
+<div class="wrap">
+<div class="bar">
+<div class="tabs" role="group" aria-label="Show">
+<button type="button" id="tab-orgs">Organizations <span class="n"></span></button>
+<!--slot tab--><!--/slot-->
+<button type="button" id="tab-cities">Cities <span class="n"></span></button></div>
+</div>
+<div class="ctl"><div class="mins"><label class="small" for="sort">Rank by</label><select class="btn pick" id="sort"></select></div>
+<div class="seg" id="span" role="group" aria-label="Period"></div>
+<div class="seg" id="size" role="group" aria-label="Team size"></div>
+<!--slot filters--><!--/slot-->
+<button type="button" class="tl" id="reset" hidden>Reset</button>
+<button type="button" class="tl keys" id="keys"></button></div>
+<div class="prev" id="prev" hidden><button type="button" class="btn"></button></div>
+<table id="table" hidden><caption class="sr"></caption><thead></thead><tbody></tbody></table>
+<div class="empty" id="empty" hidden><h3></h3><p></p><a class="btn solid" href="join.html">Get on the list</a>
+<button type="button" class="btn" id="wide"></button><button type="button" class="btn" id="swap"></button><button type="button" class="btn" id="clear">Clear search</button></div>
+<p class="small slim" id="counted">“3 of 4 people” means one linked person isn’t counted. <button type="button" class="lk" aria-haspopup="dialog">Who is counted</button></p>
+<p class="small" id="moves">Someone’s whole year counts for the company they name today. <a class="lk" href="#note">Why</a></p>
+<div class="foot"><p class="small" id="showing" role="status"></p><p class="small slim" id="when-end"></p><button type="button" class="btn" id="more" hidden></button>
+<form class="goto" id="goto" novalidate hidden><label class="small" for="rank">Go to rank</label><input id="rank" type="number" inputmode="numeric" min="1" step="1"><button type="submit" class="btn">Go</button></form></div>
+</div>
+</main>
+<!--foot--><section class="wrap by"><div><h2>Built by</h2><a class="ow" href="https://github.com/Faisal-Alaloola" target="_blank" rel="noopener"><span class="av"><img src="https://avatars.githubusercontent.com/u/82379089?s=128&amp;v=4" alt="" loading="lazy"></span><span><b>Faisal Alaloola</b><span class="us">@Faisal-Alaloola</span></span></a></div>
+<div class="co"><h2>Contributors</h2><p class="lede">People who helped with the code, the design or the list.</p><ul>
+<li><a href="https://github.com/Vette1123" target="_blank" rel="noopener"><span class="av"><img src="https://avatars.githubusercontent.com/u/26345237?s=128&amp;v=4" alt="" loading="lazy"></span><span class="us">@Vette1123</span></a></li></ul><p class="ac"><a class="btn" href="https://github.com/Faisal-Alaloola/saudi-leaderboard" target="_blank" rel="noopener">Contribute on GitHub</a></p></div></section>
+<aside class="dn" id="note" aria-label="Things to know before you compare"><details><summary class="wrap"><span><b>Activity, not quality.</b> A higher rank doesn’t mean better work, people or companies.</span><span class="rm">10 things to know <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg></span></summary><div class="wrap dl">
+<section><h2>Companies</h2>
+<ul>
+<li><h3>A whole year counts for today’s company</h3><p>GitHub doesn’t say which company a contribution was for. So we count someone’s last 365 days for the company they name now, including work from an earlier job and personal projects.</p></li>
+<li><h3>When someone moves, their year moves too</h3><p>A company can gain or lose a lot in one day without anyone working more or less.</p></li>
+<li><h3>Not everyone is linked</h3><p>People who don’t name their company, and aren’t public members of it on GitHub, are missing. Many companies score lower than they should.</p></li>
+<li><h3>We don’t check who works where</h3><p>We go by what people’s GitHub profiles say.</p></li></ul></section>
+<section><h2>Numbers</h2>
+<ul>
+<li><h3>Activity, not quality</h3><p>A tiny fix and a month of hard work can each count as one. The number can’t tell which was better.</p></li>
+<li><h3>Only GitHub</h3><p>Work on GitLab, Bitbucket or a company’s own servers isn’t here.</p></li>
+<li><h3>Private work is taken on trust</h3><p>It counts only if someone chooses to show it, and nobody outside can verify it.</p></li>
+<li><h3>Automation is an estimate</h3><p>We subtract steady scripted activity. We can miss some, or subtract real work.</p></li></ul></section>
+<section><h2>People</h2>
+<ul>
+<li><h3>Location is what people write</h3><p>Someone who left Saudi Arabia may still be here. Someone who never wrote a location isn’t, unless they are a public member of an organization here.</p></li>
+<li><h3>Independent, not official</h3><p>This project isn’t affiliated with GitHub or any government body.</p></li></ul></section></div></details></aside>
+<footer class="wrap ft"><p>This is an independent project and isn’t affiliated with GitHub. GitHub is a trademark of GitHub, Inc.</p><p><a class="lk" href="https://github.com/Faisal-Alaloola/saudi-leaderboard/issues/new?template=2-leave-the-list.yml" target="_blank" rel="noopener">Leave the list</a> · <a class="lk" href="https://github.com/Faisal-Alaloola/saudi-leaderboard/issues/new/choose" target="_blank" rel="noopener">Open an issue on GitHub</a></p></footer><!--end foot-->
+<dialog class="dlg key" id="key" aria-labelledby="key-t"><div class="dlg-h"><h2 id="key-t"></h2></div><p class="small">x3 means a badge was earned three times. No number means once. Badges about how a team works need at least 3 people.</p><div class="ky-g"></div></dialog>
+<dialog class="dlg" id="who" aria-labelledby="who-t"><div class="dlg-h"><h2 id="who-t">Who is counted</h2></div>
+<p>“3 of 4” means 4 people are linked to the organization, and 3 of them count for it.</p>
+<h3>Linked</h3><ul><li>Public members of the organization on GitHub, wherever they live.</li><li>People in Saudi Arabia who write @ and its exact username in Company on their profile.</li></ul>
+<h3>Linked, but not counted</h3><ul><li><b>In several organizations.</b> They count only for the one they name with @ in Company. If they name none, or more than one, they count for none.</li><li><b>Nothing to count.</b> They have no contributions in the last 365 days, or only automated ones.</li></ul>
+<p class="small">Private members are in neither number, unless they name the organization with @ in Company.</p>
+<p><a class="lk" href="join.html">Check your profile</a></p></dialog>
+<dialog class="dlg" id="versus" aria-labelledby="vs-t"><div class="dlg-h"><h2 id="vs-t">Compare</h2></div><form class="vs-f"><label class="small" for="vs-q">Compare with</label><input class="btn" id="vs-q" list="vs-l" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto"><datalist id="vs-l"></datalist></form><p class="small" id="vs-e" role="status"></p><div id="vs-b"></div></dialog>
+<dialog class="dlg" id="card" aria-labelledby="card-t"><div class="dlg-h"><h2 id="card-t">Share <bdi></bdi></h2></div><div class="dlg-g"><div class="pv"><canvas role="img"></canvas></div>
+<div class="dlg-s"><div id="picks"><p class="small" id="pk-t">Badge on the card</p><div class="pk" role="group" aria-labelledby="pk-t"></div></div>
+<div class="shp"><span class="small">Shape</span><div class="seg" role="group" aria-label="Shape"><button type="button" value="wide">Wide</button><button type="button" value="tall">Tall</button></div></div>
+<div class="to"><p class="small" id="hint"></p><button type="button" class="btn btn-solid" id="send">Share post</button><a class="btn" target="_blank" rel="noopener">LinkedIn</a><a class="btn" target="_blank" rel="noopener">X</a><a class="btn" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn half" id="link"><span aria-live="polite">Copy link</span></button><button type="button" class="btn btn-solid half" id="save">Save image</button><!--slot picture--><div class="rp" id="rp"><img alt="" height="24"><button type="button" class="tl" id="readme"><span aria-live="polite">Copy this rank picture for a README</span></button></div><!--/slot--></div></div></div></dialog>
+</div>
+<script src="data.js"></script>
+<script>
+// D is what build.py wrote to data.js: meta, orgs, cities and badges.
+const $=id=>document.getElementById(id),n=x=>Number(x).toLocaleString('en'),STEP=25,MOST=200,D=window.DATA;
+if(!D||!(D.cities||[]).length)$('tab-cities').remove();
+const tabs=['orgs','people','cities'].filter(v=>$('tab-'+v));
+if(tabs.includes('people'))$('find').placeholder='Name or username';
+const ICON={up:'M8 14a.75.75 0 0 1-.75-.75V4.56L4.03 7.78a.75.75 0 0 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1-1.06 1.06L8.75 4.56v8.69A.75.75 0 0 1 8 14Z',
+ down:'M8 2a.75.75 0 0 1 .75.75v8.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.22 3.22V2.75A.75.75 0 0 1 8 2Z',
+ none:'M3.75 7.25a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5Z',
+ close:'M3.5 3.5l9 9M12.5 3.5l-9 9',
+ chev:'M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z'};
+// What is shown: the list, the search, the filters (`by` an organization, `town` a city, `size` of the team), the order, the period in
+// days, the first row and how many, and the row that is open. After `limit` rows, more load only with the button.
+let view='orgs',q='',by='',town='',size='',sort='total',span=365,from=0,shown=STEP,limit=MOST,open=null;
+// Set once from the data: the days in the monthly charts, the scan that ranks are compared with, whether the last month is unfinished.
+let MONTHS=[],covers='',since='',running=true;const orgOf=new Map;
+// An element with a class and children. `n` writes a number, `$` finds an id.
+function el(tag,cls,...kids){const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids);return e}
+function icon(name,size,cls){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');
+ for(const [k,v] of Object.entries({width:size,height:size,viewBox:'0 0 16 16',fill:'currentColor','aria-hidden':'true',class:cls||''}))s.setAttribute(k,v);
+ p.setAttribute('d',ICON[name]);s.append(p);return s}
+const day=(t,o)=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC',...o}).replace(/Sept\b/,'Sep'),label=r=>r.name||r.login,people=o=>o.size||o.members.length;
+// What a list can be ranked by: its name, the score, the periods it works for, and the only lists that have it.
+const AT={30:0,90:1,365:2},SPANS=[[30,'30 days'],[90,'90 days'],[365,'Year']],
+  SIZES=[['','Any size'],['2','2 people'],['3-9','3 to 9 people'],['10','10+ people']];
+const total=r=>span===365?r.total:r.recent[AT[span]],
+  fits=r=>{const k=people(r);return size==='2'?k===2:size==='3-9'?k>2&&k<10:size==='10'?k>9:true};
+const SORTS={total:['Contributions',total,[30,90,365]],
+  each:['Avg per person',r=>Math.round(total(r)/people(r)),[30,90,365],['orgs','cities']],
+  growth:['Growth',r=>r.recent[AT[span]]-r.recent[AT[span]+2],[30,90]]};
+const score=r=>SORTS[sort][1](r),yearly=()=>sort==='total'&&span===365,plain=()=>yearly()&&!size&&!town,signed=x=>(x>0?'+':x<0?'\u2212':'')+n(Math.abs(x)),shows=x=>sort==='growth'?signed(x):n(x);
+let made='',order=[],place=new Map;
+const NOUNS={orgs:['organization','organizations'],people:['person','people'],cities:['city','cities']},
+  noun=(v,k)=>NOUNS[v][k===1?0:1],has=(k,v)=>!SORTS[k][3]||SORTS[k][3].includes(v);
+// The chosen list in order, and the rank of each row in it. Rows with nothing in the period are left out.
+function ranking(){const id=[view,sort,span,size,town].join();if(id===made)return order;made=id;
+ order=D[view].filter(r=>(view!=='orgs'||fits(r))&&(view!=='people'||!town||r.city===town)&&
+  (sort==='growth'?r.recent[AT[span]]||r.recent[AT[span]+2]:score(r)>0))
+  .sort((a,b)=>score(b)-score(a));
+ place=new Map;order.forEach((r,i)=>{const p=order[i-1];place.set(r,p&&score(p)===score(r)?place.get(p):i+1)});return order}
+// The bars are calendar months and the last one is the current month so far. `range` holds the exact days of each.
+function months(m,count){const last=Date.parse(m.last||m.updated.slice(0,10)),d=new Date(last),at=i=>Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-count+1+i,1),
+  first=m.first?Date.parse(m.first):last-364*864e5,short={month:'short'},end={month:'short',year:'numeric'};
+ covers=`${day(first,end)} to ${day(last,end)}`;
+ return Array.from({length:count},(_,i)=>({name:day(at(i),{...short,day:undefined}).slice(0,3),range:`${i?day(at(i),short):day(first,new Date(first).getUTCFullYear()<new Date(at(0)).getUTCFullYear()?end:short)} to ${day(i<count-1?at(i+1)-864e5:last,end)}`}))}
+function picture(cls,r){const i=el('img');i.alt='';i.loading='lazy';i.src=r.avatar.replace('s=80','s=120');return el('span',cls,i)}
+function change(r){const d=r.was==null?0:r.was-r.rank,kind=r.was==null?'new':d>0?'up':d<0?'down':'none',s=el('span','ch ch-'+kind);
+ if(!since||!plain()||view==='cities')return '';
+ const by=Math.abs(d),say=el('span','',kind==='new'?'New':by>999?Math.round(by/1000)+'k':d?n(by):'');say.setAttribute('aria-hidden','true');
+ s.append(el('span','sr',kind==='new'?'New since '+since:kind==='none'?'No change':(d>0?'Up ':'Down ')+n(Math.abs(d))));
+ if(kind!=='new')s.append(icon(kind,16));s.append(say);return s}
+const activity=m=>{const top=Math.max(...m);return `Contributions over the last 12 months. Busiest: ${MONTHS[m.indexOf(top)].range}, ${n(top)}.`};
+function bar(v,i,m){const top=Math.max(...m,1),b=el('i',(i===m.indexOf(top)?'peak':'')+(running&&i===m.length-1?' now':''));
+ b.style.height=Math.max(4,v/top*100).toFixed(1)+'%';b.title=`${MONTHS[i].range}: ${n(v)}`;return b}
+// The crown on the picture of a top 3 row. Its colors come from .cr-1 to .cr-3 in the styles.
+const CROWN='<svg viewBox="0 0 32 28" aria-hidden="true"><defs><g id="crown" stroke-linejoin="round"><path d="M5 11 10.500 16 16 6l5.500 10L27 11l-2.200 13H7.200Z"/><circle cx="5" cy="10" r="2.300"/><circle cx="16" cy="5" r="2.300"/><circle cx="27" cy="10" r="2.300"/></g></defs><use href="#crown" fill="#0d0e11" stroke="#0d0e11" stroke-width="4"/><use href="#crown" fill="var(--c)"/><path d="M7.700 20.500h16.600l-.6 3.900H8.300Z" fill="var(--d)"/></svg>';
+function crowned(logo,rank){const e=el('span','cr cr-'+rank,logo);e.insertAdjacentHTML('beforeend',CROWN);return e}
+// The icon of the site for the canvas, as in favicon.svg: the palm, and the command line under it.
+const PALM=new Path2D('M20.1 23.06V10.6M20.1 10.6C17.23 6.91 11.9 7.73 10.67 13.47M20.1 10.6C22.97 6.91 28.3 7.73 29.53 13.47M20.1 10.6C19.28 7.32 16.82 5.27 13.95 5.27M20.1 10.6C20.92 7.32 23.38 5.27 26.25 5.27'),PROMPT=new Path2D('M3.9 17.2l4.4 4.5-4.4 4.5M12.8 27.7H27.4');
+// The same crown for the canvas, w wide with its corner at (px,py). `u` is the size of one unit.
+const PEAKS=new Path2D('M5 11 10.5 16 16 6l5.500 10L27 11l-2.200 13H7.200ZM2.700 10a2.300 2.300 0 1 0 4.600 0a2.300 2.300 0 1 0-4.600 0M13.700 5a2.300 2.300 0 1 0 4.600 0a2.300 2.300 0 1 0-4.600 0M24.700 10a2.300 2.300 0 1 0 4.600 0a2.300 2.300 0 1 0-4.600 0'),BAND=new Path2D('M7.700 20.500h16.600l-.6 3.900H8.300Z');
+function drawCrown(x,rank,px,py,w,u){const [gold,band]=[['#ffc83d','#d9921a'],['#dfe4ea','#98a3b0'],['#dd935d','#9f5b2e']][rank-1];
+ x.save();x.translate((px+w/2)*u,(py+w*.4375)*u);x.rotate(-20*Math.PI/180);x.scale(w*u/32,w*u/32);x.translate(-16,-14);x.lineJoin='round';
+ x.fillStyle=x.strokeStyle='#14171c';x.lineWidth=4;x.stroke(PEAKS);x.fillStyle=gold;x.fill(PEAKS,'nonzero');x.fillStyle=band;x.fill(BAND);x.restore()}
+function image(cls,m,kids){const e=el('div',cls,...kids);e.setAttribute('role','img');e.setAttribute('aria-label',activity(m));return e}
+const spark=m=>m&&m.length?image('spark',m,m.map(bar)):'';
+// A phone opens its own share menu for the page.
+const menu=matchMedia('(pointer:coarse)').matches&&!!navigator.share;
+async function copy(button,text,hash){const s=button.querySelector('span');let ok='Link copied';
+ try{await navigator.clipboard.writeText(location.href.split('#')[0]+hash)}catch{ok='Copy the page address'}s.textContent=ok;setTimeout(()=>s.textContent=text,2400)}
+// Raise the number at the end when a badge's file changes, so that browsers load it again.
+const badgeFile=k=>`badges/${k}.svg?4`;
+// A badge logo with how many times it was earned.
+function logo(k,times,cls){const i=el('img'),e=el('span','bdg'+(cls||''),i);i.alt='';i.width=i.height=96;i.loading='lazy';i.src=badgeFile(k);e.dataset.badge=k;e.dataset.times=times;
+ if(times>1){const x=el('span','mx','x'+times);x.style.background=D.badges[k].tint;e.append(x)}return e}
+const title=k=>D.badges[k].name.replace('-','\u2011'),told=(k,t)=>D.badges[k].name+(t>1?`, earned ${t} times`:D.badges[k].year?', earned this year':', earned once');
+const tip=el('div','tip');tip.hidden=true;tip.setAttribute('aria-hidden','true');document.body.append(tip);
+// Shows the name and line of the badge in `at`, or hides them.
+function hint(at){const b=at&&(at.dataset.badge?at:at.querySelector('[data-badge]'));tip.hidden=!b;if(!b)return;
+ (at.closest('dialog')||document.body).append(tip);const k=b.dataset.badge;tip.replaceChildren(el('b','',title(k)+(b.dataset.times>1?' x'+b.dataset.times:'')),D.badges[k].line);
+ const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,x=Math.max(8,Math.min(r.left+r.width/2-w/2,document.documentElement.clientWidth-w-8)),y=r.top-h-10;
+ tip.style.transform=`translate(${Math.round(x)}px,${Math.round(y<8?r.bottom+10:y)}px)`}
+const holder=e=>e.target.closest&&e.target.closest('.row .bdg,.bs');
+document.addEventListener('pointerover',e=>hint(e.pointerType==='mouse'?holder(e):null));document.addEventListener('focusin',e=>hint(e.target.matches(':focus-visible')?holder(e):null));
+document.addEventListener('focusout',()=>hint());document.documentElement.addEventListener('pointerleave',()=>hint());addEventListener('scroll',()=>hint(),{passive:true});
+document.addEventListener('click',()=>hint());document.addEventListener('keydown',e=>{if(e.key==='Escape')hint()});
+// The first three badges of a row, and how many more there are.
+function few(r,cls){const all=r.badges||[],e=el('div','row '+cls,...all.slice(0,3).map(([k,t])=>{const b=logo(k,1);b.dataset.times=t;return b}));
+ if(!all.length)return '';
+ if(all.length>3){const m=el('span','mo','+'+(all.length-3));m.setAttribute('aria-hidden','true');e.append(m)}e.setAttribute('role','img');
+ e.setAttribute('aria-label',`${all.length} ${all.length===1?'badge':'badges'}: ${all.slice(0,3).map(([k,t])=>told(k,t)).join('; ')}${all.length>3?`; and ${all.length-3} more`:''}`);return e}
+// The window with every badge, and the buttons that open it.
+const seeAll=b=>{b.type='button';b.textContent='All badges';b.setAttribute('aria-haspopup','dialog');b.onclick=()=>{
+ for(const p of $('key').querySelectorAll('.ky-h')){const b=D.badges[p.dataset.badge],solo=view==='people';
+  p.textContent=solo&&b.people==null?'Organizations only':`Held by ${n(solo?b.people:b.held)} of ${n(D[solo?'people':'orgs'].length)} ${noun(solo?'people':'orgs',2)}`}
+ $('key').showModal()};return b};
+const held=k=>{const p=el('p','ky-h');p.dataset.badge=k;return p};
+function key(){const groups=new Map;for(const [k,b] of Object.entries(D.badges))groups.set(b.group,[...(groups.get(b.group)||[]),[k,b]]);
+ $('key-t').textContent=`All ${Object.keys(D.badges).length} badges`;seeAll($('keys'));
+ $('key').lastElementChild.append(...[...groups].map(([g,list])=>el('section','',el('h3','',g),el('ul','',...list.map(([k,b])=>el('li','',logo(k,1),el('div','',el('h4','',title(k)),el('p','',b.rule),held(k))))))))}
+// The badges in an open row: all of them, and a card about the chosen one.
+function badges(r){const shelf=el('div','shelf'),card=el('div','card');
+ shelf.setAttribute('role','group');shelf.setAttribute('aria-label','Badges');card.setAttribute('aria-live','polite');
+ const pick=([k,t],button)=>{const b=D.badges[k];for(const x of shelf.children)x.setAttribute('aria-pressed',x===button);
+  card.replaceChildren(el('div','card-a',logo(k,t,' big'),el('div','',el('h4','',title(k)),el('p','card-l',b.line))),el('p','card-r',b.rule),
+   el('dl','',el('div','',el('dt','','Earned'),el('dd','fig',t>1?t+' times':b.year?'This year':'Once')),el('div','',el('dt','','Held by'),el('dd','fig',`${n(view==='people'?b.people:b.held)} of ${n(D[view].length)} ${noun(view,2)}`))))};
+ for(const [k,t] of r.badges){const b=el('button','bs',logo(k,t),el('span','bs-n',title(k)));b.type='button';b.setAttribute('aria-label',told(k,t));b.onclick=()=>pick([k,t],b);shelf.append(b)}
+ pick(r.badges[0],shelf.firstChild);const count=r.badges.length;
+ return el('section','bx',el('div','bx-t',el('div','',el('h3','bx-h',`${count} ${count===1?'badge':'badges'}`),el('p','small bx-p',D.meta.badges)),seeAll(el('button','tl'))),el('div','bx-g',shelf,card))}
+// The share card is drawn in the browser, once for the preview and once, larger, for the image that gets saved. Sizes are in hundredths of its width.
+const DISPLAY='"Bricolage Grotesque","IBM Plex Sans Arabic",sans-serif',TEXT='"IBM Plex Sans Arabic",sans-serif',pictures=new Map;
+const load=k=>{if(!pictures.has(k)){const i=new Image;i.src=badgeFile(k);pictures.set(k,i.decode().then(()=>i))}return pictures.get(k)};
+// The picture from GitHub, or nothing (the card then shows the initials) if GitHub does not answer in time.
+// A late picture is put on the card when it comes. One that failed is asked for again when the window opens again.
+const missing=new Set,face=r=>{const k='@'+r.login;if(!pictures.has(k)){const i=new Image;i.crossOrigin='anonymous';i.src=r.avatar.replace('s=80','s=460');
+ const got=i.decode().then(()=>i);let late=false;pictures.set(k,Promise.race([got,new Promise((_,no)=>setTimeout(no,1200))]).catch(()=>{late=true;missing.add(k)}));
+ got.then(()=>{if(!late)return;missing.delete(k);pictures.set(k,got);if($('card').open)choose({})},()=>{})}return pictures.get(k)};
+// What the share window shows: {r, other (when two are compared), list, k (the badge), tall, text, file, image}. The counter
+// tells a drawing that finishes late that a newer one was asked for.
+let sharing,asked=0;
+// The canvas and what both cards draw with. `u` is the size of one unit. The preview has exactly the pixels it takes on the screen,
+// because browsers shrink a canvas roughly and its text would look jagged.
+function easel(c,tall){let W=tall?2160:2400,H=tall?2700:1260;c.width=W;c.height=H;c.className=tall?'tall':'';
+ const shown=c.isConnected&&Math.round(parseFloat(getComputedStyle(c).width)*devicePixelRatio);if(shown>0){H=Math.round(shown*H/W);W=shown;c.width=W;c.height=H}
+ const u=W/100,x=c.getContext('2d');x.fillStyle='#14171c';x.textAlign='left';x.direction='ltr';
+ // Text with a CSS-like line box; returns the y below it.
+ const font=(w,s,f,gap=0)=>{x.font=`${w} ${s*u}px ${f}`;if('letterSpacing' in x)x.letterSpacing=gap*s*u+'px'};
+ const line=(t,px,y,s,lh)=>{const m=x.measureText('x'),a=m.fontBoundingBoxAscent,d=m.fontBoundingBoxDescent;x.fillText(t,px*u,y*u+(s*lh*u-a-d)/2+a);return y+s*lh};
+ const wrap=(t,width,most)=>{const out=[];for(const w of t.split(/\s+/)){const last=out[out.length-1];if(last!==undefined&&x.measureText(last+' '+w).width<=width*u)out[out.length-1]=last+' '+w;else out.push(w)}if(out.length>most){out.length=most;out[most-1]+='…'}return out};
+ const even=(t,width)=>{const lines=wrap(t,width,9).length;let w=width;while(w>5&&wrap(t,w-1,9).length===lines)w--;return wrap(t,w,9)};
+ const box=([a,b,w,h],color)=>{x.fillStyle=color;x.fillRect(Math.floor(a*u),Math.floor(b*u),Math.ceil(w*u)+1,Math.ceil(h*u)+1)};
+ // A logo or a round picture, with the initials when there is none, a crown for the top 3 and the name beside it. Returns the y below them.
+ const who=(r,own,left,y,room,ink,round,least=0)=>{const name=label(r).trim(),mark=tall?12:7.6,shift=mark+(tall?3:1.8);let size=(tall?[6.8,5.8,4.6]:[5.2,4.4,3.1])[name.length>34?2:name.length>20?1:0];font(600,size,DISPLAY,-.02);let names=even(name,room-shift);
+  // Two lines at most, and no word wider than its place.
+  while(size>1.6&&(names.length>2||names.length*size*1.08>(tall?14.8:9.6)||names.some(l=>x.measureText(l).width>(room-shift)*u))){size-=.1;font(600,size,DISPLAY,-.02);names=even(name,room-shift)}
+  const block=names.length*size*1.08,high=Math.max(block,mark,least),my=y+(high-mark)/2;x.save();x.beginPath();x.roundRect(left*u,my*u,mark*u,mark*u,mark*(round?.5:.2)*u);x.fillStyle='#fff';x.fill();x.clip();
+  if(own)x.drawImage(own,(left-mark*.025)*u,(my-mark*.025)*u,mark*1.05*u,mark*1.05*u);
+  else{const w=name.split(/\s+/),f=tall?4.4:2.7;x.fillStyle='#14171c';x.textAlign='center';font(600,f,DISPLAY);line(w.length>1?[...w[0]][0]+[...w[1]][0]:[...name].slice(0,2).join(''),left+mark/2,my+(mark-f)/2,f,1)}
+  x.restore();x.fillStyle=ink;font(600,size,DISPLAY,-.02);if(r.rank<=3)drawCrown(x,r.rank,left-mark*.3,my-mark*.393,mark*.735,u);
+  let ny=y+(high-block)/2;for(const l of names)ny=line(l,left+shift,ny,size,1.08);return y+high};
+ // The name of the site, at the bottom.
+ const sign=(left,ink)=>{const foot=tall?3.3:2.1,tile=foot*1.9,fy=H/u-(tall?5:3.8)-foot*1.2;x.save();x.translate(left*u,(fy+(foot*1.2-tile)/2)*u);x.scale(tile*u/32,tile*u/32);
+  x.fillStyle='#0d0e11';x.beginPath();x.roundRect(0,0,32,32,7);x.fill();x.translate(16,16);x.scale(.94,.94);x.translate(-16.7,-16.45);x.lineCap=x.lineJoin='round';
+  x.lineWidth=3.1;x.strokeStyle='#5ba368';x.stroke(PALM);x.lineWidth=3;x.strokeStyle='#c4ebca';x.stroke(PROMPT);x.restore();
+  x.fillStyle=ink;font(600,foot,DISPLAY);line('Saudi Arabia GitHub Leaderboard',left+tile+foot*.55,fy,foot,1.2)};
+ return {x,u,high:H/u,font,line,even,box,who,sign}}
+const typefaces=text=>Promise.all([[700,DISPLAY],[600,DISPLAY],[600,TEXT],[500,TEXT],[400,TEXT]].map(([w,f])=>document.fonts.load(`${w} 40px ${f}`,text+'#1')));
+async function paint(c){if(sharing.other)return paintBoth(c);const {r,k,tall,list}=sharing,person=list==='people',of=`${n(D[list].length)} ${noun(list,2)}`,turn=asked,
+  hero=(r.badges||[]).find(b=>b[0]===k),rest=(r.badges||[]).filter(b=>b!==hero),name=label(r).trim(),top=r.rank<=10,best=person&&!top&&topShare(r),b=hero&&D.badges[k];
+ const wanted=[hero,...(tall?[]:rest.slice(0,5))].filter(Boolean).map(x=>load(x[0])),[logos,own]=await Promise.all([Promise.all(wanted),face(r),typefaces(name)]);if(turn!==asked)return;
+ const {x,u,high,font,line,even,box,who,sign}=easel(c,tall),panel=tall?[0,0,100,66]:[57,0,43,high],side=tall?[0,66,100,high-66]:[0,0,57,high];
+ box(side,b?b.tint:'#d9eedc');box(panel,b?b.bg:'#1f5c2e');
+ // Name, rank and totals
+ const left=side[0]+(tall?6.4:4.8),room=side[2]-(tall?12.8:7.8),small=tall?3.6:2.3;let y=who(r,own,left,side[1]+(tall?5:4.6),room,'#14171c',person);
+ let big=tall?(top?19:16):top?17:11.5;const lead=top?'#'+r.rank:best||n(r.total);y+=1.2;font(700,big,DISPLAY,-.05);big*=Math.min(1,room*u/x.measureText(lead).width);font(700,big,DISPLAY,-.05);const wide=x.measureText(lead).width/u,m=x.measureText('x'),base=(big*(top?.92:1.05)*u-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent;line(lead,left,y,big,top?.92:1.05);
+ font(500,small,TEXT);x.fillText(top?'of '+of:best?'':'contributions',(left+wide+(tall?2.4:1.6))*u,y*u+base);y+=big*(top?.92:1.05)+1.4;
+ font(600,small,TEXT);y=line(top?n(r.total)+' contributions':`Rank ${n(r.rank)} of ${person?of:n(D.orgs.length)}`,left,y,small,1.4);font(400,small,TEXT);y=line(best?n(r.total)+' contributions, last 365 days':person?'Last 365 days':`${n(people(r))} people, last 365 days`,left,y,small,1.4);
+ if(!tall&&rest.length){y+=1.8;const few=logos.slice(hero?1:0);few.forEach((i,j)=>x.drawImage(i,(left+j*5.7)*u,y*u,4.9*u,4.9*u));if(rest.length>5){font(600,2.1,TEXT);line('+'+(rest.length-5),left+few.length*5.7+.4,y+1.4,2.1,1)}}
+ sign(left,'#14171c');
+ // Badge, or the rank for a row without one
+ const mid=panel[0]+panel[2]/2;x.textAlign='center';x.fillStyle=b?b.on:'#fff';
+ if(!hero){let s=tall?46:26;font(700,s,DISPLAY,-.06);s*=Math.min(1,(panel[2]-10)*u/x.measureText('#'+n(r.rank)).width);font(700,s,DISPLAY,-.06);line('#'+n(r.rank),mid,(panel[3]-s)/2,s,1)}
+ else{const s=tall?40:30,[hn,hl]=tall?[5.6,3.7]:[3.6,2.3],[p1,p2]=tall?[3,1]:[2.6,.7],inner=panel[2]-(tall?12:5.2);font(600,hn,DISPLAY,-.015);const names=even(b.name,inner);font(400,hl,TEXT);const lines=even(b.line,inner);
+  let py=(panel[3]-(s+p1+names.length*hn*1.1+p2+lines.length*hl*1.3))/2;x.save();x.translate(mid*u,(py+s/2)*u);x.rotate(-5*Math.PI/180);x.drawImage(logos[0],-s/2*u,-s/2*u,s*u,s*u);
+  if(hero[1]>1){const f=tall?6.4:5,t='x'+hero[1];font(600,f,TEXT,-.02);const w=x.measureText(t).width/u+f*.8,h=f*1.35,px=s/2*1.1-w,pyy=s/2*.98-h,ring=tall?.8:.6;const pill=(g,color)=>{x.fillStyle=color;x.beginPath();x.roundRect((px-g)*u,(pyy-g)*u,(w+2*g)*u,(h+2*g)*u,(h/2+g)*u);x.fill()};pill(ring,'#fff');pill(0,b.tint);x.fillStyle='#14171c';line(t,px+w/2,pyy,f,1.35)}
+  x.restore();x.fillStyle=b.on;py+=s+p1;font(600,hn,DISPLAY,-.015);for(const l of names)py=line(l,mid,py,hn,1.1);py+=p2;font(400,hl,TEXT);for(const l of lines)py=line(l,mid,py,hl,1.3)}
+ c.setAttribute('aria-label',`${name}, rank ${n(r.rank)} of ${of}, ${n(r.total)} contributions${hero?`. Badge: ${told(...hero)}`:''}`)}
+// The card of a comparison: a half for each, with the higher figure of each line in bold.
+async function paintBoth(c){const {r,other,tall,list}=sharing,both=[r,other],person=list==='people',turn=asked,[a,b]=await Promise.all([face(r),face(other),typefaces(both.map(label).join(' '))]);if(turn!==asked)return;
+ const {x,u,high,font,line,box,who,sign}=easel(c,tall),small=tall?3.4:2.3,split=57,lines=[['Contributions',o=>o.total],person?['Active days',o=>o.active[2]]:['Per person',o=>Math.round(o.total/people(o))],['Last 30 days',o=>o.recent[0]]];
+ both.forEach((o,i)=>{const [bx,by,bw,bh]=tall?[0,i*split,100,i?high-split:split]:[i*50,0,50,high],ink=i?'#ffffff':'#14171c',left=bx+(tall?6.4:4.8),room=bw-(tall?12.8:9.6);box([bx,by,bw,bh],i?'#1f5c2e':'#d9eedc');x.fillStyle=ink;
+  let y=who(o,i?b:a,left,by+(tall?5:4.6),room,ink,person,tall?13.6:9.6),big=tall?16:12.5;const lead='#'+n(o.rank),full=big;y+=tall?.6:1;font(700,big,DISPLAY,-.05);big*=Math.min(1,room*u/x.measureText(lead).width);font(700,big,DISPLAY,-.05);line(lead,left,y+full-big,big,1);y+=full+(tall?1:1.4);
+  for(const [title,by] of lines){x.globalAlpha=.35;x.fillRect(left*u,y*u,room*u,Math.max(1,.12*u));x.globalAlpha=1;font(400,small,TEXT);x.textAlign='left';line(title,left,y+.7,small,1.5);const won=by(o)>=by(both[1-i]);font(won?600:400,small,TEXT);x.textAlign='right';line(n(by(o)),left+room,y+.7,small,1.5);y+=small*1.5+1.4}
+  x.textAlign='left'});
+ sign(tall?6.4:4.8,tall?'#ffffff':'#14171c');x.textAlign='right';x.fillStyle='#ffffff';font(400,tall?3.3:2.1,TEXT);line('Last 365 days',tall?93.6:95.2,high-(tall?5:3.8)-(tall?3.3:2.1)*1.2,tall?3.3:2.1,1.2);
+ // Between the two
+ const round=tall?5:3.4,[mx,my]=tall?[50,split]:[50,21.5];x.beginPath();x.arc(mx*u,my*u,round*u,0,7);x.fillStyle='#14171c';x.fill();x.fillStyle='#ffffff';x.textAlign='center';font(600,round*.8,DISPLAY);line('vs',mx,my-round*.44,round*.8,1);
+ c.setAttribute('aria-label',both.map(o=>`${label(o).trim()}, rank ${n(o.rank)}, ${n(o.total)} contributions`).join('. '))}
+// Changes what is shared: draws the card again, and writes the text and the links of the post.
+function choose(change){Object.assign(sharing,change);sharing.file=null;const {r,other,k,tall,list}=sharing,d=$('card');
+ for(const b of d.querySelectorAll('.pk .bs'))b.setAttribute('aria-pressed',b.value===k);
+ for(const b of d.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',(b.value==='tall')===tall);
+ const got=!other&&(r.badges||[]).find(b=>b[0]===k),url=location.href.split('#')[0]+(other?pair(r,other):'#@'+r.login),q=encodeURIComponent,of=`${n(D[list].length)} ${noun(list,2)} on the Saudi Arabia GitHub Leaderboard`;
+ const text=(other?`${label(r).trim()} is number ${n(r.rank)} and ${label(other).trim()} is number ${n(other.rank)} of ${of}, with ${n(r.total)} and ${n(other.total)} contributions in the last 365 days.`
+  :`${label(r).trim()} is number ${n(r.rank)} of ${of}, with ${n(r.total)} contributions in the last 365 days.${got?`\n\nBadge: ${D.badges[k].name}${got[1]>1?' x'+got[1]:''}. ${D.badges[k].line}`:''}`)+'\n\n'+url;
+ const [li,tw,wa]=d.querySelectorAll('.to a');
+ // LinkedIn previews a link in the place of the image, so its text has none.
+ li.href='https://www.linkedin.com/feed/?shareActive=true&text='+q(text.replace('\n\n'+url,''));
+ tw.href='https://x.com/intent/post?text='+q(got?text.replace(' '+D.badges[k].line,''):text);
+ wa.href='https://wa.me/?text='+q(text);
+ sharing.text=text;
+ const now=sharing,mine=++asked,large=el('canvas'),image=paint(d.querySelector('canvas')).then(()=>mine===asked&&paint(large)).then(()=>new Promise(done=>large.toBlob(done)))
+  .then(b=>{if(mine!==asked)return sharing.image;return now.file=new File([b],[r,other].filter(Boolean).map(o=>o.login).join('-')+'-leaderboard.png',{type:'image/png'})});sharing.image=image}
+// Another window size or zoom takes another preview.
+let resized;addEventListener('resize',()=>{clearTimeout(resized);resized=setTimeout(()=>{if($('card').open)choose({})},200)});
+// Sites cannot attach an image to a post through a link. Phones can pass the text and image to an app; elsewhere the image is saved or copied first.
+const phone=matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]});
+// iPhones only share right after a tap, so nothing is waited for when the image is ready.
+async function send(){try{navigator.clipboard.writeText(sharing.text).catch(()=>{})}catch{}try{await navigator.share({text:sharing.text,files:[sharing.file||await sharing.image]})}
+ catch(e){if(e.name!=='AbortError')$('hint').textContent='Your phone did not open the share menu. Try again, or save the image. The text is copied.'}}
+async function save(){const f=sharing.file||await sharing.image,a=el('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+// The picture is drawn again with every update, so the rank in a README stays right.
+async function readme(button,r){const s=button.firstChild,was=s.textContent,home=location.origin+location.pathname.replace(/index\.html$/,'');
+ let ok='Copied. Paste it in your README';try{await navigator.clipboard.writeText(`[![Rank on the Saudi Arabia GitHub Leaderboard](${home}rank/${r.login.toLowerCase()}.svg)](${home}#@${r.login})`)}catch{ok='Could not copy'}
+ s.textContent=ok;setTimeout(()=>s.textContent=was,2400)}
+// LinkedIn does not take a pasted image, so its card is saved to be added with the photo button.
+async function post(e){e.preventDefault();const href=e.currentTarget.href;if(href.includes('linkedin'))await save();else try{await navigator.clipboard.write([new ClipboardItem({'image/png':sharing.file||sharing.image})])}catch{}
+ const w=window.open(href,'_blank');if(w)w.opener=null;else location.href=href}
+// The share window for one row, or for two that are compared.
+function share(r,open,other){const d=$('card'),all=other?[]:r.badges||[];for(const k of missing)pictures.delete(k);missing.clear();
+ d.querySelector('bdi').textContent=[r,other].filter(Boolean).map(o=>label(o).trim()).join(' and ');$('picks').hidden=!all.length;
+ d.querySelector('.pk').replaceChildren(...all.map(([k,t])=>{const b=el('button','bs',logo(k,1));b.firstChild.dataset.times=t;b.type='button';b.value=k;b.setAttribute('aria-label',told(k,t));b.onclick=()=>choose({k});return b}));
+ for(const b of d.querySelectorAll('.seg button'))b.onclick=()=>choose({tall:b.value==='tall'});
+ $('link').onclick=()=>copy($('link'),'Copy link',other?pair(r,other):'#@'+r.login);
+ $('save').onclick=save;
+ if($('rp')){$('rp').hidden=!!other;$('rp').firstChild.src=`rank/${r.login.toLowerCase()}.svg`;$('rp').firstChild.alt=`Rank ${r.rank} of ${D.orgs.length}`;$('readme').onclick=()=>readme($('readme'),r)}
+ for(const a of d.querySelectorAll('.to a')){a.hidden=phone;a.onclick=post}$('send').hidden=!phone;$('send').onclick=send;$('save').classList.toggle('btn-solid',!phone);
+ $('hint').textContent=phone?'Opens your apps with the post and image. The text is also copied, in case an app leaves it out.':'Opens a post with the text written. LinkedIn: the image is saved, so add it with the photo button. X and WhatsApp: the image is copied, so paste it in.';
+ sharing={r,other,list:view,tall:false,k:open?open.dataset.badge:(all[0]||[])[0]};d.showModal();choose({})}
+// How many of the people linked to an organization are counted for it.
+function tally(r){const s=`${n(people(r))} of ${n(r.linked)} linked people counted`,e=el('span','',el('span','sr',s)),t=el('span','',`${n(people(r))} of ${n(r.linked)}`);t.setAttribute('aria-hidden','true');e.title=s;e.append(t);return e}
+// One row of the table. The details of an open row are added under it by toggle.
+function row(r){const org=view==='orgs',city=view==='cities',at=place.get(r),each=SORTS.each[1],tr=el('tr',(at<=3?'lead3':'')+(org?' o':'')),
+  av=city?'':picture(org?'av av-o':'av',r),
+  nm=el('button','nm',el('bdi','',...marked(label(r))),icon('chev',16,'chev')),
+  who=el('div','',nm,...(city?[]:[el('span','us','@',...marked(r.login))])),name=el('th','',el('div','who',av,who));
+ nm.type='button';nm.setAttribute('aria-expanded',false);name.scope='row';
+ if(!city&&at<=3)who.before(crowned(av,at));
+ const o=view==='people'&&orgOf.get(r.login);if(o)who.append(el('span','nt',picture('av av-o',o),el('bdi','',label(o))))
+ if(r.removed)who.append(el('span','nt',n(r.removed)+' subtracted as estimated automation'));
+ if(org)who.append(el('span','nt slim',`${people(r)===r.linked?'':n(people(r))+' of '}${n(r.linked)} people \u00b7 ${n(each(r))} each`),few(r,'slim'));else if(city)who.append(el('span','nt slim',`${n(r.size)} people \u00b7 ${n(each(r))} each`));
+ tr.append(el('td','rk',el('span',at>999?'fig long':'fig',n(at)),el('span','slim',change(r))),el('td','wide',change(r)),name,...(org?[el('td','wide bc',few(r,''))]:[]),el('td','wide',spark(r.months)));
+ if(org||city)tr.append(el('td','wide num',city?n(r.size):tally(r)),el('td','wide num',n(sort==='each'?total(r):each(r))));
+ tr.append(el('td','tt num',el('span',score(r)>=1e6?'fig long':'fig',shows(score(r))),el('div','slim',spark(r.months))));
+ tr.onclick=e=>{if(!e.target.closest('a')&&!String(getSelection()))toggle(open===r?null:r)};tr.row=r;return tr}
+// The best share of the list someone is in, said only for the top half.
+const topShare=r=>{const p=100*r.rank/D.people.length;return p>50?'':`Top ${p<1?Math.max(.1,Math.ceil(p*10)/10):Math.ceil(p)}%`};
+// The rank in each month, on that month's contributions alone. A month without any has no rank. The best and the lowest are labeled, once for each run of months.
+const monthly={};
+function race(r){const all=monthly[view]||(monthly[view]=MONTHS.map((_,m)=>D[view].map(o=>o.months[m]).sort((a,b)=>b-a))),at=r.months.map((v,m)=>v?all[m].indexOf(v)+1:0),got=at.filter(Boolean);
+ if(got.length<2)return null;
+ const best=Math.min(...got),worst=Math.max(...got),x=i=>(i+.5)/at.length*100,y=v=>worst===best?50:Math.log(v/best)/Math.log(worst/best)*100;
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(svg.namespaceURI,'path');
+ svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');path.setAttribute('d',at.map((v,i)=>v?(at[i-1]?'L':'M')+x(i)+' '+y(v):'').join(''));svg.append(path);
+ const dots=at.map((v,i)=>{const d=el('i',(v===best?'peak':'')+(v===worst&&worst!==best?' low':'')+((v===best||v===worst)&&v!==at[i-1]?' named':''),el('b','','#'+n(v)));d.style.left=x(i)+'%';d.style.top=y(v)+'%';d.hidden=!v;return d}),
+  line=el('div','rl',svg,...dots);
+ line.setAttribute('role','img');line.setAttribute('aria-label','Rank by month: '+at.map((v,i)=>MONTHS[i].name+' '+(v?'#'+n(v):'none')).join(', '));return {line,dots}}
+// Contributions by month, and under it the rank by month. Pointing at a month in either, or tapping it, shows its exact days and total above, and its rank at its point.
+function charts(r){const m=r.months,usual='Contributions by month, '+covers,head=el('p','small',usual),
+  cols=image('cols',m,m.map((v,i)=>{const b=bar(v,i,m);b.removeAttribute('title');return el('div','col',el('b','val',n(v)),el('div','rod',b),el('b','',MONTHS[i].name))})),
+  rank=race(r);
+ const say=at=>{head.textContent=at==null?usual:`${MONTHS[at].range}: ${n(m[at])}`;[...cols.children].forEach((c,i)=>c.classList.toggle('is-at',i===at));if(rank){rank.line.classList.toggle('on',at!=null);rank.dots.forEach((d,i)=>d.classList.toggle('is-at',i===at))}};
+ for(const e of [cols,rank&&rank.line])if(e){e.onpointermove=e.onpointerdown=p=>{const b=e.getBoundingClientRect();say(Math.max(0,Math.min(m.length-1,Math.floor((p.clientX-b.left)/b.width*m.length))))};e.onpointerleave=p=>{if(p.pointerType==='mouse')say()}}
+ return [head,cols,running?el('p','small days',`Striped: ${MONTHS[m.length-1].name} so far.`):'',...(rank?[el('p','small rl-t','Rank by month'),rank.line]:[])]}
+// A year of days, as on GitHub: a column for each week, Sunday at the top. A stronger green is a busier day for this row.
+// On a phone it slides sideways, from the newest days, so that a day is large enough to tap. A month's name stands over the week it starts in.
+// Days can also come in files of PER_FILE, loaded when a row is opened. Those of organizations and cities are already here.
+const PER_FILE=100,files=new Map;
+function loadDays(r){if(r.days)return Promise.resolve();
+ const k=Math.floor(D.people.indexOf(r)/PER_FILE);if(!files.has(k)){const s=el('script');files.set(k,new Promise((ok,no)=>{s.onload=ok;s.onerror=()=>{files.delete(k);no()}}).finally(()=>s.remove()));
+ s.src=`days/${k}.js?v=${encodeURIComponent(D.meta.updated)}`;document.head.append(s)}return files.get(k)}
+// A newer scan may have replaced the files while this page was open: its days end on another date, so they are left out.
+window.gotDays=(k,got)=>{if(got.last===D.meta.last)for(const p of D.people.slice(k*PER_FILE,(k+1)*PER_FILE))p.days=got.days[p.login]};
+const lastDay=()=>Date.parse(D.meta.last||D.meta.updated.slice(0,10)),
+ daily=r=>r.days.split(' ').flatMap(t=>t<0?Array(-t).fill(0):+t),
+ streak=got=>{let best=0,run=0;for(const v of got)best=Math.max(best,run=v?run+1:0);return best};
+function calendar(r){const got=daily(r),at=i=>lastDay()-(got.length-1-i)*864e5,first=new Date(at(0)).getUTCDay(),wide=Math.ceil((first+got.length)/7),
+  seen=[...new Set(got)].filter(Boolean).sort((a,b)=>a-b),top=Math.max(...got),
+  make=(tag,at)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)e.setAttribute(k,at[k]);return e};
+ const usual='Contributions by day',head=el('p','small',usual),d=['','','','',''],names=[],spot=i=>[10*Math.floor((i+first)/7),(i+first)%7*10];
+ for(let i=0;i<got.length;i++){const v=got[i],[x,y]=spot(i),date=new Date(at(i));d[v?Math.ceil(4*(seen.indexOf(v)+1)/seen.length):0]+=`M${x} ${y}h8v8h-8z`;if(!i||date.getUTCDate()===1)names.push([x/10,day(date,{day:undefined,month:'short'})])}
+ const w=10*wide-2,
+   svg=make('svg',{viewBox:`0 0 ${w} 68`,role:'img','aria-label':`Contributions by day. Busiest: ${day(at(got.lastIndexOf(top)),{month:'short'})}, ${n(top)}.`}),
+   mark=make('rect',{width:10,height:10,rx:2}),
+   line=el('div','cal-m',...names.filter(([x],i)=>(i+1<names.length?names[i+1][0]:wide)-x>2).map(([x,name])=>{const b=el('span','',name);b.style.gridColumnStart=x+1;return b}));
+ line.setAttribute('aria-hidden','true');line.style.gridTemplateColumns=`repeat(${wide},minmax(0,1fr))`;mark.style.display='none';
+ svg.append(...d.map((d,i)=>make('path',{d,class:'c'+i})),mark);
+ svg.onpointermove=svg.onpointerdown=e=>{const b=svg.getBoundingClientRect(),
+    i=7*Math.floor((e.clientX-b.left)/b.width*w/10)+Math.min(6,Math.max(0,Math.floor((e.clientY-b.top)/b.height*6.8)))-first;if(i<0||i>=got.length)return;
+   const [x,y]=spot(i);mark.setAttribute('x',x-1);mark.setAttribute('y',y-1);mark.style.display='';
+   head.textContent=`${day(at(i),{weekday:'long'}).replace(',','')}: ${n(got[i])}`;head.classList.add('at')};
+ svg.onpointerleave=e=>{if(e.pointerType!=='mouse')return;mark.style.display='none';head.textContent=usual};
+ // What a phone adds: a key to the colors, and edges that fade while there is more to slide to.
+ const slide=el('div','cal-s',el('div','',line,svg)),key=el('span','slim cal-k','Less',...[0,1,2,3,4].map(i=>el('i','k'+i)),'More'),hint=el('p','small slim cal-i','Swipe right for earlier months');
+ key.setAttribute('aria-hidden','true');
+ slide.onscroll=()=>{const gone=Math.abs(slide.scrollLeft),left=slide.scrollWidth-slide.clientWidth-gone;slide.classList.toggle('all',left<4);slide.classList.toggle('back',gone>4);if(gone>40)hint.classList.add('done')};
+ return el('div','cal',el('div','cal-h',head,key),slide,hint)}
+// Two rows of the same list side by side. The higher figure of each line is the bright one.
+function versusButton(r){
+ const near=()=>{const all=ranking(),i=all.indexOf(r);return all[i-1]||all[i+1]||D[view].find(o=>o!==r)},b=el('button','btn','Compare');
+ if(!near())return '';b.type='button';b.setAttribute('aria-haspopup','dialog');b.onclick=()=>{versus(r,near());$('versus').showModal()};return b}
+function versus(a,b){const box=$('vs-b'),q=$('vs-q'),list=D[view],names=r=>label(r).trim(),
+  find=t=>{const need=fold(t);return need&&(list.find(r=>r!==a&&(fold(r.login)===need||fold(names(r))===need))||list.find(r=>r!==a&&hit(r,need)))};
+ $('vs-e').textContent='';
+ q.value='';q.placeholder=names(b);$('vs-l').replaceChildren();
+ q.oninput=e=>{const need=fold(q.value),typed=/^(insertText|insertComp|insertFromPaste|delete)/.test(e.inputType||''),exact=!typed&&list.find(r=>r!==a&&r.login===q.value);
+  if(exact)return versus(a,exact);
+  $('vs-l').replaceChildren(...(need?list.filter(r=>r!==a&&hit(r,need)).slice(0,8):[]).map(r=>{const o=el('option','',names(r));o.value=r.login;return o}))};
+ q.onchange=()=>{const need=fold(q.value),r=need&&list.find(r=>r!==a&&(fold(r.login)===need||fold(names(r))===need));if(r)versus(a,r)};  // a full name, and the field was left without Enter
+ q.form.onsubmit=e=>{e.preventDefault();const r=find(q.value);if(r)versus(a,r);else if(q.value.trim())$('vs-e').textContent=hit(a,fold(q.value))?`Choose another ${noun(view,1)} to compare with.`:`No ${noun(view,1)} matches ${q.value.trim()}.`};
+ const grow=r=>r.recent[2]?r.recent[0]/r.recent[2]:0,shown=r=>1-r.private/r.total,pct=v=>Math.round(100*v)+'%',
+  // each line: its name, the figure to compare, and how it is written
+  lines=[['Rank',r=>-r.rank,r=>'#'+n(r.rank)],['Contributions',r=>r.total],
+   ...(view==='people'?[]:[['People',r=>people(r)],['Per person',r=>Math.round(r.total/people(r))]]),['Last 30 days',r=>r.recent[0]],['Last 90 days',r=>r.recent[1]],
+   ['Growth over 30 days',grow,r=>r.recent[2]?signed(Math.round(100*(grow(r)-1)))+'%':r.recent[0]?'New':'0%'],
+   ...(view==='cities'?[]:[['Active days',r=>r.active[2]]]),['Public work',shown,r=>pct(shown(r))],...(view==='cities'?[]:[['Badges',r=>r.badges.length]])];
+ const head=(r,c)=>{const t=el('th','',el('div','vs-n',el('i',c),el('bdi','',names(r))));t.scope='col';t.title=names(r);return t},
+  table=el('table','vs',el('thead','',el('tr','',el('th','',el('span','sr','Figure')),head(a,'a'),head(b,''))),
+   el('tbody','',...lines.map(([name,by,say=r=>n(by(r))])=>{const x=by(a),y=by(b),t=el('th','',name);t.scope='row';return el('tr','',t,el('td','fig'+(x>=y||say(a)===say(b)?' win':''),say(a)),el('td','fig'+(y>=x||say(a)===say(b)?' win':''),say(b)))})));
+ const most=Math.max(...a.months,...b.months,1),
+  chart=el('div','vs-c',...a.months.map((v,m)=>{const pair=[[v,'a'],[b.months[m],'']].map(([v,c])=>{const s=el('i',c);s.style.height=100*v/most+'%';return s}),e=el('div','',el('span','',...pair),el('b','',MONTHS[m].name));e.title=`${MONTHS[m].name}: ${n(v)} and ${n(b.months[m])}`;return e}));
+ chart.setAttribute('role','img');chart.setAttribute('aria-label',`Contributions by month: ${MONTHS.map((x,m)=>`${x.name} ${n(a.months[m])} and ${n(b.months[m])}`).join(', ')}`);
+ const link=el('button','btn',el('span','','Copy link')),card=el('button','btn btn-solid','Share');link.type=card.type='button';
+ link.firstChild.setAttribute('aria-live','polite');link.onclick=()=>copy(link,'Copy link',pair(a,b));card.onclick=()=>share(a,null,b);
+ box.replaceChildren(table,chart,el('div','vs-l',...(view==='cities'?[]:[card]),link))}
+// The address of a comparison.
+const pair=(a,b)=>'#'+view+'?vs='+[a,b].map(r=>encodeURIComponent(r.login)).join();
+// The button that opens the note about who is counted for an organization.
+function whoCounts(text){const b=el('button','why',text);b.type='button';b.setAttribute('aria-haspopup','dialog');b.onclick=()=>$('who').showModal();return b}
+$('counted').lastElementChild.onclick=()=>$('who').showModal();
+// What an open row shows, on a phone or on a wide screen.
+function details(r,phone){const all=ranking(),i=all.indexOf(r),more=el('div','more'),gap=el('dl');
+ const fact=(v,...k)=>gap.append(el('div','',el('dt','',...k),el('dd','fig',v))),
+  near=(o,text)=>o&&fact(n(Math.abs(score(o)-score(r))),text+' ',el('bdi','',label(o)));
+ if(view==='orgs'&&phone)fact(`${n(people(r))} of ${n(r.linked)}`,whoCounts('People counted'));
+ if(!plain())fact('#'+n(r.rank),`Overall, of ${n(D[view].length)} ${noun(view,2)}`);
+ if(view==='people'&&yearly()){if(topShare(r)&&!town)fact(topShare(r),`Among ${n(D.people.length)} people`);
+  const among=(list,...k)=>list.length>1&&fact('#'+n(1+list.filter(p=>p.total>r.total).length),`Among ${n(list.length)} `,...k),o=orgOf.get(r.login);
+  if(r.city&&!town)among(D.people.filter(p=>p.city===r.city),'in '+r.city);
+  if(o)among(D.people.filter(p=>orgOf.get(p.login)===o),'from ',el('bdi','',label(o)));
+  if(r.rank>10&&D.people[9])fact('+'+n(D.people[9].total-r.total),'To reach the top 10')}
+ near(all[i-1],'Behind');near(all[i+1],'Ahead of');if(view!=='cities')fact(`${n(r.active[2])} of 365`,'Active days');
+ const year=el('div'),known=gap.childElementCount,
+  fill=()=>{while(gap.childElementCount>known)gap.lastChild.remove();const got=r.days?daily(r):[],top=Math.max(0,...got);year.replaceChildren(top?calendar(r):r.days?'':el('p','small','Daily activity could not be loaded.'));if(!top)return;
+   const run=streak(got);if(view!=='cities')fact(n(run)+(run===1?' day':' days'),'Longest streak');fact(n(top),'Busiest day, '+day(lastDay()-(got.length-1-got.lastIndexOf(top))*864e5,{month:'short'}))};
+ // Days from a file load after the row is open: an empty calendar keeps their place.
+ if(r.days)fill();else{year.append(calendar({days:'-365'}));year.inert=true;fact('\u2026','Longest streak');fact('\u2026','Busiest day');loadDays(r).catch(()=>{}).then(()=>{year.inert=false;fill()})}
+ const open=r.total-r.private,split=el('div','split',el('p','small',el('b','',n(open)),' public, ',el('b','',n(r.private)),' private. Private work can’t be verified.')),
+  b=el('div','',el('i'),el('i'));
+ b.setAttribute('aria-hidden','true');b.firstChild.style.width=100*open/r.total+'%';b.lastChild.style.flex='1';split.prepend(b);
+ more.append(el('div','',...charts(r),year));
+ const link=el('button','btn',el('span','','Copy link to this rank')),git=el('a','tl','GitHub profile'),button=el('button','btn btn-solid','Share');
+ button.type='button';button.onclick=()=>share(r,button.closest('td').querySelector('.shelf [aria-pressed=true] [data-badge]'));link.type='button';
+ link.firstChild.setAttribute('aria-live','polite');link.onclick=()=>copy(link,'Copy link to this rank','#cities?q='+encodeURIComponent(r.name));
+ git.href='https://github.com/'+encodeURIComponent(r.login);git.target='_blank';git.rel='noopener';
+ // On a phone the buttons come first, so nobody has to scroll past the charts to share.
+ const acts=el('div','acts',...(view==='cities'?[...(tabs.includes('people')?[citizens(r)]:[]),link]:[button]),versusButton(r),...(view==='cities'?[]:[git]));
+ more.append(el('div','gap',...(view==='cities'?[podium(r)]:[]),...(view==='orgs'?[]:[split]),gap,phone?'':acts));if(phone)more.prepend(acts);
+ const box=el('div','',more);if(r.badges&&r.badges.length)box.append(badges(r));return box}
+// The organizations with the most contributions in a city. The totals are optional.
+function podium(r){const got=(r.top||[]).map(([k,t])=>[D.orgs.find(o=>o.login===k),t]).filter(([o])=>o);if(!got.length)return '';
+ return el('div','pod',el('p','small','Top organizations'),el('ol','',...got.map(([o,t],i)=>{const a=el('a','',picture('av av-o',o),el('bdi','',label(o)),t?el('span','small fig',n(t)):'',el('b','fig',i+1));a.href='#@'+o.login;a.title=label(o).trim();return el('li','',a)})))}
+function citizens(r){const b=el('button','btn btn-solid','See its people');b.type='button';b.onclick=()=>{show('people');q=$('find').value='';town=r.login;turn();$('town').focus({preventScroll:true})};return b}
+// Opens a row and closes the others. It gets the details twice, for a phone and for a wide screen; the styles show one.
+function toggle(r){open=r;document.querySelectorAll('tr.det').forEach(e=>e.remove());
+ for(const tr of [...$('table').tBodies[0].rows]){const on=tr.row===r;tr.classList.toggle('is-on',on);tr.querySelector('.nm').setAttribute('aria-expanded',on);
+  if(on){const phone=el('td','slim',details(r,true)),desk=el('td','wide',details(r,false));phone.colSpan=3;desk.colSpan={orgs:8,people:5,cities:7}[view];tr.after(el('tr','is-on det',phone,desk))}}}
+// Arabic letters that people write in several ways are treated as one, and accents are ignored.
+const fold=s=>s.normalize('NFKD').replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670]/g,'').replace(/\u0649/g,'\u064a').replace(/\u0629/g,'\u0647').toLowerCase();
+// The list to try when this one has no match. A city comes before the people who are named like it.
+function elsewhere(need){const all=tabs.filter(v=>v!==view&&match(v,need).length);return [...all].reverse().find(v=>match(v,need).some(r=>[r.login,r.name].some(t=>t&&fold(t)===need)))||all[0]}
+// The part of a name that matches the search. Folding can change the length of a text, and then nothing is marked.
+function marked(text){const need=wanted(),flat=fold(text),i=need?flat.indexOf(need):-1;return i<0||flat.length!==text.length?[text]:[text.slice(0,i),el('mark','',text.slice(i,i+need.length)),text.slice(i+need.length)]}
+const match=(v,need)=>D[v].filter(r=>hit(r,need));
+// The address of a GitHub page works too.
+const wanted=()=>fold(q.trim()).replace(/^(?:https?:\/\/)?(?:www\.)?github\.com\/([^/?#]*).*$/,'$1').replace(/^@/,'');
+const hit=(r,need)=>(r.key||(r.key=fold([r.login,r.name,r.ar].join(' ')))).includes(need);
+const listed=()=>{const need=wanted();return ranking().filter(r=>(!need||hit(r,need))&&(view!=='people'||!by||(orgOf.get(r.login)||{}).login===by))};
+// Draws the list and the controls above it for what is chosen now.
+function draw(){const org=view==='orgs',need=wanted(),rows=listed(),team=view!=='people';
+ for(const v of tabs){$('tab-'+v).setAttribute('aria-pressed',v===view);$('tab-'+v).lastElementChild.textContent=n(need?match(v,need).length:D[v].length)}
+ $('size').hidden=$('keys').hidden=!org;
+ if($('by')){$('by').hidden=team;$('org').value=by;$('town').value=town}
+ for(const o of $('sort').options)o.hidden=o.disabled=!has(o.value,view);$('sort').value=sort;
+ for(const b of $('span').children){b.setAttribute('aria-pressed',+b.value===span);b.disabled=!SORTS[sort][2].includes(+b.value)}
+ for(const b of $('size').children)b.setAttribute('aria-pressed',b.value===size);
+ $('reset').hidden=plain()&&!by;
+ if($('year'))$('year').closest('.promo').hidden=!!need;
+ $('table').caption.textContent=`Ranked by ${SORTS[sort][0].toLowerCase()}, last ${span} days`;
+ const head=[['rk','Rank'],['wide',since&&plain()&&view!=='cities'?'Since '+day(D.meta.since,{month:'short'}):'',org?'7%':'9%'],['','Name'],...(org?[['wide bc','Badges']]:[]),
+  ['wide','Last 12 months',org?'13%':'17%'],...(team?[['wide num','People','6%'],['wide num',sort==='each'?'Contributions':'Avg per person','9%',sort==='each'?'total':'each']]:[]),['tt num',SORTS[sort][0],'',sort]];
+ $('table').tHead.replaceChildren(el('tr','',...head.map(([c,t,w,k])=>{const h=el('th',c,t);h.scope='col';if(w)h.style.width=w;
+  if(k===sort)h.setAttribute('aria-sort','descending');
+  else if(k){const b=el('button','sort',t);b.type='button';b.title='Rank by '+SORTS[k][0].toLowerCase();b.onclick=()=>{rankBy(k);$('sort').focus({preventScroll:true})};h.replaceChildren(b)}if(org&&t==='People')h.replaceChildren(whoCounts(t));return h})));
+ if(team){from=0;shown=rows.length}  // few enough to show them all
+ $('table').tBodies[0].replaceChildren(...rows.slice(from,from+shown).map(row));
+ $('prev').hidden=!from;$('moves').hidden=$('counted').hidden=view!=='orgs'||!rows.length;
+ $('prev').firstChild.textContent=`Load ${n(Math.min(STEP,from))} before`;
+ $('table').hidden=!rows.length;$('empty').hidden=!!rows.length;
+ const other=need&&!rows.length?elsewhere(need):null,others=other?match(other,need).length:0;
+ $('swap').hidden=!others;$('swap').value=other||'';$('swap').textContent=other?`Show ${n(others)} ${others===1?'match':'matches'} in ${{orgs:'Organizations',people:'People',cities:'Cities'}[other]}`:'';
+ if(!rows.length){const e=$('empty'),name=el('bdi','',q.trim()),hidden=match(view,need).length;
+  $('wide').hidden=!hidden;$('wide').textContent=`Show ${n(hidden)} without the filter`;$('clear').hidden=!need;
+  e.querySelector('a').hidden=hidden||others||!need||view==='cities';
+  e.querySelector('h3').replaceChildren(...(hidden||!need?['No match with this filter']:others?[`No ${noun(view,2)} match `,name]:[name,' isn’t on the list']));
+  e.querySelector('p').textContent=hidden||!need?(need?org?'Choose another team size or period, or clear the search.':view==='cities'?'Choose another period, or clear the search.':'Choose another organization, city or period, or clear the search.':org?'Choose another team size or period.':view==='cities'?'Choose another period.':'Choose another organization, city or period.'):others?'':view==='cities'?'A city is listed once 10 people on the leaderboard name it.':/[\u0600-\u06ff]/.test(need)?'Try the name in English too, as it is on GitHub.':$('tab-people')?'Is that you or your organization? We’ll show you what to change on GitHub.':'Is that your organization? We’ll show you what to change on GitHub.'}
+ foot(rows);
+ toggle(rows.includes(open)?open:need&&rows.length===1?rows[0]:null)}
+// What is under the list. It is also updated when rows are added.
+function foot(rows){const end=Math.min(from+shown,rows.length);
+ $('showing').textContent=rows.length?`Showing ${from?n(from+1)+' to '+n(end):n(end)} of ${n(rows.length)} ${noun(view,rows.length)}${view==='cities'?`. ${n(D.meta.placed)} people name a city on their profile.`:''}`:`No ${noun(view,2)} found`;
+ $('more').hidden=rows.length<=end;$('more').textContent=`Load ${n(Math.min(STEP,rows.length-end))} more`;$('goto').hidden=!!(wanted()||by)||view!=='people'||rows.length<=STEP;$('rank').max=rows.length;}
+function grow(){const rows=listed(),at=from+shown;shown+=STEP;$('table').tBodies[0].append(...rows.slice(at,at+STEP).map(row));foot(rows)}
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+// first: rows from `at` on. show: another list, without filters. start and reset: the usual order, without a search or without filters.
+function first(at=0){from=at;shown=STEP;limit=MOST}
+function show(v){document.querySelector('.ctl').scrollLeft=0;view=v;by=town=size='';first();open=null;if(!has(sort,v))sort='total'}
+let back=0;  // Growth has no whole year: the year returns when another order is chosen
+function start(){back=0;sort='total';span=365;q=$('find').value=''}
+function reset(){back=0;sort='total';span=365;by=town=size=''}
+function rankBy(k,days=back||span){back=days===365&&!SORTS[k][2].includes(365)?365:0;sort=k;span=SORTS[k][2].includes(days)?days:SORTS[k][2][0];turn()}
+// After any change of filter: back to the top of the list. The address keeps the view, so it can be shared.
+function turn(){first();open=null;const body=$('table').tBodies[0],was=new Map([...body.rows].filter(t=>t.row).map(t=>[t.row,t.getBoundingClientRect().top]));draw();sync();
+ if($('tab-orgs').parentNode.getBoundingClientRect().bottom<0)$('tab-orgs').closest('.bar').scrollIntoView();
+ if(q||still.matches)return;for(const t of [...body.rows].slice(0,STEP)){const from=was.get(t.row),to=t.getBoundingClientRect().top;if(from!=null&&from!==to&&t.animate)t.animate([{transform:`translateY(${Math.max(-600,Math.min(600,from-to))}px)`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})}}
+function address(){const p=new URLSearchParams;for(const [k,v] of [['by',sort==='total'?'':sort],['days',span===365?'':span],['size',size],['org',by],['city',town],['q',q.trim()]])if(v)p.set(k,v);return '#'+view+(String(p)?'?'+p:'')}
+function sync(){try{history.replaceState(null,'',address())}catch{}}  // Safari refuses more than 100 changes in 30 seconds
+// Draws the part of the list around one row and moves there, so a link shows a rank among its neighbours.
+function visit(r,list,expand){const i=list.indexOf(r);first(i<STEP?0:i-3);open=expand?r:null;draw();const tr=[...$('table').tBodies[0].rows].find(t=>t.row===r);tr.scrollIntoView({block:'start'});return tr}
+// #orgs and #cities open a list, with its filters after a question mark; #@username opens one row, and vs= a comparison.
+function route(){for(const d of document.querySelectorAll('dialog[open]'))d.close();let [h,rest]=location.hash.slice(1).split('?');try{h=decodeURIComponent(h)}catch{h=''}const login=h[0]==='@'&&h.slice(1).toLowerCase();
+ if(tabs.includes(h)||login)start();
+ if(tabs.includes(h)){show(h);const p=new URLSearchParams(rest),k=p.get('by');
+  if(Object.hasOwn(SORTS,k)&&has(k,h))sort=k;const days=+p.get('days')||365;span=SORTS[sort][2].includes(days)?days:SORTS[sort][2][0];
+  if(h==='orgs'&&SIZES.some(s=>s[0]===p.get('size')))size=p.get('size');
+  if(h==='people'&&D.orgs.some(o=>o.login===p.get('org')))by=p.get('org');
+  if(h==='people'&&D.cities.some(c=>c.login===p.get('city')))town=p.get('city');
+  q=$('find').value=p.get('q')||'';draw();
+  const [a,b]=(p.get('vs')||'').toLowerCase().split(',').map(k=>D[h].find(r=>r.login.toLowerCase()===k));if(a&&b&&a!==b){versus(a,b);if(!$('versus').open)$('versus').showModal()}}
+ else if(login)for(const v of tabs.filter(v=>v!=='cities')){const r=D[v].find(r=>r.login.toLowerCase()===login);if(r){show(v);visit(r,ranking(),true);return}}
+ if(login){show(tabs.includes('people')?'people':'orgs');q=$('find').value=login;draw()}}
+/*sun*/
+(function () {
+  var ENDS = [['a', 2400], ['b', 2600], ['c', 3000], ['d', 2600]]; // slow drop, eclipse, lights out, falls apart (milliseconds)
+  var box = document.getElementById('light-mode'), btn = box.querySelector('button'), say = box.querySelector('.s-is'), turn = 0;
+  for (var i = 3; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = ENDS[i]; ENDS[i] = ENDS[j]; ENDS[j] = x; }
+  // Each click plays the next one, in an order shuffled on each page. Then the button comes back.
+  // Only the first two clicks of a visit say something, and other pages remember them.
+  var LINES = ['Light mode???', 'Have some respect!'], said = 0;
+  try { said = +sessionStorage.getItem('light') || 0; } catch (e) {}
+  btn.addEventListener('click', function () {
+    if (box.classList.contains('s-go')) return;
+    var end = ENDS[turn++ % 4];
+    say.textContent = LINES[said++] || '';
+    try { sessionStorage.setItem('light', said); } catch (e) {}
+    box.classList.remove('s-back');
+    box.classList.add('s-go', 'sv-' + end[0]);
+    setTimeout(function () {
+      say.textContent = '';
+      box.classList.remove('s-go', 'sv-' + end[0]);
+      box.classList.add('s-back');
+    }, end[1]);
+  });
+})();
+/*end sun*/
+// Every window gets a close button, and closes with a click outside it.
+for(const d of document.querySelectorAll('dialog')){const x=el('button','btn btn-round'),s=icon('close',16);s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.8');s.setAttribute('stroke-linecap','round');
+ x.type='button';x.setAttribute('aria-label','Close');x.append(s);x.onclick=()=>d.close();d.firstElementChild.append(x);
+ d.onclick=e=>{if(e.target===d)d.close()}}
+$('share').onclick=()=>{const hash=!D?'':open&&view!=='cities'?'#@'+open.login:address();if(menu)navigator.share({title:document.title,url:location.href.split('#')[0]+hash}).catch(e=>{if(e.name!=='AbortError')copy($('share'),'Share',hash)});else copy($('share'),'Share',hash)};
+if(D){
+ const m=D.meta,failed=+m.failed||0;since=m.since?day(m.since):'';
+ running=(m.last||'')>='2027'; // December 2026 is shown as a full month
+ MONTHS=months(m,D.orgs[0].months.length);
+ for(const o of D.orgs)for(const login of o.members||[])orgOf.set(login,o);
+ $('when').replaceChildren(`Updated ${day(m.updated,{year:'numeric'})}.`,...(since?[el('br'),`Rank changes compare with ${since}.`]:[]),...(failed?[el('br'),`${n(failed)} very active ${failed===1?'account':'accounts'} could not be counted.`]:[]));
+ $('when-end').textContent=$('when').innerText;document.querySelector('.lb').classList.add('loaded');
+ for(const v of tabs){$('tab-'+v).onclick=()=>{show(v);turn()}}
+ if($('year'))$('year').append(...MONTHS.map((_,i)=>D.orgs.reduce((t,o)=>t+o.months[i],0)).map(bar));
+ key();
+ if($('org')){const listed=new Map;for(const p of D.people){const o=orgOf.get(p.login);if(o)listed.set(o,(listed.get(o)||0)+1)}
+  $('org').append(...[...listed].sort((a,b)=>label(a[0]).trim().localeCompare(label(b[0]).trim())).map(([o,k])=>{const e=el('option','',`${label(o).trim()} (${n(k)})`);e.value=o.login;return e}));
+  $('org').onchange=()=>{by=$('org').value;turn()};
+  $('town').hidden=!D.cities.length;
+  $('town').append(...[...D.cities].sort((a,b)=>b.size-a.size).map(c=>{const e=el('option','',`${c.name} (${n(c.size)})`);e.value=c.login;return e}));$('town').onchange=()=>{town=$('town').value;turn()}}
+ const choice=(list,act)=>list.map(([v,t])=>{const b=el('button','',t);b.type='button';b.value=v;b.onclick=()=>act(v);return b});
+ $('span').append(...choice(SPANS,v=>rankBy(sort,v)));$('size').append(...choice(SIZES,v=>{size=v;turn()}));
+ $('sort').append(...Object.entries(SORTS).map(([k,[t]])=>{const o=el('option','',t);o.value=k;return o}));$('sort').onchange=()=>rankBy($('sort').value);
+ // On a phone the field moves to the top while someone searches, and the list changes to one with a match.
+ const narrow=matchMedia('(max-width:759.9px)'),seek=on=>{const lb=document.querySelector('.lb');if(lb.classList.contains('seeking')===on)return;lb.classList.toggle('seeking',on);$('done').hidden=!on;scrollTo(0,0)};
+ $('find').onfocus=()=>{if(narrow.matches)seek(true)};narrow.onchange=()=>{if(!narrow.matches)seek(false)};
+ $('find').onblur=()=>setTimeout(()=>{if(!$('find').value&&document.activeElement!==$('find'))seek(false)},200);  // later, so that a tap on a list still lands on it
+ $('done').onclick=()=>{$('find').blur();seek(false)};
+ $('find').onkeydown=e=>{if(e.key==='Enter'&&narrow.matches)$('find').blur()};
+ $('find').oninput=()=>{q=$('find').value;const need=wanted(),other=narrow.matches&&need&&!match(view,need).length&&(elsewhere(need)||'orgs');if(other&&other!==view)show(other);turn()};$('more').onclick=()=>{limit=shown+MOST;further()};
+ const near=new IntersectionObserver(all=>{if(all.at(-1).isIntersecting&&shown<limit)further()},{rootMargin:'0px 0px 800px'});further=()=>{grow();near.unobserve($('more'));near.observe($('more'))};near.observe($('more'));  // observed again, so that it answers even when the button is still near
+ $('prev').firstChild.onclick=()=>{const k=Math.min(STEP,from),old=document.documentElement.scrollHeight;from-=k;shown+=k;draw();scrollBy(0,document.documentElement.scrollHeight-old)};
+ $('goto').onsubmit=e=>{e.preventDefault();const rows=listed(),k=Math.round(+$('rank').value);if(k>0)visit(rows.find(r=>place.get(r)>=k)||rows[rows.length-1],rows).querySelector('.nm').focus({preventScroll:true})};
+ document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.closest('input,select,textarea,dialog')){e.preventDefault();$('find').focus();$('find').select()}});
+ $('swap').onclick=()=>{show($('swap').value);turn()};
+ $('reset').onclick=()=>{reset();turn();$('sort').focus({preventScroll:true})};$('wide').onclick=()=>{reset();turn()};
+ $('clear').onclick=()=>{start();show(view);turn();$('find').focus()};
+ if(location.hash==='#how')location.replace('how.html');  // where the explanation used to be
+ draw();document.querySelector('main').className='';route();addEventListener('hashchange',route);
+ // The address stays, because it holds the filters.
+ const notes=()=>{$('note').firstElementChild.open=true;$('note').scrollIntoView()};if(location.hash==='#note')notes();
+ for(const a of document.querySelectorAll('a[href="#note"]'))a.onclick=e=>{e.preventDefault();notes()}}
+else{$('when').textContent='The ranking could not be loaded. Please try again later.';for(const e of document.querySelectorAll('main,.promo'))e.hidden=true}
+</script>
+</html>

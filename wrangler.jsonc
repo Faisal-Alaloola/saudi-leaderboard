@@ -1,0 +1,11 @@
+// The site on Cloudflare: only the files that build.py puts in public/, with no code running on the server.
+{
+  "name": "saudi-leaderboard",
+  "compatibility_date": "2026-12-27",
+  "build": { "command": "python3 -B build.py" },
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "gh-leaderboard.com", "custom_domain": true }],
+  // only at its own address
+  "workers_dev": false,
+  "preview_urls": false
+}

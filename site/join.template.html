@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg?3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?3">
+<link rel="manifest" href="site.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get on the list · Saudi Arabia GitHub Leaderboard</title>
+<meta name="description" content="Check your GitHub profile and see what to change so that your contributions count for your organization on the Saudi Arabia GitHub Leaderboard.">
+<!--slot join-head--><link rel="canonical" href="https://gh-leaderboard.com/join">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Saudi Arabia GitHub Leaderboard"><meta property="og:url" content="https://gh-leaderboard.com/join">
+<meta property="og:title" content="Get on the list"><meta property="og:description" content="Check your GitHub profile and see what to change so that your contributions count for your organization on the Saudi Arabia GitHub Leaderboard.">
+<meta property="og:image" content="https://gh-leaderboard.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Who’s shipping in Saudi Arabia: organizations and cities, ranked by GitHub contributions"><meta name="twitter:card" content="summary_large_image"><!--/slot-->
+<style>
+/*HOME CSS*/
+/* Get on the list */
+.lb a.solid,.lb button.solid{background:var(--strong);color:var(--ground);box-shadow:none}.lb a.solid:hover,.lb button.solid:hover{background:var(--ink)}
+.jt{display:grid;gap:36px;padding:32px 0 56px}.jl{min-width:0;display:grid;gap:18px;align-content:start}
+.ck{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:34rem;margin-top:14px}.ck label{font-size:18px}.ck-f{display:flex;gap:8px}.lb .ck-f input{flex:1 1 0;min-width:0;justify-content:start;min-height:48px;font-size:16px!important;font-weight:400!important;cursor:text;background:transparent;border:0;color:var(--strong)}.lb .ck-f .btn{min-height:48px}.lb .ck-f .solid:disabled{opacity:.6;cursor:default}
+.lb .ck-r{list-style:none;margin:0;padding:0}.ck-r li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line-strong);line-height:1.4;overflow-wrap:anywhere}.ck-r li:last-child{border-bottom:1px solid var(--line-strong)}.ck-r svg{margin-top:2px;color:var(--accent-text)}.ck-r .no svg{color:var(--down)}.ck-r .as svg{color:var(--soft)}.ck-r bdi{font-weight:500;color:var(--strong)}
+.lb .go{padding-inline-start:52px;margin-top:4px}.go .btn{min-height:52px;padding:0 24px!important;font-size:16px!important}
+.jb{border-top:1px solid var(--strong);padding:28px 0 56px}.jh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;min-height:44px}
+.jn .jb h2{font-size:28px;line-height:1.1}
+.j2{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:20px}
+.ss li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line-strong)}
+.mk{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #ffc83d;color:var(--strong);font:600 16px/1 "Bricolage Grotesque",sans-serif}
+.solo .mk{box-shadow:inset 0 0 0 1.5px var(--edge)}
+.st{min-width:0}.st .hd{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:36px}.jn .st h3{font-size:20px;line-height:1.2}
+.tg{font-size:13px;color:var(--soft)}.st>p{text-wrap:pretty;max-width:34rem}
+.lb .eg{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;margin:12px 0 0;padding:0}.eg li{display:flex;align-items:center;gap:6px;min-height:32px;padding:0 12px 0 9px;border-radius:8px;background:var(--surface);font-size:14px;color:var(--soft)}.eg b{font-weight:500;color:var(--strong)}.eg svg{color:var(--accent-text)}.eg .no svg{color:var(--soft)}
+.st>.safe{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--peak) 16%,transparent);box-shadow:inset 0 0 0 1px var(--peak);color:var(--strong);font-weight:500}.safe svg{flex:none;color:var(--accent-text)}
+.ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ms{margin:14px 0 0;padding:14px 16px;max-width:40rem;border-radius:12px;background:var(--surface);color:var(--strong);overflow-wrap:anywhere;white-space:pre-line;line-height:1.5}
+/* A drawing of the settings page: grey for the fields to skip, numbers for the ones to fill in */
+.jp{display:grid;gap:12px;align-content:start;min-width:0}
+.pg{border-radius:16px;background:var(--surface);overflow:hidden;font-size:14px;line-height:1.3}
+.ba{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line-strong);color:var(--soft);font-size:13px}.ba i{width:10px;height:10px;border-radius:50%;background:var(--bar)}
+.pi{display:grid;gap:8px;padding:20px 18px 22px}.sk{display:block;height:8px;border-radius:4px;background:var(--raised)}.sk.f{height:34px;border-radius:8px;margin-bottom:8px;background:none;box-shadow:inset 0 0 0 1px var(--line-strong)}
+.pl{font-weight:600;color:var(--strong)}
+.pf{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin-bottom:8px;border-radius:8px;background:var(--ground);box-shadow:inset 0 0 0 1.5px #ffc83d;color:var(--strong)}
+.pf em{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#ffc83d;color:#14171c;font:600 14px/1 "Bricolage Grotesque",sans-serif}
+.pf u{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:5px;background:var(--strong);color:var(--ground)}
+.sv{justify-self:start;padding:8px 14px;border-radius:8px;background:var(--raised);color:var(--strong);font-weight:500}
+.pi hr{width:100%;height:1px;margin:14px 0 10px;border:0;background:var(--line-strong)}
+.nx{display:grid;gap:8px}.nx .rule{margin-top:6px}.lb .hp{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:12px;max-width:44rem}.hp b{font-weight:600;color:var(--strong)}
+@container lb (min-width:1000px){.jt{padding:56px 0 64px}
+.j2{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:80px;margin-top:28px}.j2.solo{grid-template-columns:minmax(0,1fr)}
+.jn .jb h2{font-size:32px}.jb{padding:32px 0 72px}.j2:not(.solo) .ss li:first-child{border-top:0;padding-top:0}.solo .ss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}.jn .solo .ss li{border-top:0;padding-top:0}.jn .st h3{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="lb jn">
+<header class="wrap">
+<!--TOP-->
+</header>
+<main class="wrap"><div class="jt"><div class="jl"><h1>Get on the list</h1>
+<p class="lede">Fill in three things on one GitHub page. There’s nothing to sign up for here.</p>
+<form class="ck" id="check" novalidate><label class="say-fig" for="who">Check what your profile says now</label><div class="ck-f"><input class="btn" id="who" placeholder="Your GitHub username" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" dir="ltr"><button type="submit" class="btn solid">Check</button></div>
+<div role="status"><ul class="ck-r" id="found"></ul></div><p class="small">Your browser asks GitHub directly. This site never sees the username.</p></form></div>
+</div>
+<section class="jb"><h2>Your GitHub profile</h2>
+<div class="j2"><div><ol class="ss"><li><span class="mk" aria-hidden="true">1</span><div class="st"><div class="hd"><h3>Company</h3><span class="tg">If you have one</span></div>
+<p>Write @ and its exact GitHub username, the last part of its page’s address. You count for this one, even if you belong to several.</p><ul class="eg"><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.500 8.500 3 3 6-7"></path></svg><b>@your-company</b></li><li class="no"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4.500 4.500 7 7m0-7-7 7"></path></svg><span class="sr">Not </span>Your Company</li><li class="no"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4.500 4.500 7 7m0-7-7 7"></path></svg><span class="sr">Not </span>@one @two</li></ul></div></li><li><span class="mk" aria-hidden="true">2</span><div class="st"><div class="hd"><h3>Location</h3><span class="tg">Required</span></div>
+<p>Write Saudi Arabia or your city, in English or Arabic. <!--slot join-location-->Your company counts you only with this, unless you are a public member of it on GitHub.<!--/slot--></p></div></li><li><span class="mk" aria-hidden="true">3</span><div class="st"><div class="hd"><h3>Private contributions</h3><span class="tg">Recommended</span></div>
+<p>Tick the box so your private work counts.</p><p class="safe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/></svg><span>People see only how many, never the code or the project.</span></p></div></li></ol><p class="go"><a class="btn solid" href="https://github.com/settings/profile" target="_blank" rel="noopener">Open profile settings<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500H3.500v9h9V10M9.500 3h3.500v3.500M12.800 3.200 7.500 8.500"></path></svg><span class="sr"> (opens GitHub in a new tab)</span></a></p></div><div class="jp"><div class="pg" aria-hidden="true"><div class="ba"><i></i><span>github.com/settings/profile</span></div><div class="pi">
+<i class="sk" style="width:26%"></i><i class="sk f"></i>
+<span class="pl">Company</span><span class="pf"><em>1</em>@your-company</span>
+<span class="pl">Location</span><span class="pf"><em>2</em>Riyadh, Saudi Arabia</span>
+<span class="sv">Update profile</span>
+<hr><span class="pl">Contributions &amp; activity</span><span class="pf"><em>3</em><u><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.500 8.500 3 3 6-7"></path></svg></u>Include private contributions on my profile</span>
+<span class="sv">Update preferences</span></div></div><p class="small">The page has two save buttons. Use both.</p></div></div></section>
+<section class="jb"><div class="jh"><h2>Your organization</h2><p class="small">No organization? You’re done.</p></div>
+<div class="j2 solo"><ol class="ss"><li><span class="mk" aria-hidden="true">4</span><div class="st"><div class="hd"><h3>Make your membership public</h3><span class="tg">To be safe</span></div>
+<p>Open your organization, then People, and switch yourself from Private to Public. You still count if Company gets changed or misspelled, as long as it’s your only organization.</p><div class="ac"><a class="btn" href="https://github.com/settings/organizations" target="_blank" rel="noopener">Open my organizations<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500H3.500v9h9V10M9.500 3h3.500v3.500M12.800 3.200 7.500 8.500"></path></svg><span class="sr"> (opens GitHub in a new tab)</span></a></div></div></li><li><span class="mk" aria-hidden="true">5</span><div class="st"><div class="hd"><h3>Ask an owner to add its location</h3><span class="tg">Once for everyone</span></div>
+<p>The organization’s own GitHub profile needs a Saudi location too. Only an owner can add it.</p><blockquote class="ms">Can you add “Saudi Arabia” as the location on our GitHub organization? It puts us on the Saudi Arabia GitHub Leaderboard, and only an owner can do it. Open this page, choose Settings next to our organization and fill in Location:
+https://github.com/settings/organizations</blockquote><div class="ac"><button type="button" class="btn" id="message"><span aria-live="polite">Copy message</span></button><a class="btn" href="https://github.com/settings/organizations" target="_blank" rel="noopener">I’m an owner, take me there<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500H3.500v9h9V10M9.500 3h3.500v3.500M12.800 3.200 7.500 8.500"></path></svg><span class="sr"> (opens GitHub in a new tab)</span></a></div></div></li><li><span class="mk" aria-hidden="true">6</span><div class="st"><div class="hd"><h3>Get one more person</h3><span class="tg">2 people minimum</span></div>
+<p>An organization appears once 2 people count for it and one of them isn’t 95% or more of its score. Send a teammate this page.</p><div class="ac"><button type="button" class="btn" id="page"><span aria-live="polite">Copy link to this page</span></button></div></div></li></ol></div></section>
+<section class="jb nx"><h2>Then wait for the next update</h2><p>The list is rebuilt from GitHub. It was last updated on {{updated}}.</p>
+<details class="rule"><summary>Still not there?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg></summary><ul class="hp">
+<li><b>Your number looks too low.</b> Commits count only if their email is on your GitHub account. <a class="lk" href="https://github.com/settings/emails" target="_blank" rel="noopener">Open email settings</a></li>
+<li><b>You don’t count for your organization.</b> Company needs @ and its exact GitHub username. A plain name, a misspelling or two organizations don’t work. Capital letters don’t matter.</li>
+<li><b>Something else.</b> <a class="lk" href="https://github.com/Faisal-Alaloola/saudi-leaderboard/issues/new/choose" target="_blank" rel="noopener">Open an issue on GitHub</a></li></ul></details></section></main>
+<!--FOOT-->
+</div>
+<script>
+/*SUN JS*/
+// The check follows the rules of the scan: the patterns come from places.py, and an organization is chosen as counts_for does in scan.py.
+const RULES=Object.fromEntries(Object.entries({{rules}}).map(([k,p])=>[k,new RegExp(k==='alone'?'^(?:'+p+')$':p,k==='claim'?'giu':'iu')]));
+const saudi=t=>{t=(t||'').trim();return RULES.sure.test(t)||RULES.alone.test(t)||RULES.city.test(t)&&!RULES.elsewhere.test(t)};
+const ask=async path=>{const r=await fetch('https://api.github.com/'+path,{headers:{Accept:'application/vnd.github+json'}});if(r.status===404)return null;if(!r.ok)throw r.status;return r.json()};
+const SIGNS={ok:'m3.500 8.500 3 3 6-7',no:'m4 4 8 8m0-8-8 8',as:'M8 7.500v4M8 4.500v.010'};
+function line(kind,...parts){const li=document.createElement('li'),p=document.createElement('p'),name=t=>{const b=document.createElement('bdi');b.textContent=t;return b};li.className=kind;
+ li.innerHTML=`<svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${SIGNS[kind]}"/></svg>`;p.append(...parts.map(x=>Array.isArray(x)?name(x[0]):x));li.append(p);return li}
+async function look(login){const u=await ask('users/'+login);if(!u)return [line('no','GitHub has no account called ',['@'+login],'.')];
+ const at=(u.location||'').trim(),where=saudi(at)?line('ok','The location counts: ',[at],'.'):at?line('no','The location doesn’t say it is in Saudi Arabia: ',[at],'. Add the country, or write your city.'):line('no','The location is empty. Write Saudi Arabia or your city.');
+ if(u.type==='Organization')return [where,line('as','This is an organization. It is listed once two of its people count for it.')];
+ const company=(u.company||'').trim(),names=[...new Set([...company.matchAll(RULES.claim)].map(m=>m[1].toLowerCase()))],orgs=((await ask(`users/${login}/orgs`))||[]).map(o=>o.login.toLowerCase()),seen={};
+ for(const k of names.slice(0,5))seen[k]=await ask('orgs/'+k);
+ const real=names.filter(k=>seen[k]),all=new Set([...orgs,...real]),pick=all.size===1?[...all][0]:real.length===1?real[0]:names.length===1?names[0]:null,out=[where];
+ if(pick){const o=pick in seen?seen[pick]:await ask('orgs/'+pick);out.push(!o?line('no','GitHub has no organization called ',['@'+pick],'. Check the spelling in Company.'):saudi(o.location)?line('ok','Your organization is ',['@'+o.login],'.'):line('no',['@'+o.login],' has no Saudi location on GitHub, so it isn’t listed. One of its owners can add it.'))}
+ else out.push(real.length>1?line('no','Company names more than one organization. Keep only one.'):names.length?line('no','GitHub has no organization with any of the usernames in Company. Check the spelling.'):company?line('no','Company has no @ and username: ',[company],'.'):orgs.length?line('no','You are in several organizations. Name one in Company, with @.'):line('as','Company is empty. If you work for an organization, write @ and its username.'));
+ if(!saudi(at)&&pick&&orgs.includes(pick))out[0]=line('as','You show no Saudi location. Public members count for their organization without one.');
+ out.push(line('as','Private contributions can’t be checked from here. Step 3 shows where to turn them on.'));return out}
+document.getElementById('check').onsubmit=async e=>{e.preventDefault();const box=document.getElementById('found'),button=e.target.querySelector('button'),login=document.getElementById('who').value.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i,'').replace(/^@/,'').replace(/[\/?#].*$/,'');if(!login)return document.getElementById('who').focus();
+ button.disabled=true;box.replaceChildren();let out;try{out=/^[a-z\d-]{1,39}$/i.test(login)?await look(login):[line('no','GitHub has no account called ',['@'+login],'.')]}
+ catch(why){out=[line('no',why===403||why===429?'GitHub allows only a few checks an hour from one network. Try again later.':'GitHub did not answer. Try again.')]}
+ box.replaceChildren(...out);button.disabled=false};
+for(const [id,text] of [['share',()=>location.href.split('#')[0]],['page',()=>location.href.split('#')[0]],['message',()=>document.querySelector('.ms').textContent]]){
+ const button=document.getElementById(id),say=button.querySelector('span'),was=say.textContent;
+ button.onclick=async()=>{if(id==='share'&&matchMedia('(pointer:coarse)').matches&&navigator.share)return navigator.share({title:document.title,url:text()}).catch(()=>{});let done='Copied';try{await navigator.clipboard.writeText(text())}catch{done='Could not copy'}say.textContent=done;setTimeout(()=>say.textContent=was,2400)}}
+</script>
+</body>
+</html>

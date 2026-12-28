@@ -1,0 +1,17 @@
+# what a scan saves: data about people, never to be shared
+local/
+*.db*
+*.sqlite*
+*.xz
+optout*
+days/
+.env*
+*.pem
+*.key
+
+public/
+__pycache__/
+*.log
+.DS_Store
+.wrangler/
+node_modules/

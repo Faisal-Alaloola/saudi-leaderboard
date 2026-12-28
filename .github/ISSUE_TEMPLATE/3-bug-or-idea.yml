@@ -1,0 +1,10 @@
+name: Bug or idea
+description: The site or the code
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, or what would you like?
+      description: For a bug on a page, add your browser, your device and a screenshot.
+    validations:
+      required: true

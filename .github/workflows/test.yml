@@ -1,0 +1,27 @@
+name: Test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: The numbers in data/ come only from the daily scan
+        if: github.event_name == 'pull_request'
+        run: |   # HEAD is the merge with main, so its first parent is main itself
+          git diff --exit-code --name-only --no-renames HEAD^1 HEAD -- data/ || {
+            echo "::error::Please leave data/ as it is. The daily scan updates it."
+            exit 1
+          }
+      - name: Tests
+        run: python3 -B -m unittest discover
+      - name: Build the site
+        run: python3 -B build.py

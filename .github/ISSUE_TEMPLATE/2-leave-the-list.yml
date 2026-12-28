@@ -1,0 +1,25 @@
+name: Leave the list
+description: Stop counting your account, or list your organization no longer
+labels: [removal]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open this issue from the account you want removed. For an organization, open it as a public member.
+        You are out of every page and list from the next daily update. You don't need to give a reason.
+        An organization's earlier totals stay visible in older versions of this repository's `data/` files.
+        **Issues are public.** Since the totals here change when someone leaves, people could work out your numbers from the day you do. To avoid that, ask in private with "Report a security or privacy problem" instead.
+  - type: dropdown
+    id: which
+    attributes:
+      label: What should be removed?
+      options:
+        - My account
+        - My organization
+    validations:
+      required: true
+  - type: input
+    id: organization
+    attributes:
+      label: The organization's username
+      description: Only for an organization

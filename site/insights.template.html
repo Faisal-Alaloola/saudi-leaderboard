@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg?3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?3">
+<link rel="manifest" href="site.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Insights · Saudi Arabia GitHub Leaderboard</title>
+<meta name="description" content="How output on GitHub grew in Saudi Arabia this year, which organizations reached agent speed first, who does the work and when, in eight charts.">
+<!--slot insights-head--><link rel="canonical" href="https://gh-leaderboard.com/insights">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Saudi Arabia GitHub Leaderboard"><meta property="og:url" content="https://gh-leaderboard.com/insights">
+<meta property="og:title" content="A year of shipping in Saudi Arabia"><meta property="og:description" content="How output on GitHub grew in Saudi Arabia this year, which organizations reached agent speed first, who does the work and when, in eight charts.">
+<meta property="og:image" content="https://gh-leaderboard.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Who’s shipping in Saudi Arabia: organizations and cities, ranked by GitHub contributions"><meta name="twitter:card" content="summary_large_image"><!--/slot-->
+<style>
+/*FONTS*/
+html{background:#0d0e11;color-scheme:dark}body{margin:0}sc-if,sc-for{display:contents}
+.lb{--ground:#0d0e11;--surface:#15171b;--raised:#23262c;--line:#24272d;--line-strong:#3a3f48;--edge:#757d89;--ink:#d9dce1;--strong:#fafbfc;--soft:#b3b9c3;--muted:#8f96a2;--bar:#4c525d;--peak:#5ba368;--accent-text:#7cc58a;--focus:#5ba368;--wash:#181a1f;color-scheme:dark}
+.lb{container:lb/inline-size;min-height:100vh;background:var(--ground);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-font-smoothing:antialiased;text-align:start}
+.lb *,.lb *::before{box-sizing:border-box}
+.lb h1,.lb h2,.lb h3,.lb p,.lb dl,.lb dd{margin:0;padding:0}
+.lb h1,.lb h2,.lb h3,.say-fig{font-family:"Bricolage Grotesque","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:600;color:var(--strong)}
+.fig{font-weight:500;color:var(--strong)}
+.lb h2{font-size:28px;line-height:1.08;letter-spacing:-.01em}
+.lb h3{font-size:18px;line-height:1.17;letter-spacing:-.01em}
+.lb button,.lb input{font:inherit;color:inherit;letter-spacing:inherit}
+.lb button{cursor:pointer;background:none;border:0;padding:0}
+.lb a{color:inherit;text-decoration:none}
+.lb a:hover{text-decoration:underline;text-underline-offset:3px}
+.lb :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.lb svg{flex:none;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1336px;margin:0 auto;padding:0 24px}
+.lede{font-size:18px;line-height:1.4;color:var(--soft);max-width:34rem;text-wrap:pretty}
+.small{font-size:14px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px!important;border-radius:10px;font-size:14px!important;font-weight:500!important;color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge);white-space:nowrap;transition:background .15s,transform .15s}
+.lb .btn:hover{background:var(--raised);text-decoration:none}
+.btn:active{transform:scale(.97)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}
+.site,.site a{display:flex;align-items:center;gap:10px}.site{font-size:14px;line-height:1.25}.site span span{white-space:nowrap}.palm{width:34px;height:30px;flex:none}
+.nav,.tools{display:flex;gap:8px;align-items:center}
+.open{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding:40px 0 48px}
+.say{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:18px}
+.lb h1{font-size:48px;line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.lb table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.lb th,.lb td{padding:16px 0;text-align:start;vertical-align:top;border-bottom:1px solid var(--line);font-weight:400}
+.lb thead th{padding:14px 0 10px;font-size:12px;color:var(--muted)}
+.lb tbody tr{position:relative}
+.lb tbody tr:hover>*{background:var(--wash)}
+.lb h2{text-wrap:balance}
+.pages{display:flex;gap:4px;font-size:16px;font-weight:500;order:3;width:100%;padding:4px;border-radius:14px;background:var(--raised);color:var(--ink)}
+.lb .pages a{white-space:nowrap;display:flex;flex:1;align-items:center;justify-content:center;min-height:44px;padding:0 6px;border-radius:10px}
+.lb .pages a:hover{color:var(--strong);text-decoration:none}
+.lb .pages a[aria-current]{background:var(--ground);color:var(--strong);box-shadow:0 1px 3px #0002}
+.lb .top{flex-wrap:wrap;gap:4px 12px}
+@container lb (min-width:760px){
+.pages{order:0;width:auto;margin-inline-start:auto;margin-inline-end:8px}
+.lb .top{gap:12px;flex-wrap:nowrap}
+.wrap{padding-left:48px;padding-right:48px}
+.lb h1{font-size:88px}
+.lb h2{font-size:48px;letter-spacing:-.025em}
+.lede{font-size:20px;line-height:1.33}
+.lb .pages a{padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){
+.lb *{transition:none!important}
+}
+.st{--two:#fafbfc;--ctx:#444a55;--ev:#ffffff14}
+.st{--h3:260px;--h2:400px;--h6:250px;--h7:220px}
+/* lg-m and sm-m: a month’s name with room and without. not-l: only where the events have no line of names above the chart. */
+.lg-m,.sw-top,.evr{display:none}
+.st .open{grid-template-columns:minmax(0,1fr);gap:40px;padding:40px 0 24px;align-items:start}
+.st h1{max-width:none}
+.st .say{display:grid;gap:18px}
+.st .lede{max-width:40rem}
+.upd{font-size:14px;color:var(--soft)}
+.st .dis{font-size:15px;line-height:1.5;color:var(--soft);max-width:46rem;margin-top:24px;text-wrap:pretty}.lb .dis a{color:var(--strong);font-weight:500;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.scope{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--strong)}
+.scope::before{content:"";width:11px;height:11px;flex:none;background:var(--peak)}
+.is-org::before{border-radius:3px}
+.is-dev::before{border-radius:50%}
+.ch{padding-top:56px}.ch-h{border-top:1px solid var(--line-strong);padding-top:28px}.ch~.ch{padding-top:80px}
+.st .ch-h h2{letter-spacing:-.025em}.st .cov{margin-top:14px;font-size:17px;line-height:1.45;max-width:46rem;text-wrap:pretty}.cov b{font-weight:600}
+.fg{padding:36px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;scroll-margin-top:64px}
+#more-output{scroll-margin-top:120px}
+.fg>*{min-width:0}
+.fg-h{display:grid;gap:8px}.st .fg-h p{font-size:17px;line-height:1.45;color:var(--ink);max-width:36rem;text-wrap:pretty}.fg-h p:empty{display:none}
+.st .fg h3{font-size:22px;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+.fg-f{display:flex;justify-content:space-between;align-items:center;gap:0 16px;min-height:52px;border-top:1px solid var(--line);padding-top:4px}
+.lnk{display:flex;gap:4px;margin-inline-end:-10px}
+.st .lnk button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:500;color:var(--ink)}
+.st .lnk button:hover{background:var(--raised)}
+.st .ab{display:none;font-size:15px;line-height:1.5;color:var(--soft);max-width:46rem;padding:6px 0 10px;text-wrap:pretty}.st .ab.is-open{display:block}.ab span{display:none}.fg-f~.tb,.ab~sc-if .tb{margin-top:10px}
+.end{display:grid;gap:16px;justify-items:start;margin-top:80px;padding:28px 0 64px;border-top:1px solid var(--line-strong)}.end p{font-size:15px;line-height:1.5;color:var(--soft);max-width:46rem;text-wrap:pretty}
+.st .note{font-size:14px;line-height:1.5;color:var(--soft);margin-top:14px;max-width:44rem;text-wrap:pretty}
+.tb{max-height:380px;overflow:auto;border:1px solid var(--line-strong);border-radius:10px;background:var(--ground)}
+.lb .tb table{table-layout:auto;font-size:14px}
+.lb .tb th,.lb .tb td,.lb .tb td:first-child,.lb .tb th:first-child{padding:8px 14px;vertical-align:baseline}
+.lb .tb thead th{position:sticky;top:0;background:var(--surface);color:var(--soft);white-space:nowrap}
+.st .rd-t{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;min-height:32px;margin-bottom:12px;font-size:16px;color:var(--soft)}
+.rd-t .fig{font-size:22px;line-height:1.3;color:var(--strong)}
+.tag{font-size:12px;padding:1px 8px;border-radius:6px;background:var(--raised);color:var(--ink)}
+.plot{position:relative;height:var(--h);touch-action:pan-y;cursor:crosshair}
+.still{cursor:default}
+.kb{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.plot:has(.kb:focus-visible){outline:3px solid var(--focus);outline-offset:4px;border-radius:4px}
+.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ln path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.l-ctx{stroke:var(--ctx);stroke-width:1.5}
+.l-a{stroke:var(--peak);stroke-width:3}
+.l-b{stroke:var(--two);stroke-width:2.5}
+.lb .ln .wash{fill:var(--peak);opacity:.14}
+.gy{position:absolute;left:0;right:0;border-top:1px solid var(--line);font-size:12px;line-height:16px;color:var(--muted)}
+.ax{position:relative;height:22px;margin-top:8px;font-size:12px;line-height:18px;color:var(--soft)}
+.tk{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tk0{position:absolute;white-space:nowrap}
+.xh{position:absolute;top:0;bottom:0;width:0;border-left:1.5px solid var(--strong);pointer-events:none}
+.pin{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--peak);box-shadow:0 0 0 2px var(--ground);pointer-events:none}
+.pin-b{background:var(--two)}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sw-n{font-weight:500;color:var(--strong);line-height:1.3;overflow-wrap:anywhere}
+.sw-r{grid-column:1/-1;position:relative;height:12px}
+.sw-g{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
+.run{position:absolute;top:0;height:12px;border-radius:4px 0 0 4px;background:var(--ctx)}
+.is-first .run{background:var(--peak)}
+.race{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:0 12px}
+.st .nmb{position:absolute;left:0;max-width:100%;transform:translateY(-50%);height:16px;padding:0 6px;border-radius:5px;font-size:12px;line-height:16px;text-align:start;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* On a phone the names beside the lines are too small to tap, so these buttons do it */
+.flw{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.st .flw .btn{padding:0 12px!important}.st .flw .is-a{background:var(--accent-text);color:var(--ground)}.st .race .nmb{pointer-events:none}
+.st .nmb:hover{background:var(--raised)}
+.st .nmb.is-a{background:var(--accent-text);color:var(--ground);font-weight:600}
+.num1{position:absolute;display:grid;place-items:center;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--accent-text);color:var(--ground);font-size:11px;font-weight:600;line-height:1;font-style:normal;box-shadow:0 0 0 1.5px var(--ground)}
+.tm{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.tm-n{font-weight:500;color:var(--strong);line-height:1.3;overflow-wrap:anywhere}
+.tm-p,.tm-e{color:var(--soft);white-space:nowrap}
+.tm-e{text-align:end}
+.tm-e .fig{font-size:16px}
+.tm-b{grid-column:1/-1;height:20px;order:4}
+.tm-s{display:flex;gap:2px;height:100%}
+.tm-s i{flex:1 1 0;min-width:0;background:var(--bar);border-radius:2px}
+.is-star .tm-s i{background:var(--peak)}
+.st .allb{margin-top:16px;width:auto}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:0 10px}
+.ge{position:absolute;left:0;transform:translateY(-50%);font-size:12px;line-height:15px;color:var(--soft)}
+.ge .fig{display:block;font-size:22px;line-height:24px}
+.evb{position:absolute;top:0;bottom:0;background:var(--ev);pointer-events:none}
+.evp{position:absolute;top:0;z-index:2;transform:translateX(-50%);display:grid;place-items:center;width:16px;height:20px;border-radius:5px;background:var(--strong);color:var(--ground);font-size:11px;font-weight:600;pointer-events:none}
+.evs{display:grid;margin-top:16px}
+.ev{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;align-items:center;color:var(--soft)}
+.ev b{color:var(--strong)}
+.evn{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--strong);color:var(--ground);font-size:12px;font-weight:600}
+.wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:220px;border-bottom:1px solid var(--edge)}
+.wdc{display:flex;flex-direction:column;justify-content:end;height:100%;text-align:center;font-size:14px;gap:4px}
+.wdb{display:block;background:var(--bar);border-radius:4px 4px 0 0;flex:none}
+.wdb.is-end{background:var(--peak)}
+.wdl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:12px;color:var(--soft);text-align:center;margin-top:6px}
+.wke{grid-column:6/8;border-top:2px solid var(--strong);padding-top:4px;color:var(--strong);font-weight:500}
+/* Who does the work: every 1% of developers, or on a phone the last 10 of them enlarged */
+.hu{position:absolute;inset:0;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--edge);pointer-events:none}.hu i{flex:1;min-width:0;min-height:2px;border-radius:2px 2px 0 0;background:var(--bar);transition:opacity .12s}.hu .is-hit,.hu .is-top,.hu-z .is-hit i{background:var(--peak)}.hu .is-off,.hu-z .is-off i{opacity:.4}
+.hu-l{display:none}.hu-n p{position:absolute;margin:0;font-size:14px;line-height:1.35;color:var(--soft);transition:opacity .12s;pointer-events:none}.hu-n b{display:block;font-weight:600;color:var(--strong)}.hu-n .hu-a{right:calc(1% + 14px);top:-2px;text-align:right}.hu-a .fig{font-size:30px;line-height:1.1}.hu-n .hu-b{left:0;width:50%;bottom:16px;text-align:center}.hu-b::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:6px;border:1px solid var(--edge);border-bottom:0}.hu-n.is-off p{opacity:0}
+.hu-x{height:22px;font-size:12px;color:var(--soft)}.hu-x span{position:absolute;transform:translateX(-50%);white-space:nowrap}.hu-x span:first-child{transform:none}.hu-x span:last-child{transform:translateX(-100%)}
+.st .hu-t{min-height:78px;align-content:start}.hu-m{position:relative;inset:auto;height:72px;gap:0}.hu-m i{border-radius:0;min-height:1px}.hu-m u{position:absolute;right:-2px;top:-4px;bottom:-5px;width:calc(10% + 2px);border:1.5px solid var(--ink);border-radius:4px}
+.hu-z{display:flex;gap:4px;height:230px;margin-top:24px;border-bottom:1px solid var(--edge)}.lb .hu-z button{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:0;font-size:12px;color:var(--soft);text-align:center}.hu-z i{display:block;background:var(--bar);border-radius:3px 3px 0 0;transition:opacity .12s}.lb .hu-z .is-at{color:var(--strong)}.hu-e{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--soft)}
+@container lb (min-width:680px){.hu-l{display:block}.hu-s{display:none}.st .hu-t{min-height:32px}}
+.of{display:grid;grid-template-columns:114px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:8px 0;font-size:14px}
+.of-b{display:block;height:22px;border-radius:0 4px 4px 0;background:var(--bar);min-width:3px}
+.is-hit .of-b{background:var(--peak)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}.nums div{display:grid;align-content:start;gap:2px;padding-top:14px;border-top:1px solid var(--line-strong)}.nums dt{font-size:14px;color:var(--soft)}.nums .fig{font-size:28px;line-height:1.15}
+.recs{display:grid}
+.rec{display:grid;gap:4px;align-content:start;padding:16px 0;border-top:1px solid var(--line-strong);font-size:16px}
+.rec-a{font-size:14px;color:var(--soft)}
+.rec-b{font-size:22px;line-height:1.25;font-weight:600;color:var(--strong);overflow-wrap:anywhere}
+@container lb (min-width:680px){
+.fg{--h3:290px;--h2:440px;--h6:280px;--h7:240px}
+.lg-m{display:inline}
+.sm-m{display:none}
+.st .open{padding:64px 0 24px;gap:56px}
+.fg{padding-top:44px}
+.st .fg h3{font-size:26px}
+.ch-h{padding-top:36px}
+.st .fg-h p,.st .cov{font-size:18px}
+.sw{grid-template-columns:180px 110px minmax(0,1fr);gap:16px;padding:0;min-height:42px}
+.st .sw-top{display:grid;min-height:26px;border-bottom:0}
+.sw-top .ax{grid-column:3;margin:0}
+.sw-r{grid-column:3;height:42px}
+.sw .run{top:15px}
+.sw-d{white-space:nowrap}
+.flw{display:none}.st .race .nmb{pointer-events:auto}
+.race{grid-template-columns:minmax(0,1fr) 168px;gap:0 20px}
+.st .nmb{font-size:13px;height:18px;line-height:18px}
+.num1{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:12px}
+.tm{grid-template-columns:180px 76px minmax(0,1fr) 104px;gap:16px;padding:0;min-height:44px}
+.tm-b{grid-column:auto;order:2}
+.tm-e{order:3}
+.gr{grid-template-columns:minmax(0,1fr) 120px;gap:0 16px}
+.ge{font-size:14px;line-height:18px}
+.ge .fig{font-size:30px;line-height:32px}
+.evp{width:20px}
+.evs{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 16px}
+.ev{grid-template-columns:minmax(0,1fr);gap:4px;align-content:start}
+.wd{height:220px;gap:12px}
+.wdl{gap:12px;font-size:14px}
+.of{grid-template-columns:132px minmax(0,1fr) 110px}
+.of-b{height:26px}
+.recs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px}.end{grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
+.rec-b{font-size:24px}
+}
+@container lb (min-width:1080px){
+.fg{--h3:320px;--h2:470px;--h6:310px;--h7:240px}
+.not-l{display:none}
+.st .open{padding:56px 0 24px;gap:40px}
+.st .fg h3{font-size:28px;line-height:1.12}
+.sw{grid-template-columns:280px 130px minmax(0,1fr);font-size:16px;min-height:38px}
+.sw-r{height:38px}
+.sw .run{top:13px}
+.race{grid-template-columns:minmax(0,1fr) 210px}
+.tm{grid-template-columns:280px 90px minmax(0,1fr) 130px;font-size:16px;min-height:42px}
+.tm-b{height:24px}
+.evr{display:block;position:relative;height:100px}
+.evm{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:14px;line-height:18px;color:var(--soft);background:var(--ground);padding:0 6px;z-index:1}
+.evm b{display:block;color:var(--strong)}
+.r0{top:0}
+.r1{top:48px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 72px}
+.duo .fg{grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+.duo .fg-h{align-content:start}
+.recs,.nums{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+}
+.ev b,.evm b{text-wrap:balance}
+@container lb (max-width:679.9px){
+.rd-t .fig{font-size:18px}
+.scope:not(:only-child){display:none}.lnk{flex:1;justify-content:space-between;margin:0}.ab span{display:inline}
+/* The race on a phone: only the organization being followed, over the whole width */
+.fg{--h2:320px}.race{grid-template-columns:minmax(0,1fr)}.race>.plot,.race .l-ctx{display:none}.race .num1{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:12px}
+}
+.pages~.nav{order:2}.lb .top .site{flex:1 1 0}
+@container lb (min-width:1000px){.site{font-size:16px}.lb .pages a{padding:0 18px}}
+@container lb (max-width:430px){.palm{width:30px;height:27px}.site,.site a{gap:8px}}
+@container lb (max-width:385px){.lb .top{gap:4px 8px}.site,.site a{gap:6px}.site{font-size:13px}.top .btn{padding:0 10px!important;gap:6px}}
+@container lb (max-width:350px){.wrap{padding:0 16px}.site{font-size:13px}.lb .pages{font-size:15px}.lb .pages a{padding:0 4px}.top .btn>svg{display:none}}
+/*NOTE CSS*/
+.lb.nt-w{min-height:0}
+/*SUN CSS*/
+</style>
+</head>
+<body>
+<div class="lb st" id="page"><noscript><div class="wrap" style="padding-top:48px"><h1>A year of shipping in Saudi Arabia</h1><p style="margin:24px 0">The charts need JavaScript. Please turn it on and reload, or go back to the <a href="index.html" style="text-decoration:underline">leaderboard</a>.</p><!--charts as text--></div></noscript></div>
+<div class="lb nt-w"><!--FOOT--></div>
+<!-- The page. {{x}} is filled from vals() below; [[head]] and [[foot]] are the parts every chart shares. -->
+<template id="view">
+<header class="wrap"><div class="top"><p class="site say-fig"><a href="index.html"><svg class="palm" viewBox="2.4 3.7 28.7 25.5" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20.1 23.06V10.6M20.1 10.6C17.23 6.91 11.9 7.73 10.67 13.47M20.1 10.6C22.97 6.91 28.3 7.73 29.53 13.47M20.1 10.6C19.28 7.32 16.82 5.27 13.95 5.27M20.1 10.6C20.92 7.32 23.38 5.27 26.25 5.27" stroke="#5ba368" stroke-width="3.1"/><path d="M3.9 17.2l4.4 4.5-4.4 4.5M12.8 27.7H27.4" stroke="#c4ebca" stroke-width="3"/></g></svg><span>Saudi Arabia <span>GitHub Leaderboard</span></span></a></p><nav class="pages" aria-label="Pages"><a href="index.html">Leaderboard</a><a href="" aria-current="page">Insights</a><a href="how.html">How it works</a></nav><div class="nav"><div class="tools">
+<sc-if value="{{online}}"><button type="button" class="btn" onClick="{{share}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"></path></svg><span aria-live="polite">{{shareText}}</span></button></sc-if>
+<!--SUN-->
+</div></div></div>
+<div class="open"><div class="say"><h1>A year of shipping in Saudi Arabia</h1><p class="lede">{{lede}}</p><p class="upd">Updated <time>{{updated}}</time>. Last {{nDays}} days.</p></div><div><dl class="nums"><sc-for list="{{nums}}" as="r"><div><dt>{{r.t}}</dt><dd class="fig">{{r.v}}</dd></div></sc-for></dl><p class="dis">Some people are missing, because many don’t show their company or location on GitHub. <a href="join.html">Complete yours</a></p></div></div></header>
+<main>
+<div class="wrap"><section class="ch" aria-labelledby="ch1"><div class="ch-h"><h2 id="ch1">How the year grew</h2></div>
+<section class="fg" id="more-output" aria-labelledby="ch1"><div class="fg-h"><p>{{c6.told}}</p></div><div><p class="rd-t" aria-live="polite"><span><bdi>{{c6.when}}</bdi></span><span class="fig">{{c6.what}}</span></p><div class="gr" style="--h:var(--h6)"><div><div class="plot" onPointerMove="{{c6.move}}" onPointerDown="{{c6.move}}"><sc-for list="{{c6.ys}}" as="g"><div class="gy" style="{{g.y}}">{{g.t}}</div></sc-for><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="l-b" data-d="{{c6.l1}}"></path><path class="l-a" data-d="{{c6.l0}}"></path></svg><div class="xh" style="{{c6.x}}"></div><div class="pin" style="{{c6.p0}}"></div><div class="pin pin-b" style="{{c6.p1}}"></div><input class="kb" type="range" min="0" max="{{c6.max}}" value="{{c6.i}}" onChange="{{c6.set}}" aria-label="Month" aria-valuetext="{{c6.when}}"></div><div class="ax" aria-hidden="true"><sc-for list="{{months}}" as="m"><div class="tk" style="{{m.at}}"><span class="lg-m">{{m.m}}</span><span class="sm-m">{{m.one}}</span></div></sc-for></div></div><div class="plot still"><div class="ge" style="{{c6.e0}}"><b class="fig">{{c6.end0}}</b>contributions</div><div class="ge" style="{{c6.e1}}"><b class="fig">{{c6.end1}}</b>active people</div></div></div></div>[[foot dev c6]]</section>
+</section>
+<section class="ch" aria-labelledby="ch2"><div class="ch-h"><h2 id="ch2">Inside the organizations</h2><p class="cov">Based on <b>{{people}} in {{orgs}}</b>, {{part}} of the developers here. It shows these teams, not all of Saudi Arabia.</p></div>
+<section class="fg" id="agent-speed">[[head c1]]<div><div><div class="sw sw-top"><div class="ax"><sc-for list="{{c1.ticks}}" as="t"><div class="tk0" style="{{t.at}}">{{t.m}}</div></sc-for></div></div><sc-for list="{{c1.list}}" as="r"><div class="{{r.cls}}"><div class="sw-n"><bdi>{{r.name}}</bdi></div><div class="sw-d">{{r.date}}</div><div class="sw-r"><sc-for list="{{c1.ticks}}" as="t"><div class="sw-g" style="{{t.at}}"></div></sc-for><div class="run" style="{{r.run}}"></div></div></div></sc-for></div></div>[[foot org c1]]</section>
+<section class="fg" id="rank-race">[[head c2]]<div><p class="rd-t" aria-live="polite"><span class="fig"><bdi>{{c2.aName}}</bdi></span><span>{{c2.aTrip}}</span></p><div class="race" style="--h:var(--h2)"><div><div class="plot still"><sc-for list="{{c2.ranks}}" as="g"><div class="gy" style="{{g.y}}"></div></sc-for><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="l-ctx" data-d="{{c2.grey}}"></path><path class="l-a" data-d="{{c2.a}}"></path></svg><sc-for list="{{c2.am}}" as="m"><i class="num1" style="{{m.st}}" title="{{m.tip}}">{{m.n}}</i></sc-for></div><div class="ax" aria-hidden="true"><sc-for list="{{months}}" as="m"><div class="tk" style="{{m.at}}"><span class="lg-m">{{m.m}}</span><span class="sm-m">{{m.one}}</span></div></sc-for></div></div><div class="plot still" role="group" aria-label="Follow an organization"><sc-for list="{{c2.names}}" as="f"><button type="button" class="{{f.cls}}" style="{{f.st}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}" title="{{f.name}}"><bdi>{{f.name}}</bdi></button></sc-for></div></div><div class="flw" role="group" aria-label="Follow an organization"><sc-for list="{{c2.names}}" as="f"><button type="button" class="{{f.chip}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}"><bdi>{{f.name}}</bdi></button></sc-for></div><p class="note">Choose a name to follow it.</p></div>[[foot org c2]]</section>
+<section class="fg" id="team-size">[[head c5]]<div><div><sc-for list="{{c5.top}}" as="t"><div class="{{t.cls}}"><div class="tm-n"><bdi>{{t.name}}</bdi></div><div class="tm-p">{{t.p}}</div><div class="tm-b"><div class="tm-s" style="{{t.w}}"><sc-for list="{{t.segs}}" as="q"><i></i></sc-for></div></div><div class="tm-e"><b class="fig">{{t.each}}</b> each</div></div></sc-for></div><button type="button" class="btn allb" onClick="{{c5.more}}">{{c5.moreText}}</button></div>[[foot org c5]]</section>
+<section class="fg" id="records"><h3>Records</h3><div class="recs"><sc-for list="{{records}}" as="r"><div class="rec"><div class="rec-a">{{r.a}}</div><div class="rec-b"><bdi>{{r.b}}</bdi></div><div>{{r.c}}</div></div></sc-for></div><div class="fg-f"><span class="scope is-org">{{c5.label}}</span></div></section></section>
+<section class="ch" aria-labelledby="ch3"><div class="ch-h"><h2 id="ch3">Who is behind it</h2></div>
+<section class="fg" id="who-does-the-work">[[head c10]]<div><p class="rd-t hu-t" aria-live="polite"><span class="fig">{{c10.when}}</span><span>{{c10.what}}</span></p>
+<div class="hu-l"><div class="plot" style="--h:var(--h3)" onPointerMove="{{c10.move}}" onPointerDown="{{c10.move}}" onPointerLeave="{{c10.leave}}"><sc-for list="{{c10.ys}}" as="g"><div class="gy" style="{{g.y}}">{{g.t}}</div></sc-for><div class="hu" aria-hidden="true"><sc-for list="{{c10.list}}" as="o"><i class="{{o.cls}}" style="{{o.st}}"></i></sc-for></div><div class="hu-n {{c10.rest}}"><p class="hu-a"><b class="fig">{{c10.first}}</b>of all contributions<br>come from the top 1%</p><p class="hu-b"><b>The lower half</b>{{c10.half}} of all contributions</p></div><input class="kb" type="range" min="0" max="99" value="{{c10.i}}" onChange="{{c10.set}}" aria-label="Part of the developers" aria-valuetext="{{c10.when}}: {{c10.what}}"></div><div class="ax hu-x" aria-hidden="true"><span style="left:0">Fewest</span><span style="left:50%">Middle</span><span style="left:90%">Top 10%</span><span style="left:100%">Most</span></div></div>
+<div class="hu-s"><div class="hu hu-m" aria-hidden="true"><sc-for list="{{c10.list}}" as="o"><i class="{{o.top}}" style="{{o.st}}"></i></sc-for><u></u></div><div class="hu-z"><sc-for list="{{c10.zoom}}" as="o"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}" aria-label="{{o.say}}"><span>{{o.v}}</span><i style="{{o.st}}"></i></button></sc-for></div><div class="hu-e" aria-hidden="true"><span>Top 10%, enlarged</span><span>Top 1%</span></div></div></div>[[foot dev c10]]</section></section>
+<section class="ch" aria-labelledby="ch4"><div class="ch-h"><h2 id="ch4">When people work</h2></div>
+<section class="fg" id="week-by-week">[[head c7]]<div><p class="rd-t" aria-live="polite"><span><bdi>{{c7.when}}</bdi></span><span class="fig">{{c7.what}}</span><sc-if value="{{c7.hasEv}}"><span class="tag">{{c7.ev}}</span></sc-if></p><div class="evr" aria-hidden="true"><sc-for list="{{c7.events}}" as="v"><div class="evb" style="{{v.band}}"></div></sc-for><sc-for list="{{c7.marks}}" as="v"><div class="{{v.cls}}" style="{{v.st}}"><b class="fig">{{v.name}}</b>{{v.dates}}</div></sc-for></div><div class="plot" style="--h:var(--h7)" onPointerMove="{{c7.move}}" onPointerDown="{{c7.move}}"><sc-for list="{{c7.events}}" as="v"><div class="evb" style="{{v.band}}"></div></sc-for><sc-for list="{{c7.ys}}" as="g"><div class="gy" style="{{g.y}}">{{g.t}}</div></sc-for><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="wash" data-d="{{c7.area}}"></path><path class="l-a" data-d="{{c7.line}}"></path></svg><div class="xh" style="{{c7.x}}"></div><div class="pin" style="{{c7.p}}"></div><div class="not-l"><sc-for list="{{c7.events}}" as="v"><div class="evp" style="{{v.pin}}">{{v.n}}</div></sc-for></div><input class="kb" type="range" min="0" max="{{c7.max}}" value="{{c7.i}}" onChange="{{c7.set}}" aria-label="Week" aria-valuetext="{{c7.when}}"></div><div class="ax" aria-hidden="true"><sc-for list="{{weekMonths}}" as="m"><div class="tk" style="{{m.at}}"><span class="lg-m">{{m.m}}</span><span class="sm-m">{{m.one}}</span></div></sc-for></div><div class="not-l"><div class="evs"><sc-for list="{{c7.events}}" as="v"><div class="ev"><div class="evn">{{v.n}}</div><div><b class="fig">{{v.name}}</b></div><div class="small">{{v.dates}}</div></div></sc-for></div></div></div>[[foot dev c7]]</section>
+<div class="duo">
+<section class="fg" id="best-day">[[head c8]]<div><div class="wd"><sc-for list="{{c8.list}}" as="d"><div class="wdc"><div class="fig">{{d.v}}</div><i class="wdb {{d.cls}}" style="{{d.h}}"></i></div></sc-for></div><div class="wdl"><sc-for list="{{c8.list}}" as="d"><div>{{d.s3}}</div></sc-for></div><div class="wdl"><div class="wke">Weekend, {{c8.end}}</div></div></div>[[foot dev c8]]</section>
+<section class="fg" id="how-often">[[head c9]]<div><sc-for list="{{c9.list}}" as="o"><div class="of {{o.cls}}"><div>{{o.t}}</div><i class="of-b" style="{{o.w}}"></i><div><b class="fig">{{o.v}}</b> <span class="small">{{o.pct}}</span></div></div></sc-for></div>[[foot dev c9]]</section></div></section>
+</div>
+<section class="wrap"><div class="end"><p>The people linked today count for the whole year, so growth is approximate. Contributions show activity, not value.</p><a class="btn" href="how.html">How it works</a></div></section>
+</main>
+
+</template>
+<script>
+var D = /*DATA*/null;
+/* Turns the data into positions and sentences. Counts, names and lengths can all change. */
+var IN = (function () {
+  var DAY = 864e5, BASE = Date.parse(D.start + 'T00:00:00Z'), N = D.n;
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); }, r2 = function (n) { return Math.round(n * 100) / 100; };
+  // A day is a number from 0, the first of the year shown. `at` turns it into a date, `ix` a date into it.
+  var at = function (i) { return new Date(BASE + i * DAY); }, ix = function (s) { return Math.round((Date.parse(s + 'T00:00:00Z') - BASE) / DAY); };
+  var short = function (i) { var d = at(i); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()]; };
+  var ord = function (n) { var t = n % 100; return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, max = function (a) { return Math.max.apply(null, a); };
+  var line = function (p) { return 'M' + p.map(function (q) { return r2(q[0]) + ' ' + r2(q[1]); }).join('L'); };
+  var PM = D.months, MX = PM.map(function (m, i) { return (i + 0.5) / PM.length * 100; });
+  var dx = function (i) { return i / N * 100; };
+  var MONTHS = PM.map(function (m, i) { return { m: m, one: m[0], at: 'left:' + r2(MX[i]) + '%' }; });
+  var WM = D.axis.map(function (a) { return { m: a[0], one: a[0][0], at: 'left:' + r2(dx(a[1])) + '%' }; });
+
+  /* 1. Switch dates */
+  var s0 = D.switch.filter(function (s) { return s[1]; }), sMin = s0.length ? ix(s0[0][1]) : N - 1, d0 = at(sMin), from = Math.round((Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), 1) - BASE) / DAY), span = N - from;
+  var ticks = []; for (var mm = 0; mm < 12; mm++) { var ti = Math.round((Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + mm, 1) - BASE) / DAY); if (ti < N) ticks.push({ m: MON[at(ti).getUTCMonth()], at: 'left:' + r2((ti - from) / span * 100) + '%' }); }
+  var SW = s0.map(function (s, k) { // only those that are there; the table has the others
+    var i = ix(s[1]);
+    return { name: s[0], date: i ? short(i) : 'Before ' + short(i), run: 'left:' + r2((i - from) / span * 100) + '%;right:0',
+      cls: 'sw' + (k === 0 && i ? ' is-first' : '') };
+  });
+  /* 2. Rank race */
+  var RMAX = max(D.race.map(function (r) { return max(r.slice(1)); })), ry = function (v) { return (v - 0.5) / RMAX * 100; };
+  var RACE = D.race.map(function (r) { return { name: r[0], v: r.slice(1), d: line(r.slice(1).map(function (v, i) { return [MX[i], ry(v)]; })) }; });
+  var NAMEAT = [], below = 0; RACE.map(function (r, i) { return i; }).sort(function (a, b) { return RACE[a].v[PM.length - 1] - RACE[b].v[PM.length - 1] || a - b; }).forEach(function (i) { below = NAMEAT[i] = Math.max(RACE[i].v[PM.length - 1], below + 1); }); // equal ranks: one name under the other
+  /* 5. Team size. Names that repeat get their team size added. */
+  var T = D.team.map(function (t, i) { var dup = D.team.filter(function (u) { return u[0] === t[0]; }).length > 1; return { name: t[0] + (dup ? ' (' + t[1] + ' people)' : ''), p: t[1], v: t[2], sum: t[1] * t[2] }; });
+  var ppl = T.reduce(function (a, t) { return a + t.p; }, 0), sTop = max(T.map(function (t) { return t.sum; }));
+  /* 6. Growth */
+  var G = D.growth, gx = G.map(function (g) { return [g[0] / G[0][0], g[1] / G[0][1]]; }), gTop = Math.ceil(max(gx.map(max)));
+  // The names at the ends of the lines, kept apart when the lines end close together
+  var ends = gx[gx.length - 1].map(function (v) { return 100 - v / gTop * 100; }), lower = ends[1] >= ends[0] ? 1 : 0; ends[lower] = Math.max(ends[lower], ends[1 - lower] + 18);
+  var gl = function (k) { return line(gx.map(function (g, i) { return [MX[i], 100 - g[k] / gTop * 100]; })); };
+  /* 7. Weeks */
+  var W = D.weeks.map(function (w) { return { i: ix(w[0]), v: w[1] }; }), wTop = Math.ceil(max(W.map(function (w) { return w.v; })) / 500) * 500, wy = function (v) { return 100 - v / wTop * 100; };
+  var wp = W.map(function (w) { return [dx(w.i + 3.5), wy(w.v)]; }), wLine = line(wp), wArea = wLine + 'L' + r2(wp[wp.length - 1][0]) + ' 100L' + r2(wp[0][0]) + ' 100Z';
+  var EV = D.events.map(function (v, k) { var a = ix(v[1]), b = ix(v[2]), va = Math.max(a, 0), vb = Math.min(b, N - 1); /* only the part inside the year is drawn */ return { n: String(k + 1), name: v[0].replace(/-/g, '\u2011'), a: a, b: b,
+      dates: a === b ? short(a) : short(a) + ' to ' + short(b),
+      band: 'left:' + r2(dx(va)) + '%;width:' + r2(Math.max(dx(vb + 1 - va), 0.35)) + '%',
+      pin: 'left:' + r2(dx((va + vb + 1) / 2)) + '%' }; });
+  var weekOf = function (i) { var k = 0; W.forEach(function (w, j) { if (w.i <= i) k = j; }); return k; };
+  /* 8 and 9 */
+  var wkTop = max(D.week.map(function (w) { return w[1]; })), isEnd = function (n) { return n === 'Friday' || n === 'Saturday'; };
+  var WEEK = D.week.map(function (w) { return { s3: w[0].slice(0, 3), v: w[1] + '%', h: 'height:calc((100% - 28px) * ' + r2(w[1] / wkTop * 1000) / 1000 + ')', cls: isEnd(w[0]) ? 'is-end' : '' }; });
+  var tot = D.often.reduce(function (a, o) { return a + o[1]; }, 0), oTop = max(D.often.map(function (o) { return o[1]; }));
+  var OFT = D.often.map(function (o, i) { var s = o[1] / tot * 100; return { t: o[0] + (o[0] === '1' ? ' day' : ' days'), t0: o[0], v: fmt(o[1]), pct: (s < 1 ? s.toFixed(1) : Math.round(s)) + '%', w: 'width:' + r2(o[1] / oTop * 100) + '%', cls: i < 2 ? 'is-hit' : '' }; });
+
+  /* 10. Who does the work. Each part is [share, fewest, most]; the last has no most, since that is one person */
+  var HU = D.parts, huTop = max(HU.map(function (p) { return p[0]; })) * 1.04, part = function (a, b) { return HU.slice(a, b).reduce(function (t, p) { return t + p[0]; }, 0); }, pct = function (v) { return v < 0.1 ? 'under 0.1%' : v < 10 ? v.toFixed(1) + '%' : Math.round(v) + '%'; };
+  var each = function (a, b) { return (b === null ? fmt(a) + ' or more' : a === b ? fmt(a) : fmt(a) + ' to ' + fmt(b)) + (b === 1 ? ' contribution' : ' contributions'); };
+
+  var table = function (cols, rows) { return { cols: cols, rows: rows }; };
+  var TB = {
+    c1: table(['Organization', 'Date', 'Status'], D.switch.map(function (s) { return [s[0], s[1] ? short(ix(s[1])) + ' ' + s[1].slice(0, 4) : 'Not yet', s[1] ? (s[2] ? 'Recent, could change' : 'Settled') : 'Not yet']; })),
+    c2: table(['Organization'].concat(PM), D.race.map(function (r) { return r.map(String); })),
+    c5: table(['Organization', 'People counted', 'Per person'], T.map(function (t) { return [t.name, String(t.p), fmt(t.v)]; })),
+    c6: table(['Month', 'Contributions a day', 'Active people a day'], G.map(function (g, i) { return [PM[i], fmt(g[0]), fmt(g[1])]; })),
+    c7: table(['Week starting', 'People active a day'], W.map(function (w) { return [short(w.i), fmt(w.v)]; })),
+    c8: table(['Day', 'Share of people'], D.week.map(function (w) { return [w[0], w[1] + '%']; })),
+    c9: table(['Active days', 'People', 'Share'], OFT.map(function (o) { return [o.t0, o.v, o.pct]; })),
+    c10: table(['Developers', 'Contributions each', 'Share of all'], [['Top 1%', 99, 100], ['Next 9%', 90, 99], ['Next 40%', 50, 90], ['The lower half', 0, 50]].map(function (g) { return [g[0], fmt(HU[g[1]][1]) + (g[2] === 100 ? ' or more' : ' to ' + fmt(HU[g[2] - 1][2])), pct(part(g[1], g[2]))]; }))
+  };
+  var KEYS = Object.keys(TB), esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt() + ';'; }); };
+  var tableHTML = function (cap, t) { return '<table><caption class="sr">' + esc(cap) + '</caption><thead><tr>' + t.cols.map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return i || t.cols[0] !== 'Organization' ? '<td>' + esc(c) + '</td>' : '<td><bdi>' + esc(c) + '</bdi></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>'; };
+
+  // Everything the template shows for a state: m6, w7 and k10 are the places pointed at, `pick` the followed organization,
+  // `more` the full list of teams, t… an open table, a… an open explanation and s… the text of a button that was just used.
+  function vals(s, set) {
+    var get = function (k, d) { return s[k] === undefined ? d : s[k]; };
+    var copy = function (k, text) { return function () { var done = function (t) { var o = {}; o[k] = t; set(o); setTimeout(function () { var q = {}; q[k] = ''; set(q); }, 2400); }; try { navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () { done('Could not copy'); }); } catch (e) { done('Could not copy'); } }; };
+    var online = location.protocol !== 'file:', here = online ? String(location.href).split('#')[0] : '';
+    var frac = function (e) { var b = e.currentTarget.getBoundingClientRect(); return [clamp((e.clientX - b.left) / b.width, 0, 0.99999), clamp((e.clientY - b.top) / b.height, 0, 0.99999), b.width, b.height]; };
+    var slide = function (k, n, i, pick) { return { i: String(i), max: String(n - 1), set: function (e) { var o = {}; o[k] = Number(e.target.value); set(o); }, move: function (e) { var v = pick(frac(e)); if (v !== i && v !== undefined && v >= 0 && v < n) { var o = {}; o[k] = v; set(o); } } }; };
+    var out = {
+      share: function () { if (matchMedia('(pointer:coarse)').matches && navigator.share) navigator.share({ title: document.title, url: here }).catch(function () {}); else copy('sPage', here)(); }, shareText: s.sPage || 'Share', online: online,
+      nDays: String(N), lede: D.lede, months: MONTHS, weekMonths: WM,
+      people: fmt(ppl) + ' people', orgs: fmt(T.length) + ' organizations', part: D.part ? 'about ' + D.part + '%' : 'less than 1%', updated: D.updated,
+      nums: [['Developers', fmt(tot)],
+        ['Contributions in a year', D.sum >= 1e6 ? (D.sum / 1e6).toFixed(1) + 'M' : fmt(D.sum)],
+        ['Active in the last 30 days', fmt(D.lately)], ['Public work', D.public + '%']].map(function (q) { return { t: q[0], v: q[1] }; }),
+      records: D.records.map(function (r) { return { a: r[0], b: r[1], c: r[2] }; })
+    };
+    KEYS.forEach(function (k) { var f = D.findings[k], o = {}, about = {}; o['t' + k] = !s['t' + k]; about['a' + k] = !s['a' + k]; out[k] = {
+      find: f[0], sub: f[1], told: f[3], label: f[4].replace(/^All [\d,]+/, 'All'), who: k === 'c8' ? '' : f[4] + '. ', // the text of c8 already says who it covers
+      about: function () { set(about); }, aboutOpen: String(!!s['a' + k]), aboutCls: s['a' + k] ? 'ab is-open' : 'ab', html: s['t' + k] ? tableHTML(f[0], TB[k]) : '', open: !!s['t' + k],
+      pressed: String(!!s['t' + k]), tableText: s['t' + k] ? 'Hide table' : 'Table', toggle: function () { set(o); },
+      share: function () { copy('s' + k, f[0] + ' (' + f[4] + ') ' + here + '#' + f[2])(); }, shareText: s['s' + k] || 'Share' };
+    });
+    /* The followed organization */
+    var pick = s.pick || 0, A = RACE[pick], tag = function (n) { return n === A.name ? ' is-a' : ''; };
+    Object.assign(out.c1, { list: SW, ticks: ticks });
+    var marks = function (r) { return r.v.map(function (v, i) { return { n: String(v), st: 'left:' + r2(MX[i]) + '%;top:' + r2(ry(v)) + '%', tip: r.name + ', ' + PM[i] + ': ' + ord(v) }; }); };
+    var trip = function (r) { return ord(r.v[0]) + ' in ' + PM[0] + ', ' + ord(r.v[PM.length - 1]) + ' in ' + PM[PM.length - 1] + '. Best: ' + ord(Math.min.apply(null, r.v)) + '. Lowest: ' + ord(max(r.v)) + '.'; };
+    Object.assign(out.c2, { grey: RACE.filter(function (r) { return r !== A; }).map(function (r) { return r.d; }).join(''), a: A.d, am: marks(A),
+      names: RACE.map(function (r, i) { return { name: r.name, st: 'top:' + r2(ry(NAMEAT[i])) + '%', cls: 'nmb' + tag(r.name), chip: 'btn' + tag(r.name), on: String(i === pick), pick: function () { set({ pick: i }); } }; }),
+      ranks: [1, 5, 10, 15, 20].filter(function (v) { return v <= RMAX; }).map(function (v) { return { y: 'top:' + r2(ry(v)) + '%' }; }), aName: A.name, aTrip: trip(A) });
+    var i6 = get('m6', PM.length - 1), i7 = get('w7', W.length - 1);
+    var mPick = function (f) { return Math.floor(f[0] * PM.length); };
+    Object.assign(out.c5, { more: function () { set({ more: !s.more }); }, moreText: s.more ? 'Show the first 10' : 'Show all ' + T.length + ' organizations',
+      top: T.slice(0, s.more ? T.length : 10).map(function (t) { return { name: t.name, p: t.p + ' people', each: fmt(t.v), w: 'width:max(3px,' + r2(t.sum / sTop * 100) + '%)', segs: Array.from({ length: t.p }, function () { return {}; }), cls: 'tm' + (t.p <= 3 ? ' is-star' : '') }; }) });
+    Object.assign(out.c6, slide('m6', PM.length, i6, mPick), { when: PM[i6], what: fmt(G[i6][0]) + ' contributions a day, ' + fmt(G[i6][1]) + ' people',
+      l0: gl(0), l1: gl(1),
+      x: 'left:' + r2(MX[i6]) + '%', p0: 'left:' + r2(MX[i6]) + '%;top:' + r2(100 - gx[i6][0] / gTop * 100) + '%', p1: 'left:' + r2(MX[i6]) + '%;top:' + r2(100 - gx[i6][1] / gTop * 100) + '%',
+      e0: 'top:' + r2(ends[0]) + '%', e1: 'top:' + r2(ends[1]) + '%',
+      end0: gx[PM.length - 1][0].toFixed(1) + '×', end1: gx[PM.length - 1][1].toFixed(1) + '×',
+      ys: Array.from({ length: gTop }, function (_, i) { return { t: (i + 1) + '×', y: 'top:' + r2(100 - (i + 1) / gTop * 100) + '%' }; })});
+    var w7 = W[i7], e7 = EV.filter(function (v) { return v.b >= w7.i && v.a <= w7.i + 6; }).map(function (v) { return v.name; }).join(', ');
+    Object.assign(out.c7, slide('w7', W.length, i7, function (f) { return weekOf(Math.floor(f[0] * N)); }), { when: 'Week of ' + short(w7.i), what: fmt(w7.v) + ' people a day', ev: e7, hasEv: !!e7, line: wLine, area: wArea,
+      x: 'left:' + r2(wp[i7][0]) + '%', p: 'left:' + r2(wp[i7][0]) + '%;top:' + r2(wp[i7][1]) + '%',
+      events: EV, marks: EV.map(function (v, i) { return { name: v.name, dates: v.dates, st: v.pin, cls: 'evm r' + i % 2 }; }),
+      ys: Array.from({ length: wTop / 500 }, function (_, k) { return (k + 1) * 500; }).map(function (v) { return { t: fmt(v), y: 'top:' + r2(wy(v)) + '%' }; }) });
+    Object.assign(out.c8, { list: WEEK, end: D.week.filter(function (w) { return isEnd(w[0]); }).reduce(function (a, w) { return a + w[1]; }, 0) + '%' });
+    Object.assign(out.c9, { list: OFT });
+    var k10 = get('k10', null), h10 = k10 === null ? null : HU[k10], to10 = function (k) { return function () { set({ k10: k === s.k10 ? null : k }); }; }, off = function (k) { return k10 !== null && k !== k10 ? ' is-off' : ''; };
+    Object.assign(out.c10, slide('k10', 100, k10 === null ? 99 : k10, function (f) { return Math.floor(f[0] * 100); }), { leave: function (e) { if (e.pointerType === 'mouse') set({ k10: null }); },
+      when: h10 ? (k10 === 99 ? 'The top 1%' : k10 ? 'Ahead of ' + k10 + '% of developers' : 'The first 1%') : 'The top 10% make ' + Math.round(part(90, 100)) + '%',
+      what: h10 ? each(h10[1], h10[2]) + ' each, ' + pct(h10[0]) + ' of the total' : 'of all contributions',
+      first: Math.round(HU[99][0]) + '%', half: part(0, 50).toFixed(1) + '%', rest: k10 === null ? '' : 'is-off',
+      ys: [10, 20, 30, 40, 50, 60, 70, 80, 90].filter(function (v) { return v < huTop; }).map(function (v) { return { t: v + '%', y: 'top:' + r2(100 - v / huTop * 100) + '%' }; }),
+      list: HU.map(function (p, k) { return { st: 'height:' + r2(p[0] / huTop * 100) + '%', cls: (k === 99 ? 'is-hit' : '') + off(k), top: k > 89 ? 'is-top' : '' }; }),
+      zoom: HU.slice(90).map(function (p, i) { var k = 90 + i; return { v: pct(p[0]), st: 'height:calc((100% - 22px) * ' + r2(p[0] / HU[99][0] * 1000) / 1000 + ')', cls: (k === 99 ? 'is-hit' : '') + off(k) + (k === k10 ? ' is-at' : ''),
+        pick: to10(k), say: (k === 99 ? 'The top 1%' : 'Ahead of ' + k + '% of developers') + ', ' + pct(p[0]) }; }) });
+    return out;
+  }
+  return { vals: vals };
+})();
+
+/* Draws the template and keeps it in step with the state. */
+(function () {
+  var svg = function (d) { return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"></path></svg>'; };
+  var LINK = svg('M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244'), GRID = svg('M4 5h16v14H4zM4 10h16M4 14.5h16M10 10v9');
+  var view = document.getElementById('view'), page = document.getElementById('page');
+  view.innerHTML = view.innerHTML.replace(/\[\[head (c\d+)\]\]/g, function (_, k) {
+    return '<div class="fg-h"><h3>{{' + k + '.find}}</h3><p>{{' + k + '.told}}</p></div>';
+  }).replace(/\[\[foot (org|dev) (c\d+)\]\]/g, function (_, who, k) {
+    return '<div><div class="fg-f"><span class="scope is-' + who + '">{{' + k + '.label}}</span><div class="lnk"><button type="button" aria-expanded="{{' + k + '.aboutOpen}}" aria-controls="about-' + k + '" onclick="{{' + k + '.about}}">About</button><sc-if value="{{online}}"><button type="button" onclick="{{' + k + '.share}}" aria-label="Share this chart">' + LINK + '<span aria-live="polite">{{' + k + '.shareText}}</span></button></sc-if><button type="button" aria-pressed="{{' + k + '.pressed}}" onclick="{{' + k + '.toggle}}">' + GRID + '<span>{{' + k + '.tableText}}</span></button></div></div>' +
+      '<p class="{{' + k + '.aboutCls}}" id="about-' + k + '"><span>{{' + k + '.who}}</span>{{' + k + '.sub}}</p>' +
+      '<sc-if value="{{' + k + '.open}}"><div class="tb" tabindex="0" role="region" aria-label="Numbers as a table" data-html="{{' + k + '.html}}"></div></sc-if></div>';
+  });
+
+  var get = function (path, scope) { return path.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, scope); };
+  var fill = function (text, scope) { return text.replace(/\{\{([\w.]+)\}\}/g, function (_, p) { var v = get(p, scope); return v == null ? '' : v; }); };
+  var EVENTS = { onclick: 'click', onchange: 'input', onpointermove: 'pointermove', onpointerdown: 'pointerdown', onpointerleave: 'pointerleave' };
+  var mountAll = function (from, into) { var ups = []; from.childNodes.forEach(function (n) { mount(n, into, ups); }); return function (s) { ups.forEach(function (u) { u(s); }); }; };
+  // Copies one node of the template. `ups` collects what to do on every change: <sc-if value> shows its content while the value
+  // is true, <sc-for list as> repeats it, and {{x}} is filled in texts and attributes. data-d becomes d, data-html the content.
+  function mount(src, into, ups) {
+    if (src.nodeType === 8) return;
+    var el = src.cloneNode(false); into.appendChild(el);
+    if (src.nodeType === 3) { if (src.data.indexOf('{{') > -1) ups.push(function (s) { var t = fill(src.data, s); if (t !== el.data) el.data = t; }); return; }
+    var tag = src.localName, path = function (a) { return src.getAttribute(a).slice(2, -2); };
+    if (tag === 'sc-if') { var inner = null; el.removeAttribute('value'); ups.push(function (s) { if (!get(path('value'), s)) { if (inner) el.replaceChildren(); inner = null; return; } inner = inner || mountAll(src, el); inner(s); }); return; }
+    if (tag === 'sc-for') {
+      var rows = [], as = src.getAttribute('as'); el.removeAttribute('list'); el.removeAttribute('as');
+      ups.push(function (s) { var list = get(path('list'), s) || []; if (rows.length !== list.length) { el.replaceChildren(); rows = list.map(function () { return mountAll(src, el); }); } rows.forEach(function (r, i) { var o = Object.create(s); o[as] = list[i]; r(o); }); }); return;
+    }
+    Array.from(src.attributes).forEach(function (a) {
+      if (a.value.indexOf('{{') < 0) return;
+      var last, fn; if (EVENTS[a.name] || a.name === 'data-d' || a.name === 'data-html' || a.name === 'value') el.removeAttribute(a.name);
+      if (EVENTS[a.name]) { el.addEventListener(EVENTS[a.name], function (e) { fn(e); }); ups.push(function (s) { fn = get(a.value.slice(2, -2), s); }); return; }
+      ups.push(function (s) { var v = fill(a.value, s); if (v === last) return; last = v; if (a.name === 'data-html') el.innerHTML = v; else if (a.name === 'value') el.value = v; else el.setAttribute(a.name === 'data-d' ? 'd' : a.name, v); });
+    });
+    ups.push(mountAll(src, el));
+  }
+
+  var state = {}, set = function (o) { Object.assign(state, o); draw(); };
+  var update = mountAll(view.content, page), draw = function () { update(IN.vals(state, set)); };
+  draw();
+/*SUN JS*/
+  // This chart is now part of the first one
+  if (location.hash) { var id = location.hash.slice(1), to = document.getElementById(id === 'typical-day' ? 'more-output' : id); if (to) to.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>

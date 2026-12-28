@@ -200,6 +200,10 @@ class Published(unittest.TestCase):
             self.assertTrue(50 < len(re.search(r'<meta name="description" content="(.*?)">', text)[1]) < 165, name)
             self.assertNotIn('noindex', text)
 
+    def test_short_links(self):
+        self.assertEqual(build.short_links('<a href="index.html"><a href="index.html#cities"><a href="how.html#note"><a href="https://a.com/x.html">'),
+                         '<a href="/"><a href="/#cities"><a href="/how#note"><a href="https://a.com/x.html">')
+
     def test_every_page_ends_with_what_to_know(self):
         for name in ('index', 'join', 'how', '404'):
             text = (self.public / f'{name}.html').read_text(encoding='utf-8')

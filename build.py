@@ -3,7 +3,7 @@
 
 python3 build.py    then: python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 """
-import json, os, re, shutil
+import json, os, re, shutil, sys
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -148,6 +148,11 @@ def structured(data):
     return f"<script type=\"application/ld+json\">{as_script({'@context': 'https://schema.org', '@graph': [site, numbers]})}</script>"
 
 
+def short_links(page):
+    """Links between the pages as Cloudflare serves them, /insights instead of insights.html, which it would answer with a redirect."""
+    return re.sub(r'(href="|replace\(\')/?([a-z]+)\.html', lambda m: m[1] + '/' + m[2].replace('index', ''), page)
+
+
 def build(folder):
     """From folder/data/ to folder/public/."""
     data, out = json.loads((folder / 'data/orgs.json').read_text(encoding='utf-8')), folder / 'public'
@@ -172,3 +177,6 @@ def build(folder):
 
 if __name__ == '__main__':
     build(ROOT)
+    if '--short-links' in sys.argv:  # for Cloudflare only: a simple local server can't open /insights
+        for file in (ROOT / 'public').glob('*.html'):
+            file.write_text(short_links(file.read_text(encoding='utf-8')), encoding='utf-8')

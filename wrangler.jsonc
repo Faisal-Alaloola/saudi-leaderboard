@@ -2,7 +2,7 @@
 {
   "name": "saudi-leaderboard",
   "compatibility_date": "2026-12-27",
-  "build": { "command": "python3 -B build.py" },
+  "build": { "command": "python3 -B build.py --short-links" },
   "assets": { "directory": "./public", "not_found_handling": "404-page" },
   "routes": [{ "pattern": "gh-leaderboard.com", "custom_domain": true }],
   // only at its own address

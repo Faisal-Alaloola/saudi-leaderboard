@@ -7,6 +7,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?3">
 <link rel="manifest" href="site.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 <title>Get on the list · Saudi Arabia GitHub Leaderboard</title>
 <meta name="description" content="Check your GitHub profile and see what to change so that your contributions count for your organization on the Saudi Arabia GitHub Leaderboard.">
 <!--slot join-head--><link rel="canonical" href="https://gh-leaderboard.com/join">
@@ -20,12 +23,15 @@
 .jt{display:grid;gap:36px;padding:32px 0 56px}.jl{min-width:0;display:grid;gap:18px;align-content:start}
 .ck{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:34rem;margin-top:14px}.ck label{font-size:18px}.ck-f{display:flex;gap:8px}.lb .ck-f input{flex:1 1 0;min-width:0;justify-content:start;min-height:48px;font-size:16px!important;font-weight:400!important;cursor:text;background:transparent;border:0;color:var(--strong)}.lb .ck-f .btn{min-height:48px}.lb .ck-f .solid:disabled{opacity:.6;cursor:default}
 .lb .ck-r{list-style:none;margin:0;padding:0}.ck-r li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line-strong);line-height:1.4;overflow-wrap:anywhere}.ck-r li:last-child{border-bottom:1px solid var(--line-strong)}.ck-r svg{margin-top:2px;color:var(--accent-text)}.ck-r .no svg{color:var(--down)}.ck-r .as svg{color:var(--soft)}.ck-r bdi{font-weight:500;color:var(--strong)}
+/* The place of the answers while GitHub is asked, so that the steps below move once, right after the click */
+.ck-r .wt{min-height:48px}.ck-r .wt:last-child{min-height:70px}.ck-r .wt::before,.ck-r .wt::after{content:"";height:14px;margin-top:4px;border-radius:5px;background:var(--raised);animation:wait .8s ease-in-out infinite alternate}.ck-r .wt::before{width:16px}.ck-r .wt::after{width:80%}
+@media (prefers-reduced-motion:reduce){.ck-r .wt::before,.ck-r .wt::after{animation:none}}
 .lb .go{padding-inline-start:52px;margin-top:4px}.go .btn{min-height:52px;padding:0 24px!important;font-size:16px!important}
 .jb{border-top:1px solid var(--strong);padding:28px 0 56px}.jh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;min-height:44px}
 .jn .jb h2{font-size:28px;line-height:1.1}
 .j2{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:20px}
 .ss li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line-strong)}
-.mk{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #ffc83d;color:var(--strong);font:600 16px/1 "Bricolage Grotesque",sans-serif}
+.mk{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #ffc83d;color:var(--strong);font:600 16px/1 "Bricolage Grotesque","Bricolage Fallback",sans-serif}
 .solo .mk{box-shadow:inset 0 0 0 1.5px var(--edge)}
 .st{min-width:0}.st .hd{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:36px}.jn .st h3{font-size:20px;line-height:1.2}
 .tg{font-size:13px;color:var(--soft)}.st>p{text-wrap:pretty;max-width:34rem}
@@ -40,7 +46,7 @@
 .pi{display:grid;gap:8px;padding:20px 18px 22px}.sk{display:block;height:8px;border-radius:4px;background:var(--raised)}.sk.f{height:34px;border-radius:8px;margin-bottom:8px;background:none;box-shadow:inset 0 0 0 1px var(--line-strong)}
 .pl{font-weight:600;color:var(--strong)}
 .pf{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;margin-bottom:8px;border-radius:8px;background:var(--ground);box-shadow:inset 0 0 0 1.5px #ffc83d;color:var(--strong)}
-.pf em{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#ffc83d;color:#14171c;font:600 14px/1 "Bricolage Grotesque",sans-serif}
+.pf em{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#ffc83d;color:#14171c;font:600 14px/1 "Bricolage Grotesque","Bricolage Fallback",sans-serif}
 .pf u{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:5px;background:var(--strong);color:var(--ground)}
 .sv{justify-self:start;padding:8px 14px;border-radius:8px;background:var(--raised);color:var(--strong);font-weight:500}
 .pi hr{width:100%;height:1px;margin:14px 0 10px;border:0;background:var(--line-strong)}
@@ -104,12 +110,12 @@ async function look(login){const u=await ask('users/'+login);if(!u)return [line(
  if(!saudi(at)&&pick&&orgs.includes(pick))out[0]=line('as','You show no Saudi location. Public members count for their organization without one.');
  out.push(line('as','Private contributions can’t be checked from here. Step 3 shows where to turn them on.'));return out}
 document.getElementById('check').onsubmit=async e=>{e.preventDefault();const box=document.getElementById('found'),button=e.target.querySelector('button'),login=document.getElementById('who').value.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i,'').replace(/^@/,'').replace(/[\/?#].*$/,'');if(!login)return document.getElementById('who').focus();
- button.disabled=true;box.replaceChildren();let out;try{out=/^[a-z\d-]{1,39}$/i.test(login)?await look(login):[line('no','GitHub has no account called ',['@'+login],'.')]}
+ button.disabled=true;box.replaceChildren(...[0,1,2].map(()=>{const li=document.createElement('li');li.className='wt';li.setAttribute('aria-hidden','true');return li}));let out;try{out=/^[a-z\d-]{1,39}$/i.test(login)?await look(login):[line('no','GitHub has no account called ',['@'+login],'.')]}
  catch(why){out=[line('no',why===403||why===429?'GitHub allows only a few checks an hour from one network. Try again later.':'GitHub did not answer. Try again.')]}
  box.replaceChildren(...out);button.disabled=false};
 for(const [id,text] of [['share',()=>location.href.split('#')[0]],['page',()=>location.href.split('#')[0]],['message',()=>document.querySelector('.ms').textContent]]){
  const button=document.getElementById(id),say=button.querySelector('span'),was=say.textContent;
- button.onclick=async()=>{if(id==='share'&&matchMedia('(pointer:coarse)').matches&&navigator.share)return navigator.share({title:document.title,url:text()}).catch(()=>{});let done='Copied';try{await navigator.clipboard.writeText(text())}catch{done='Could not copy'}say.textContent=done;setTimeout(()=>say.textContent=was,2400)}}
+ button.onclick=async()=>{if(id==='share'&&matchMedia('(pointer:coarse)').matches&&navigator.share)return navigator.share({title:document.title,url:text()}).catch(()=>{});let done='Copied';try{await navigator.clipboard.writeText(text());button.style.width=button.offsetWidth+'px'}catch{done='Could not copy'}say.textContent=done;setTimeout(()=>{say.textContent=was;button.style.width=''},2400)}}
 </script>
 </body>
 </html>

@@ -7,6 +7,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?3">
 <link rel="manifest" href="site.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 <title>How it works · Saudi Arabia GitHub Leaderboard</title>
 <meta name="description" content="How organizations in Saudi Arabia are ranked by GitHub contributions: what counts, which organization you count for, and how automated activity is subtracted.">
 <!--slot how-head--><link rel="canonical" href="https://gh-leaderboard.com/how">
@@ -66,7 +69,7 @@
 /*SUN JS*/
 const notes=()=>{document.querySelector('#note details').open=true};document.querySelector('main a[href="#note"]').onclick=notes;if(location.hash==='#note')notes();
 const share=document.getElementById('share'),say=share.querySelector('span'),was=say.textContent;
-share.onclick=async()=>{if(matchMedia('(pointer:coarse)').matches&&navigator.share)return navigator.share({title:document.title,url:location.href.split('#')[0]}).catch(()=>{});let done='Link copied';try{await navigator.clipboard.writeText(location.href.split('#')[0])}catch{done='Could not copy'}say.textContent=done;setTimeout(()=>say.textContent=was,2400)};
+share.onclick=async()=>{if(matchMedia('(pointer:coarse)').matches&&navigator.share)return navigator.share({title:document.title,url:location.href.split('#')[0]}).catch(()=>{});let done='Copied';try{await navigator.clipboard.writeText(location.href.split('#')[0]);share.style.width=share.offsetWidth+'px'}catch{done='Could not copy'}say.textContent=done;setTimeout(()=>{say.textContent=was;share.style.width=''},2400)};
 </script>
 </body>
 </html>

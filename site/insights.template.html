@@ -7,6 +7,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?3">
 <link rel="manifest" href="site.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 <title>Insights · Saudi Arabia GitHub Leaderboard</title>
 <meta name="description" content="How output on GitHub grew in Saudi Arabia this year, which organizations reached agent speed first, who does the work and when, in eight charts.">
 <!--slot insights-head--><link rel="canonical" href="https://gh-leaderboard.com/insights">
@@ -15,12 +18,12 @@
 <meta property="og:image" content="https://gh-leaderboard.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Who’s shipping in Saudi Arabia: organizations and cities, ranked by GitHub contributions"><meta name="twitter:card" content="summary_large_image"><!--/slot-->
 <style>
 /*FONTS*/
-html{background:#0d0e11;color-scheme:dark}body{margin:0}sc-if,sc-for{display:contents}
+html{background:#0d0e11;color-scheme:dark;scrollbar-gutter:stable}body{margin:0}sc-if,sc-for{display:contents}
 .lb{--ground:#0d0e11;--surface:#15171b;--raised:#23262c;--line:#24272d;--line-strong:#3a3f48;--edge:#757d89;--ink:#d9dce1;--strong:#fafbfc;--soft:#b3b9c3;--muted:#8f96a2;--bar:#4c525d;--peak:#5ba368;--accent-text:#7cc58a;--focus:#5ba368;--wash:#181a1f;color-scheme:dark}
-.lb{container:lb/inline-size;min-height:100vh;background:var(--ground);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-font-smoothing:antialiased;text-align:start}
+.lb{container:lb/inline-size;min-height:100vh;background:var(--ground);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans Arabic","Plex Fallback",system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-font-smoothing:antialiased;text-align:start}
 .lb *,.lb *::before{box-sizing:border-box}
 .lb h1,.lb h2,.lb h3,.lb p,.lb dl,.lb dd{margin:0;padding:0}
-.lb h1,.lb h2,.lb h3,.say-fig{font-family:"Bricolage Grotesque","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:600;color:var(--strong)}
+.lb h1,.lb h2,.lb h3,.say-fig{font-family:"Bricolage Grotesque","Bricolage Fallback","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:600;color:var(--strong)}
 .fig{font-weight:500;color:var(--strong)}
 .lb h2{font-size:28px;line-height:1.08;letter-spacing:-.01em}
 .lb h3{font-size:18px;line-height:1.17;letter-spacing:-.01em}
@@ -90,7 +93,7 @@ html{background:#0d0e11;color-scheme:dark}body{margin:0}sc-if,sc-for{display:con
 .fg-f{display:flex;justify-content:space-between;align-items:center;gap:0 16px;min-height:52px;border-top:1px solid var(--line);padding-top:4px}
 .lnk{display:flex;gap:4px;margin-inline-end:-10px}
 .st .lnk button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:500;color:var(--ink)}
-.st .lnk button:hover{background:var(--raised)}
+.st .lnk button:is([aria-pressed="true"],[aria-expanded="true"]){background:var(--raised)}@media (hover:hover){.st .lnk button:hover{background:var(--raised)}}
 .st .ab{display:none;font-size:15px;line-height:1.5;color:var(--soft);max-width:46rem;padding:6px 0 10px;text-wrap:pretty}.st .ab.is-open{display:block}.ab span{display:none}.fg-f~.tb,.ab~sc-if .tb{margin-top:10px}
 .end{display:grid;gap:16px;justify-items:start;margin-top:80px;padding:28px 0 64px;border-top:1px solid var(--line-strong)}.end p{font-size:15px;line-height:1.5;color:var(--soft);max-width:46rem;text-wrap:pretty}
 .st .note{font-size:14px;line-height:1.5;color:var(--soft);margin-top:14px;max-width:44rem;text-wrap:pretty}
@@ -229,7 +232,7 @@ html{background:#0d0e11;color-scheme:dark}body{margin:0}sc-if,sc-for{display:con
 }
 .ev b,.evm b{text-wrap:balance}
 @container lb (max-width:679.9px){
-.rd-t .fig{font-size:18px}
+.rd-t .fig{font-size:18px}#week-by-week .rd-t{min-height:44px;align-content:start}  /* two lines, for the weeks with a holiday */
 .scope:not(:only-child){display:none}.lnk{flex:1;justify-content:space-between;margin:0}.ab span{display:inline}
 /* The race on a phone: only the organization being followed, over the whole width */
 .fg{--h2:320px}.race{grid-template-columns:minmax(0,1fr)}.race>.plot,.race .l-ctx{display:none}.race .num1{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:12px}
@@ -238,7 +241,7 @@ html{background:#0d0e11;color-scheme:dark}body{margin:0}sc-if,sc-for{display:con
 @container lb (min-width:1000px){.site{font-size:16px}.lb .pages a{padding:0 18px}}
 @container lb (max-width:430px){.palm{width:30px;height:27px}.site,.site a{gap:8px}}
 @container lb (max-width:385px){.lb .top{gap:4px 8px}.site,.site a{gap:6px}.site{font-size:13px}.top .btn{padding:0 10px!important;gap:6px}}
-@container lb (max-width:350px){.wrap{padding:0 16px}.site{font-size:13px}.lb .pages{font-size:15px}.lb .pages a{padding:0 4px}.top .btn>svg{display:none}}
+@container lb (max-width:350px){.lb .hu-z button{font-size:11px;letter-spacing:-.04em}.wrap{padding:0 16px}.site{font-size:13px}.lb .pages{font-size:15px}.lb .pages a{padding:0 4px}.top .btn>svg{display:none}}
 /*NOTE CSS*/
 .lb.nt-w{min-height:0}
 /*SUN CSS*/
@@ -351,12 +354,13 @@ var IN = (function () {
   // `more` the full list of teams, t… an open table, a… an open explanation and s… the text of a button that was just used.
   function vals(s, set) {
     var get = function (k, d) { return s[k] === undefined ? d : s[k]; };
-    var copy = function (k, text) { return function () { var done = function (t) { var o = {}; o[k] = t; set(o); setTimeout(function () { var q = {}; q[k] = ''; set(q); }, 2400); }; try { navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () { done('Could not copy'); }); } catch (e) { done('Could not copy'); } }; };
+    // The button keeps its width while it says Copied, and nothing beside it moves.
+    var copy = function (k, text, b) { return function () { var done = function (t) { var o = {}; if (t === 'Copied') b.style.width = b.offsetWidth + 'px'; o[k] = t; set(o); setTimeout(function () { var q = {}; q[k] = ''; b.style.width = ''; set(q); }, 2400); }; try { navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () { done('Could not copy'); }); } catch (e) { done('Could not copy'); } }; };
     var online = location.protocol !== 'file:', here = online ? String(location.href).split('#')[0] : '';
     var frac = function (e) { var b = e.currentTarget.getBoundingClientRect(); return [clamp((e.clientX - b.left) / b.width, 0, 0.99999), clamp((e.clientY - b.top) / b.height, 0, 0.99999), b.width, b.height]; };
     var slide = function (k, n, i, pick) { return { i: String(i), max: String(n - 1), set: function (e) { var o = {}; o[k] = Number(e.target.value); set(o); }, move: function (e) { var v = pick(frac(e)); if (v !== i && v !== undefined && v >= 0 && v < n) { var o = {}; o[k] = v; set(o); } } }; };
     var out = {
-      share: function () { if (matchMedia('(pointer:coarse)').matches && navigator.share) navigator.share({ title: document.title, url: here }).catch(function () {}); else copy('sPage', here)(); }, shareText: s.sPage || 'Share', online: online,
+      share: function (e) { if (matchMedia('(pointer:coarse)').matches && navigator.share) navigator.share({ title: document.title, url: here }).catch(function () {}); else copy('sPage', here, e.currentTarget)(); }, shareText: s.sPage || 'Share', online: online,
       nDays: String(N), lede: D.lede, months: MONTHS, weekMonths: WM,
       people: fmt(ppl) + ' people', orgs: fmt(T.length) + ' organizations', part: D.part ? 'about ' + D.part + '%' : 'less than 1%', updated: D.updated,
       nums: [['Developers', fmt(tot)],
@@ -367,8 +371,8 @@ var IN = (function () {
     KEYS.forEach(function (k) { var f = D.findings[k], o = {}, about = {}; o['t' + k] = !s['t' + k]; about['a' + k] = !s['a' + k]; out[k] = {
       find: f[0], sub: f[1], told: f[3], label: f[4].replace(/^All [\d,]+/, 'All'), who: k === 'c8' ? '' : f[4] + '. ', // the text of c8 already says who it covers
       about: function () { set(about); }, aboutOpen: String(!!s['a' + k]), aboutCls: s['a' + k] ? 'ab is-open' : 'ab', html: s['t' + k] ? tableHTML(f[0], TB[k]) : '', open: !!s['t' + k],
-      pressed: String(!!s['t' + k]), tableText: s['t' + k] ? 'Hide table' : 'Table', toggle: function () { set(o); },
-      share: function () { copy('s' + k, f[0] + ' (' + f[4] + ') ' + here + '#' + f[2])(); }, shareText: s['s' + k] || 'Share' };
+      pressed: String(!!s['t' + k]), toggle: function () { set(o); },
+      share: function (e) { copy('s' + k, f[0] + ' (' + f[4] + ') ' + here + '#' + f[2], e.currentTarget)(); }, shareText: s['s' + k] || 'Share' };
     });
     /* The followed organization */
     var pick = s.pick || 0, A = RACE[pick], tag = function (n) { return n === A.name ? ' is-a' : ''; };
@@ -417,7 +421,7 @@ var IN = (function () {
   view.innerHTML = view.innerHTML.replace(/\[\[head (c\d+)\]\]/g, function (_, k) {
     return '<div class="fg-h"><h3>{{' + k + '.find}}</h3><p>{{' + k + '.told}}</p></div>';
   }).replace(/\[\[foot (org|dev) (c\d+)\]\]/g, function (_, who, k) {
-    return '<div><div class="fg-f"><span class="scope is-' + who + '">{{' + k + '.label}}</span><div class="lnk"><button type="button" aria-expanded="{{' + k + '.aboutOpen}}" aria-controls="about-' + k + '" onclick="{{' + k + '.about}}">About</button><sc-if value="{{online}}"><button type="button" onclick="{{' + k + '.share}}" aria-label="Share this chart">' + LINK + '<span aria-live="polite">{{' + k + '.shareText}}</span></button></sc-if><button type="button" aria-pressed="{{' + k + '.pressed}}" onclick="{{' + k + '.toggle}}">' + GRID + '<span>{{' + k + '.tableText}}</span></button></div></div>' +
+    return '<div><div class="fg-f"><span class="scope is-' + who + '">{{' + k + '.label}}</span><div class="lnk"><button type="button" aria-expanded="{{' + k + '.aboutOpen}}" aria-controls="about-' + k + '" onclick="{{' + k + '.about}}">About</button><sc-if value="{{online}}"><button type="button" onclick="{{' + k + '.share}}" aria-label="Share this chart">' + LINK + '<span aria-live="polite">{{' + k + '.shareText}}</span></button></sc-if><button type="button" aria-pressed="{{' + k + '.pressed}}" onclick="{{' + k + '.toggle}}">' + GRID + '<span>Table</span></button></div></div>' +
       '<p class="{{' + k + '.aboutCls}}" id="about-' + k + '"><span>{{' + k + '.who}}</span>{{' + k + '.sub}}</p>' +
       '<sc-if value="{{' + k + '.open}}"><div class="tb" tabindex="0" role="region" aria-label="Numbers as a table" data-html="{{' + k + '.html}}"></div></sc-if></div>';
   });

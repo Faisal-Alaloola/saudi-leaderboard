@@ -21,7 +21,7 @@ If *your* rank or organization is wrong, you probably don't need a pull request:
 
 - **Nothing about people.** No names, usernames, pictures or numbers of a person: not in code, tests, screenshots or issues. Tests use made-up names.
 - **Leave `data/` alone.** Only the daily scan changes it.
-- **Keep it simple.** Python's standard library, plain HTML, CSS and JavaScript. No packages, frameworks or trackers.
+- **Keep it simple.** Python's standard library, plain HTML, CSS and JavaScript. No packages, frameworks or trackers. The published site only counts visits, with Cloudflare Web Analytics and without cookies.
 - **A change that moves ranks** also raises `RULES` in `scan.py` and updates the text in `site/how.template.html` and `README.md`.
 - **Look at pages** 390 and 1280 pixels wide, and add screenshots.
 - **Text on the site** is short, plain and professional.

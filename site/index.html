@@ -582,7 +582,7 @@ const AT={30:0,90:1,365:2},SPANS=[[30,'30 days'],[90,'90 days'],[365,'Year']],
 const total=r=>span===365?r.total:r.recent[AT[span]],
   fits=r=>{const k=people(r);return size==='2'?k===2:size==='3-9'?k>2&&k<10:size==='10'?k>9:true};
 const SORTS={total:['Contributions',total,[30,90,365]],
-  each:['Avg per person',r=>Math.round(total(r)/people(r)),[30,90,365],['orgs','cities']],
+  each:['Per person',r=>Math.round(total(r)/people(r)),[30,90,365],['orgs','cities']],
   growth:['Growth',r=>r.recent[AT[span]]-r.recent[AT[span]+2],[30,90]]};
 const score=r=>SORTS[sort][1](r),yearly=()=>sort==='total'&&span===365,plain=()=>yearly()&&!size&&!town,signed=x=>(x>0?'+':x<0?'\u2212':'')+n(Math.abs(x)),shows=x=>sort==='growth'?signed(x):n(x);
 let made='',order=[],place=new Map;
@@ -618,13 +618,13 @@ const PEAKS=new Path2D('M5 11 10.5 16 16 6l5.500 10L27 11l-2.200 13H7.200ZM2.700
 function drawCrown(x,rank,px,py,w,u){const [gold,band]=[['#ffc83d','#d9921a'],['#dfe4ea','#98a3b0'],['#dd935d','#9f5b2e']][rank-1];
  x.save();x.translate((px+w/2)*u,(py+w*.4375)*u);x.rotate(-20*Math.PI/180);x.scale(w*u/32,w*u/32);x.translate(-16,-14);x.lineJoin='round';
  x.fillStyle=x.strokeStyle='#14171c';x.lineWidth=4;x.stroke(PEAKS);x.fillStyle=gold;x.fill(PEAKS,'nonzero');x.fillStyle=band;x.fill(BAND);x.restore()}
-function image(cls,m,kids){const e=el('div',cls,...kids);e.setAttribute('role','img');e.setAttribute('aria-label',activity(m));return e}
+function image(cls,m,kids,name=activity(m)){const e=el('div',cls,...kids);e.setAttribute('role','img');e.setAttribute('aria-label',name);return e}
 const spark=m=>m&&m.length?image('spark',m,m.map(bar)):'';
 // A phone opens its own share menu for the page.
 const menu=matchMedia('(pointer:coarse)').matches&&!!navigator.share;
 // The button keeps its width while it says so, and nothing beside it moves.
 async function copy(button,text,hash){const s=button.querySelector('span');let ok='Copied';
- try{await navigator.clipboard.writeText(location.href.split('#')[0]+hash);button.style.width=button.offsetWidth+'px'}catch{ok='Copy the page address'}s.textContent=ok;setTimeout(()=>{s.textContent=text;button.style.width=''},2400)}
+ try{await navigator.clipboard.writeText(location.href.split('#')[0]+hash);button.style.width=button.offsetWidth+'px'}catch{ok='Could not copy'}s.textContent=ok;setTimeout(()=>{s.textContent=text;button.style.width=''},2400)}
 // Raise the number at the end when a badge's file changes, so that browsers load it again.
 const badgeFile=k=>`badges/${k}.svg?4`;
 // A badge logo with how many times it was earned.
@@ -757,9 +757,9 @@ async function send(){try{navigator.clipboard.writeText(sharing.text).catch(()=>
  catch(e){if(e.name!=='AbortError')$('hint').textContent='Your phone did not open the share menu. Try again, or save the image. The text is copied.'}}
 async function save(){const f=sharing.file||await sharing.image,a=el('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
 // The picture is drawn again with every update, so the rank in a README stays right.
-async function readme(button,r){const s=button.firstChild,was=s.textContent,home=location.origin+location.pathname.replace(/index\.html$/,'');
+async function readme(button,r){const s=button.firstChild,was=button.was??=s.textContent,home=location.origin+location.pathname.replace(/index\.html$/,'');
  let ok='Copied. Paste it in your README';try{await navigator.clipboard.writeText(`[![Rank on the Saudi Arabia GitHub Leaderboard](${home}rank/${r.login.toLowerCase()}.svg)](${home}#@${r.login})`)}catch{ok='Could not copy'}
- s.textContent=ok;setTimeout(()=>s.textContent=was,2400)}
+ button.style.minWidth=button.offsetWidth+'px';s.textContent=ok;setTimeout(()=>{s.textContent=was;button.style.minWidth=''},2400)}
 // LinkedIn does not take a pasted image, so its card is saved to be added with the photo button.
 async function post(e){e.preventDefault();const href=e.currentTarget.href;if(href.includes('linkedin'))await save();else try{await navigator.clipboard.write([new ClipboardItem({'image/png':sharing.file||sharing.image})])}catch{}
  const w=window.open(href,'_blank');if(w)w.opener=null;else location.href=href}
@@ -789,7 +789,7 @@ function row(r){const org=view==='orgs',city=view==='cities',at=place.get(r),eac
  tr.append(el('td','rk',el('span',at>999?'fig long':'fig',n(at)),el('span','slim',change(r))),el('td','wide',change(r)),name,...(org?[el('td','wide bc',few(r,''))]:[]),el('td','wide',spark(r.months)));
  if(org||city)tr.append(el('td','wide num',city?n(r.size):tally(r)),el('td','wide num',n(sort==='each'?total(r):each(r))));
  tr.append(el('td','tt num',el('span',score(r)>=1e6?'fig long':'fig',shows(score(r))),el('div','slim',spark(r.months))));
- tr.onclick=e=>{if(!e.target.closest('a')&&!String(getSelection()))keep(tr,()=>toggle(open===r?null:r))};tr.row=r;return tr}
+ tr.onclick=e=>{if(!e.target.closest('a')&&!(e.detail&&String(getSelection())))keep(tr,()=>toggle(open===r?null:r))};tr.row=r;return tr}
 // The row that was clicked stays under the pointer when an open row above it closes.
 function keep(tr,act){const y=tr.getBoundingClientRect().top;act();scrollBy(0,tr.getBoundingClientRect().top-y)}
 // The best share of the list someone is in, said only for the top half.
@@ -807,7 +807,7 @@ function race(r){const all=monthly[view]||(monthly[view]=MONTHS.map((_,m)=>D[vie
 // Contributions by month, and under it the rank by month. Pointing at a month in either, or tapping it, shows its exact days and total above, and its rank at its point.
 function charts(r){const m=r.months,brief=v=>v>=1000&&Math.max(...m)>=1e5?Math.round(v/1000)+'k':n(v),  // six digits don't fit above a bar
   usual='Contributions by month, '+covers,head=el('p','small',usual),
-  cols=image('cols',m,m.map((v,i)=>{const b=bar(v,i,m);b.removeAttribute('title');return el('div','col',el('b','val',brief(v)),el('div','rod',b),el('b','',MONTHS[i].name))})),
+  cols=image('cols',m,m.map((v,i)=>{const b=bar(v,i,m);b.removeAttribute('title');return el('div','col',el('b','val',brief(v)),el('div','rod',b),el('b','',MONTHS[i].name))}),'Contributions by month: '+m.map((v,i)=>MONTHS[i].name+' '+n(v)).join(', ')),
   rank=race(r);
  // The line above keeps its height: on a narrow phone the usual text takes two lines, a month only one
  const say=at=>{if(!head.style.minHeight)head.style.minHeight=head.offsetHeight+'px';head.textContent=at==null?usual:`${MONTHS[at].range}: ${n(m[at])}`;[...cols.children].forEach((c,i)=>c.classList.toggle('is-at',i===at));if(rank){rank.line.classList.toggle('on',at!=null);rank.dots.forEach((d,i)=>d.classList.toggle('is-at',i===at))}};
@@ -928,6 +928,7 @@ const wanted=()=>fold(q.trim()).replace(/^(?:https?:\/\/)?(?:www\.)?github\.com\
 const hit=(r,need)=>(r.key||(r.key=fold([r.login,r.name,r.ar].join(' ')))).includes(need);
 const listed=()=>{const need=wanted();return ranking().filter(r=>(!need||hit(r,need))&&(view!=='people'||!by||(orgOf.get(r.login)||{}).login===by))};
 // Draws the list and the controls above it for what is chosen now.
+const measure=k=>k==='each'?'contributions per person':SORTS[k][0].toLowerCase();
 function draw(){const org=view==='orgs',need=wanted(),rows=listed(),team=view!=='people';
  for(const v of tabs){$('tab-'+v).setAttribute('aria-pressed',v===view);$('tab-'+v).lastElementChild.textContent=n(need?match(v,need).length:D[v].length)}
  $('size').hidden=$('keys').hidden=!org;
@@ -937,12 +938,12 @@ function draw(){const org=view==='orgs',need=wanted(),rows=listed(),team=view!==
  for(const b of $('size').children)b.setAttribute('aria-pressed',b.value===size);
  $('reset').hidden=plain()&&!by;
  if($('year'))$('year').closest('.promo').hidden=!!need;
- $('table').caption.textContent=`Ranked by ${SORTS[sort][0].toLowerCase()}, last ${span} days`;
+ $('table').caption.textContent=`Ranked by ${measure(sort)}, last ${span} days`;
  const head=[['rk','Rank'],['wide',since&&plain()&&view!=='cities'?'Since '+day(D.meta.since,{month:'short'}):'',org?'8%':'9%'],['','Name'],...(org?[['wide bc','Badges']]:[]),
-  ['wide','Last 12 months',org?'13%':'17%'],...(team?[['wide num','People',org?'6%':'8%'],['wide num',sort==='each'?'Contributions':'Avg per person','9%',sort==='each'?'total':'each']]:[]),['tt num',SORTS[sort][0],'',sort]];
+  ['wide','Last 12 months',org?'13%':'17%'],...(team?[['wide num','People',org?'6%':'8%'],['wide num',sort==='each'?'Contributions':'Per person','9%',sort==='each'?'total':'each']]:[]),['tt num',SORTS[sort][0],'',sort]];
  $('table').tHead.replaceChildren(el('tr','',...head.map(([c,t,w,k])=>{const h=el('th',c,t);h.scope='col';if(w)h.style.width=w;
   if(k===sort)h.setAttribute('aria-sort','descending');
-  else if(k){const b=el('button','sort',t);b.type='button';b.title='Rank by '+SORTS[k][0].toLowerCase();b.onclick=()=>{rankBy(k);$('sort').focus({preventScroll:true})};h.replaceChildren(b)}if(org&&t==='People')h.replaceChildren(whoCounts(t));return h})));
+  else if(k){const b=el('button','sort',t);b.type='button';b.title='Rank by '+measure(k);b.onclick=()=>{rankBy(k);$('sort').focus({preventScroll:true})};h.replaceChildren(b)}if(org&&t==='People')h.replaceChildren(whoCounts(t));return h})));
  if(team){from=0;shown=rows.length}  // few enough to show them all
  $('table').tBodies[0].replaceChildren(...rows.slice(from,from+shown).map(row));
  $('prev').hidden=!from;$('moves').hidden=$('counted').hidden=view!=='orgs'||!rows.length;

@@ -37,9 +37,10 @@ The site and this repository say how many people count for an organization, neve
 | File | What it does |
 |---|---|
 | `site/index.html` | the leaderboard page; the other pages take their styles, header and footer from it |
-| `site/*.template.html` | "Insights", "How it works", "Get on the list" and the page for missing addresses |
+| `site/*.template.html` | "Insights", "How it works", "Get on the list", the page for missing addresses, and `page`, the one for each organization and city |
 | `site/badges/`, `site/fonts/` | badge pictures and fonts |
 | `build.py` | builds the site in `public/` from `site/` and `data/`, with `llms.txt`, the text version |
+| `search.py` | the page of each organization and city, and the schema.org data for search engines |
 | `data/orgs.json`, `data/insights.json`, `data/history.csv` | the latest numbers, those of the charts, and the totals of each day since 27 December 2026 |
 | `wrangler.jsonc`, `site/_headers` | the settings of the site on Cloudflare |
 | `scan.py` | finds the accounts on GitHub, counts them, and writes the numbers |

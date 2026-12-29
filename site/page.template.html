@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0d0e11">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg?3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?3">
+<link rel="manifest" href="site.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+<title>{{title}} · Saudi Arabia GitHub Leaderboard</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{address}}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Saudi Arabia GitHub Leaderboard">
+<meta property="og:url" content="{{address}}"><meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="https://gh-leaderboard.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Who’s shipping in Saudi Arabia: organizations and cities, ranked by GitHub contributions">
+<meta name="twitter:card" content="summary_large_image">
+<!--linked data-->
+<style>
+/*HOME CSS*/
+.pg{display:grid;gap:40px;padding-top:24px;padding-bottom:64px}.lead{display:grid;gap:16px;align-content:start}.lb .pg h2{font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.nm1{display:flex;align-items:flex-start;gap:14px;min-width:0}.nm1>div{min-width:0}.lb .nm1 h1{max-width:none;overflow-wrap:anywhere}.nm1 .av{width:52px;height:52px}.lb .nm1 .small{margin-top:6px}.go{display:flex;flex-wrap:wrap;gap:10px}
+.lb .pg ul,.lb .pg ol{list-style:none;margin:0;padding:0}.bs4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.bs4 li{border-top:1px solid var(--strong);padding-top:14px;font-size:15px;line-height:1.45}
+.lb .bn{font-size:34px;line-height:1;letter-spacing:-.03em;margin-bottom:8px}.hg{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;border-top:1px solid var(--line-strong);padding-top:28px}.hg>section{display:grid;gap:16px;align-content:start;min-width:0}
+.mo{display:grid;gap:8px;font-size:14px}.mo li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:12px}.mo i{height:12px;width:calc(var(--w)*100%);min-width:min(3px,var(--w)*1000px);border-radius:3px;background:var(--bar)}
+.won{display:grid;gap:16px;font-size:14px;line-height:1.4;color:var(--soft)}.won li{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:12px}.won img{display:block}.won b{font-weight:600;color:var(--strong)}
+.near,.all{display:grid;gap:2px;font-size:15px}.near li,.all li{padding:8px 0;line-height:1.5;overflow-wrap:anywhere}.lb .pg .all{list-style:decimal;padding-inline-start:2.2em}.all li::marker{color:var(--soft)}
+@media (min-width:900px){.pg{gap:56px;padding-top:32px}.bs4{grid-template-columns:repeat(4,minmax(0,1fr))}.lb .bn{font-size:44px}.hg{grid-template-columns:repeat(2,minmax(0,1fr));gap:80px;padding-top:36px}.lb .pg h2{font-size:24px}.nm1 .av{width:72px;height:72px}.won{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+</style>
+</head>
+<body>
+<div class="lb">
+<header class="wrap">
+<!--TOP-->
+</header>
+<main class="wrap pg"><!--BODY--></main>
+<!--FOOT-->
+</div>
+<script>
+/*SUN JS*/
+const share=document.getElementById('share'),say=share.querySelector('span'),was=say.textContent;
+share.onclick=async()=>{const url=document.querySelector('link[rel=canonical]').href;if(matchMedia('(pointer:coarse)').matches&&navigator.share)return navigator.share({title:document.title,url}).catch(()=>{});let done='Copied';share.style.width=share.offsetWidth+'px';try{await navigator.clipboard.writeText(url)}catch{done='Could not copy';share.style.width=''}say.textContent=done;setTimeout(()=>{say.textContent=was;share.style.width=''},2400)};
+</script>
+</body>
+</html>

@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 import build
+import search
 import scan
 
 DAY = date(2026, 12, 24)
@@ -203,6 +204,8 @@ class Published(unittest.TestCase):
     def test_short_links(self):
         self.assertEqual(build.short_links('<a href="index.html"><a href="index.html#cities"><a href="how.html#note"><a href="https://a.com/x.html">'),
                          '<a href="/"><a href="/#cities"><a href="/how#note"><a href="https://a.com/x.html">')
+        self.assertEqual(build.short_links('<a href="/org/my-team.html"><a href="/city/al-ahsa.html"><a href="/all.html"><a href="/index.html#@a">'),
+                         '<a href="/org/my-team"><a href="/city/al-ahsa"><a href="/all"><a href="/#@a">')
 
     def test_every_page_ends_with_what_to_know(self):
         for name in ('index', 'join', 'how', '404'):
@@ -214,6 +217,39 @@ class Published(unittest.TestCase):
 
     def test_slots_can_be_filled(self):
         self.assertEqual(build.fill('a<!--slot x-->b<!--/slot-->c<!--slot y--><!--/slot-->', {'y': 'd'}), 'abcd')
+
+    def test_every_organization_and_city_has_a_page(self):
+        rows = [('org', o) for o in self.data['orgs']] + [('city', c) for c in self.data['cities']]
+        self.assertEqual({f'{p.parent.name}/{p.stem}' for p in self.public.glob('*/*.html')}, {f"{kind}/{r['login'].lower()}" for kind, r in rows})  # and the one ranked last time is gone
+        listed = re.findall(r'<loc>(.*?)</loc>', (self.public / 'sitemap.xml').read_text())
+        every, machines = ((self.public / name).read_text(encoding='utf-8') for name in ('all.html', 'llms.txt'))
+        for kind, r in rows:
+            where = f"{kind}/{r['login'].lower()}"
+            page = (self.public / f'{where}.html').read_text(encoding='utf-8')
+            said = search.summary(r, len(self.data['orgs' if kind == 'org' else 'cities']))
+            self.assertIn(f"{r['total']:,}", said)
+            self.assertIn(f'<p class="lede">{said}</p>', page)  # without running any script
+            self.assertIn(f'<meta name="description" content="{said}">', page)
+            self.assertIn(f'<link rel="canonical" href="{build.URL}{where}">', page)
+            crumbs, about = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])['@graph']
+            self.assertEqual((len(crumbs['itemListElement']), about['about']['name'], about['url']), (3, r['name'], build.URL + where))
+            self.assertIn(build.URL + where, listed)
+            self.assertIn(f'href="/{where}.html"', every)
+            self.assertIn(f'({build.URL}{where})', machines)
+            self.assertFalse(re.search(r'{{|<!--(TOP|FOOT|BODY|linked data|all pages)', page))
+            self.assertEqual({h for h in re.findall(r'(?:href|src)="/([\w/.-]+?)(?:\?\d+)?(?:#[^"]*)?"', page) if not (self.public / h).exists()} - {'insights.html'}, set())
+
+    def test_names_are_safe_in_the_new_pages(self):
+        with self.copy() as folder:
+            data = json.loads((folder / 'data/orgs.json').read_text(encoding='utf-8'))
+            data['orgs'][0]['name'] = '</script><b>"Tricky" & | co</b> {{address}}'
+            (folder / 'data/orgs.json').write_text(json.dumps(data), encoding='utf-8')
+            build.build(folder)
+            page = (folder / f"public/org/{data['orgs'][0]['login'].lower()}.html").read_text(encoding='utf-8')
+            self.assertNotIn('<b>"Tricky"', page)
+            self.assertIn('&lt;b&gt;&quot;Tricky&quot; &amp; co', page)
+            for found in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+                json.loads(found)
 
     def test_a_podium_counts_only_the_people_in_the_city(self):
         cities = [dict(login='Riyadh'), dict(login='Abha')]

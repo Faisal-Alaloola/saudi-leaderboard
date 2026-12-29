@@ -1,7 +1,7 @@
 """A page for every listed organization and city, one with all of them, and what search engines and language models read:
 schema.org data. Everything is in the HTML itself, because most of these readers don't run scripts."""
 import re
-from datetime import date
+from datetime import date, timedelta
 from html import escape
 from urllib.parse import quote
 
@@ -39,6 +39,29 @@ def summary(r, of):
             f"{r['total']:,} in the last 365 days, by {r['size']:,} people.")
 
 
+def calendar(r, last):
+    """The year of days as on the leaderboard, in two halves that stand next to each other, or below each other on a phone."""
+    days = [d for t in map(int, r['days'].split()) for d in ([0] * -t if t < 0 else [t])]
+    seen = sorted(set(days) - {0})
+    level = {v: -(-4 * (i + 1) // len(seen)) for i, v in enumerate(seen)} | {0: 0}
+    first = last - timedelta(len(days) - 1)
+    shift = (first.weekday() + 1) % 7  # Sunday at the top
+    wide = -(-(shift + len(days)) // 14)  # weeks in each half
+    paths, names = [[''] * 5, [''] * 5], ['', '']
+    for i, v in enumerate(days):
+        week, day, on = *divmod(i + shift, 7), first + timedelta(i)
+        half, x = divmod(week, wide)
+        paths[half][level[v]] += f'M{10 * x} {10 * day}h8v8h-8z'
+        if on.day == 1 and not (half and x > wide - 3):
+            if x > wide - 3:  # no room at the end of the first half: the name starts the second
+                half, x = 1, 0
+            names[half] += f'<span style="grid-column-start:{x + 1}">{MONTHS[on.month - 1][:3]}</span>'
+    top = first + timedelta(len(days) - 1 - days[::-1].index(max(days)))
+    halves = ''.join(f'<div><div class="cal-m" style="grid-template-columns:repeat({wide},minmax(0,1fr))">{n}</div><svg viewBox="0 0 {10 * wide - 2} 68">'
+                     + ''.join(f'<path class="c{c}" d="{d}"/>' for c, d in enumerate(p) if d) + '</svg></div>' for n, p in zip(names, paths))
+    return f'<div class="cal yr" role="img" aria-label="Contributions by day. Busiest: {say(str(top))}, {max(days):,}.">{halves}</div>'
+
+
 def one_page(r, data, badge):
     """The text of the page of one organization or city."""
     is_city = 'ar' in r
@@ -64,15 +87,23 @@ def one_page(r, data, badge):
             for b, k, n in badges) + '</ul>' if badges else ''
         picture = f'<span class="av av-o"><img src="{escape(r["avatar"])}" alt="" width="48" height="48"></span>'
         second = f'<p class="small">@{escape(r["login"])}</p>'
-    near = ''.join(f'<li><b class="fig">#{o["rank"]}</b> {link(o)}: {o["total"]:,}</li>' for o in rows[max(0, here - 2):here + 3] if o is not r)
+    # As on the leaderboard, a line is as long as the score next to the first one's
+    def bar(o):
+        part = o['total'] / max(rows[0]['total'], 1)
+        return f'<i class="bl{" cr-" + str(o["rank"]) if o["rank"] < 4 else ""}" style="--w:{part if part >= .01 else 0:.4f}"></i>'  # less would look like a stray dot
+
+    from_here = max(0, min(here - 2, len(rows) - 5))
+    near = ''.join(f'<li{" class=me" if o is r else ""}><b class="fig">{o["rank"]}</b><span>{link(o) if o is not r else f"<b><bdi>{escape(title(o))}</bdi></b>"}</span><b class="fig">{o["total"]:,}</b>{bar(o)}</li>'
+                   for o in rows[from_here:from_here + 5])
     see = f'index.html#@{r["login"]}' if not is_city else f'index.html#cities?q={quote(r["name"])}'
     return (f'<nav class="small" aria-label="Breadcrumb"><a class="lk" href="index.html">Leaderboard</a> / <a class="lk" href="all.html">All organizations and cities</a></nav>'
-            f'<section class="lead"><div class="nm1">{picture}<div><h1><bdi>{escape(title(r))}</bdi></h1>{second}</div></div>'
+            f'<section class="lead hero"><p class="no say-fig{" cr-" + str(r["rank"]) if r["rank"] < 4 else ""}" aria-hidden="true">#{r["rank"]}</p><div class="nm1">{picture}<div><h1><bdi>{escape(title(r))}</bdi></h1>{second}</div></div>'
             f'<p class="lede">{escape(summary(r, len(rows)))}</p><p class="go"><a class="btn btn-solid" href="{see}">See it on the leaderboard</a>'
-            + ('' if is_city else f'<a class="btn" href="https://github.com/{r["login"]}" target="_blank" rel="noopener">GitHub profile</a>') + '</p></section>'
+            + ('' if is_city else f'<a class="btn" href="https://github.com/{r["login"]}" target="_blank" rel="noopener">GitHub profile</a>') + f'</p>{bar(r)}</section>'
             '<ul class="bs4">' + ''.join(f'<li><p class="bn say-fig">{big}</p><p>{what}</p></li>' for big, what in figures) + '</ul>'
+            f'<section class="lead"><h2>Contributions by day</h2>{calendar(r, last)}</section>'
             f'<div class="hg"><section><h2>Contributions by month</h2><ol class="mo">{months}</ol><p class="small">{note}</p></section>{f"<section>{side}</section>" if side else ""}</div>'
-            f'<section class="lead"><h2>Next to it in the ranking</h2><ul class="near">{near}</ul></section>')
+            f'<section class="lead"><h2>Around it in the ranking</h2><ol class="rows">{near}</ol></section>')
 
 
 def all_page(data):

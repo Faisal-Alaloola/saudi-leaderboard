@@ -231,6 +231,8 @@ class Published(unittest.TestCase):
             self.assertIn(f'<p class="lede">{said}</p>', page)  # without running any script
             self.assertIn(f'<meta name="description" content="{said}">', page)
             self.assertIn(f'<link rel="canonical" href="{build.URL}{where}">', page)
+            self.assertEqual(page.count('h8v8h-8z'), 365)  # a square for every day
+            self.assertEqual(re.findall(r'grid-column-start:\d+">(\w+)<', page), [m[:3] for m in search.MONTHS])
             crumbs, about = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])['@graph']
             self.assertEqual((len(crumbs['itemListElement']), about['about']['name'], about['url']), (3, r['name'], build.URL + where))
             self.assertIn(build.URL + where, listed)

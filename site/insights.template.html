@@ -57,7 +57,12 @@ html{background:#0d0e11;color-scheme:dark;scrollbar-gutter:stable}body{margin:0}
 .lb .pages a{white-space:nowrap;display:flex;flex:1;align-items:center;justify-content:center;min-height:44px;padding:0 6px;border-radius:10px}
 .lb .pages a:hover{color:var(--strong);text-decoration:none}
 .lb .pages a[aria-current]{background:var(--ground);color:var(--strong);box-shadow:0 1px 3px #0002}
-.lb .top{flex-wrap:wrap;gap:4px 12px}
+.lb .top{flex-wrap:wrap;gap:12px}
+/* Going to another page: the header stays, and the mark in the menu slides to the new page */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.top{view-transition-name:top}.pages [aria-current]{view-transition-name:here}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+.lb ::selection{background:var(--peak);color:var(--ground)}
 @container lb (min-width:760px){
 .pages{order:0;width:auto;margin-inline-start:auto;margin-inline-end:8px}
 .lb .top{gap:12px;flex-wrap:nowrap}

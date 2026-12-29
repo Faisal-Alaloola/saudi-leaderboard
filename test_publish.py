@@ -259,6 +259,9 @@ class Published(unittest.TestCase):
                     self.assertTrue(all(b - a > 2 for a, b in zip(places, places[1:])), (end, places))  # no two names over each other
                 self.assertEqual(page.count('h8v8h-8z'), 365)
 
+        data['meta'], org['months'] = {'first': '2025-12-25', 'last': '2026-12-28'}, [*range(1, 13)]
+        self.assertIn('January includes the days since 25 December 2025, so the months can add up to more', search.one_page(org, data, 'KEY'))
+
     def test_names_are_safe_in_the_new_pages(self):
         with self.copy() as folder:
             data = json.loads((folder / 'data/orgs.json').read_text(encoding='utf-8'))

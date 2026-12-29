@@ -78,7 +78,7 @@ def one_page(r, data, badge):
     note = f'{names[-1]} runs to {say(str(last))}.'
     if first < last - timedelta(364):
         begin = f'{names[0]} includes the days since' if (first.year, first.month - 1) != ends[0] else 'The months begin on'
-        note = f'{begin} {say(str(first))}, so they can add up to more than the 365 days. ' + note
+        note = f'{begin} {say(str(first))}, so the months can add up to more than the 365 days. ' + note
     if is_city:
         orgs = {o['login']: o for o in data['orgs']}
         top = [orgs[t[0]] for t in r.get('top', ()) if t[0] in orgs]

@@ -125,11 +125,7 @@ html{overflow-anchor:none;scrollbar-gutter:stable}
 .cr{position:relative;flex:none}.cr>svg{position:absolute;top:-13px;inset-inline-start:-10px;width:26px;transform:rotate(-20deg);pointer-events:none}
 .cr>.av:not(.av-o)+svg{top:-12px;inset-inline-start:-6px}
 .cr-1{--c:#ffc83d;--d:#d9921a}.cr-2{--c:#dfe4ea;--d:#98a3b0}.cr-3{--c:#dd935d;--d:#9f5b2e}
-/* The line under a row is a bar: its length is the row's score next to the first one's */
-.rk{position:relative}.sh{position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--s)*min(100cqw - var(--sides,48px),1240px));border-radius:0 1px 1px 0;background:var(--c,var(--edge));transform-origin:0 0;pointer-events:none}.is-on .sh{visibility:hidden}
-@container lb (max-width:350px){.sh{--sides:32px}}
 @media (prefers-reduced-motion:no-preference){
-.grow .sh{animation:wide .7s cubic-bezier(.23,1,.32,1) backwards}@keyframes wide{from{transform:scaleX(0)}}
 /* A row that someone opens plays its year once: the months rise, and the ranks and days appear from January on */
 .play .rod i{transform-origin:0 100%;animation:rise .5s cubic-bezier(.23,1,.32,1) backwards}@keyframes rise{from{transform:scaleY(0)}}
 .play :is(.rl,.cal){animation:from-jan .8s cubic-bezier(.23,1,.32,1) backwards}@keyframes from-jan{from{clip-path:inset(-24px 100% -24px -24px)}to{clip-path:inset(-24px)}}
@@ -290,7 +286,6 @@ html:has(dialog[open]){overflow:hidden}
 @container lb (min-width:760px){
 .lb .promo{display:grid;grid-template-columns:minmax(0,1fr) 140px auto;gap:28px;padding:16px 24px;margin-bottom:32px}
 .lb .promo h2{font-size:22px}.promo p{margin-top:2px!important;font-size:15px}.promo .spark{display:flex;width:auto;height:44px;gap:3px;margin:0}
-.sh{--sides:96px}
 .pages{order:0;width:auto;margin-inline-start:auto;margin-inline-end:8px}
 .lb .top:has(.pages){gap:12px;flex-wrap:nowrap}
 .lb tr.is-on>:first-child,.lb tr.is-on>.tt{box-shadow:none}
@@ -804,18 +799,17 @@ function share(r,open,other){const d=$('card'),all=other?[]:r.badges||[];for(con
 // How many of the people linked to an organization are counted for it.
 function tally(r){const s=`${n(people(r))} of ${n(r.linked)} linked people counted`,e=el('span','',el('span','sr',s)),t=el('span','',`${n(people(r))} of ${n(r.linked)}`);t.setAttribute('aria-hidden','true');e.title=s;e.append(t);return e}
 // One row of the table. The details of an open row are added under it by toggle.
-let grown;  // the ranking whose bars have grown
 $('table').addEventListener('click',e=>{const next=e.target.closest('tr')?.nextElementSibling;if(next?.matches('.det'))next.classList.add('play')});
-function row(r){const org=view==='orgs',city=view==='cities',at=place.get(r),each=SORTS.each[1],tr=el('tr',(at<=3?'lead3':'')+(org?' o':'')),line=el('i','sh'+(at<=3?' cr-'+at:'')),
+function row(r){const org=view==='orgs',city=view==='cities',at=place.get(r),each=SORTS.each[1],tr=el('tr',(at<=3?'lead3':'')+(org?' o':'')),
   av=city?'':picture(org?'av av-o':'av',r),
   nm=el('button','nm',el('bdi','',...marked(label(r))),icon('chev',16,'chev')),
   who=el('div','',nm,...(city?[]:[el('span','us','@',...marked(r.login))])),name=el('th','',el('div','who',av,who));
- nm.type='button';nm.setAttribute('aria-expanded',false);name.scope='row';const top=score(ranking()[0]),part=top>0?score(r)/top:0;line.style.setProperty('--s',part>=.01?part:0);  // less would look like a stray dot
+ nm.type='button';nm.setAttribute('aria-expanded',false);name.scope='row';
  if(!city&&at<=3)who.before(crowned(av,at));
  const o=view==='people'&&orgOf.get(r.login);if(o)who.append(el('span','nt',picture('av av-o',o),el('bdi','',label(o))))
  if(r.removed)who.append(el('span','nt',n(r.removed)+' subtracted as estimated automation'));
  if(org)who.append(el('span','nt slim',`${people(r)===r.linked?'':n(people(r))+' of '}${n(r.linked)} people \u00b7 ${n(each(r))} each`),few(r,'slim'));else if(city)who.append(el('span','nt slim',`${n(r.size)} people \u00b7 ${n(each(r))} each`));
- tr.append(el('td','rk',el('span',at>999?'fig long':'fig',n(at)),el('span','slim',change(r)),line),el('td','wide',change(r)),name,...(org?[el('td','wide bc',few(r,''))]:[]),el('td','wide',spark(r.months)));
+ tr.append(el('td','rk',el('span',at>999?'fig long':'fig',n(at)),el('span','slim',change(r))),el('td','wide',change(r)),name,...(org?[el('td','wide bc',few(r,''))]:[]),el('td','wide',spark(r.months)));
  if(org||city)tr.append(el('td','wide num',city?n(r.size):tally(r)),el('td','wide num',n(sort==='each'?total(r):each(r))));
  tr.append(el('td','tt num',el('span',score(r)>=1e6?'fig long':'fig',shows(score(r))),el('div','slim',spark(r.months))));
  tr.onclick=e=>{if(!e.target.closest('a')&&!(e.detail&&String(getSelection())))keep(tr,()=>toggle(open===r?null:r))};tr.row=r;return tr}
@@ -974,7 +968,6 @@ function draw(){const org=view==='orgs',need=wanted(),rows=listed(),team=view!==
   if(k===sort)h.setAttribute('aria-sort','descending');
   else if(k){const b=el('button','sort',t);b.type='button';b.title='Rank by '+measure(k);b.onclick=()=>{rankBy(k);$('sort').focus({preventScroll:true})};h.replaceChildren(b)}if(org&&t==='People')h.replaceChildren(whoCounts(t));return h})));
  if(team){from=0;shown=rows.length}  // few enough to show them all
- const now=[view,sort,span,size].join();$('table').classList.toggle('grow',!!grown&&!!navigator.userActivation?.hasBeenActive&&!need&&grown!==now);grown=now;  // the bars grow when another ranking is chosen, not while the page loads or someone types
  $('table').tBodies[0].replaceChildren(...rows.slice(from,from+shown).map(row));
  $('prev').hidden=!from;$('moves').hidden=$('counted').hidden=view!=='orgs'||!rows.length;
  $('prev').firstChild.textContent=`Load ${n(Math.min(STEP,from))} before`;

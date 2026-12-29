@@ -59,8 +59,9 @@ class Recent(unittest.TestCase):
 
 class Quiet(unittest.TestCase):
     """People with nothing all year are read once a week, except those who count for an organization."""
-    def days(self, gaps, starts=None, member=False):
-        """Scan on a series of days with one person at work every day and 70 with nothing. Quiet person 0 may start on a day.
+    def days(self, gaps, starts=None, member=False, late=0):
+        """Scan on a series of days with one person at work every day and 70 with nothing. Quiet person 0 may start on a day,
+        and GitHub shows that work `late` days after it.
         Returns how many quiet people each scan read, and the total of person 0 after it."""
         day, got = date(2026, 12, 1), []
         with tempfile.TemporaryDirectory() as folder, patch.object(build, 'STORE', Path(folder)), patch('builtins.print'), patch.object(scan, 'PACE', [0, 0]):
@@ -71,7 +72,7 @@ class Quiet(unittest.TestCase):
                 def fetch(ids, first, last, tries=2):
                     read.update(ids)
                     span = [first + timedelta(n) for n in range((last - first).days + 1)]
-                    works = lambda i, d: int(i == 'busy' or i == 'q0' and starts is not None and d == starts)
+                    works = lambda i, d: int(i == 'busy' or i == 'q0' and starts is not None and d == starts and day >= d + timedelta(late))
                     return [dict(id=i, login=i, name=i, avatarUrl='', location='Riyadh', contributionsCollection=dict(restrictedContributionsCount=0, contributionCalendar=dict(
                         totalContributions=sum(works(i, d) for d in span), weeks=[dict(contributionDays=[dict(date=str(d), contributionCount=works(i, d)) for d in span])]))) for i in ids]
                 users = {i: dict(id=i, login=i, name=i, avatarUrl='', location='Riyadh', company='@team' if member and i == 'q0' else None) for i in ['busy'] + [f'q{n}' for n in range(70)]}
@@ -97,6 +98,11 @@ class Quiet(unittest.TestCase):
             scans = [date(2026, 12, 1) + timedelta(sum(gaps[:n + 1])) for n in range(len(gaps))]
             for n in range(1, (scans[-1] - scans[0]).days - 7):
                 self.assertEqual(self.days(gaps, scans[0] + timedelta(n))[-1][1], 1, (gaps, n))
+
+    def test_work_that_shows_up_late_is_found(self):
+        for late in (1, 3, 6):
+            for n in range(3, 11):
+                self.assertEqual(self.days([0] + [1] * 24, date(2026, 12, 1) + timedelta(n), late=late)[-1][1], 1, (late, n))
 
     def test_an_organization_is_always_up_to_date(self):
         for n in range(1, 8):

@@ -432,12 +432,17 @@ def scan(limit):
     def count_all(ids):
         again = []
 
-        def save_recent(n):
-            whole = add_recent(n, saved[n['id']], first, last)
-            save([whole]) if whole else again.append(n['id'])
+        def read_recent(part, start):
+            def save_recent(n):
+                whole = add_recent(n, saved[n['id']], start, last)
+                save([whole]) if whole else again.append(n['id'])
+            count_recent(part, start, save_recent, again)
 
         due = {i for i in ids if i in saved and due_today(i, saved[i], first)}
-        batches('recent days', [i for i in ids if i in saved and i not in due], 40, lambda part: count_recent(part, first, save_recent, again))
+        known = [i for i in ids if i in saved and i not in due]
+        batches('recent days', [i for i in known if saved[i][0]], 40, lambda part: read_recent(part, first))
+        # Work can show up days after its date. Those who are read once a week need a week more, to miss nothing that daily reading finds.
+        batches('two weeks', [i for i in known if not saved[i][0]], 40, lambda part: read_recent(part, first - timedelta(7)))
         batches('whole year', again + [i for i in ids if i not in saved or i in due], 20, lambda part: count(part, save, failed))
 
     checked = dict(db.execute('select id, checked from people'))

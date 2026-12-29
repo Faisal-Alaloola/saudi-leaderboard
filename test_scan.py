@@ -57,6 +57,53 @@ class Recent(unittest.TestCase):
         self.assertEqual(n['total'], 0)
 
 
+class Quiet(unittest.TestCase):
+    """People with nothing all year are read once a week, except those who count for an organization."""
+    def days(self, gaps, starts=None, member=False):
+        """Scan on a series of days with one person at work every day and 70 with nothing. Quiet person 0 may start on a day.
+        Returns how many quiet people each scan read, and the total of person 0 after it."""
+        day, got = date(2026, 12, 1), []
+        with tempfile.TemporaryDirectory() as folder, patch.object(build, 'STORE', Path(folder)), patch('builtins.print'), patch.object(scan, 'PACE', [0, 0]):
+            for gap in gaps:
+                day += timedelta(gap)
+                read = set()
+
+                def fetch(ids, first, last, tries=2):
+                    read.update(ids)
+                    span = [first + timedelta(n) for n in range((last - first).days + 1)]
+                    works = lambda i, d: int(i == 'busy' or i == 'q0' and starts is not None and d == starts)
+                    return [dict(id=i, login=i, name=i, avatarUrl='', location='Riyadh', contributionsCollection=dict(restrictedContributionsCount=0, contributionCalendar=dict(
+                        totalContributions=sum(works(i, d) for d in span), weeks=[dict(contributionDays=[dict(date=str(d), contributionCount=works(i, d)) for d in span])]))) for i in ids]
+                users = {i: dict(id=i, login=i, name=i, avatarUrl='', location='Riyadh', company='@team' if member and i == 'q0' else None) for i in ['busy'] + [f'q{n}' for n in range(70)]}
+                at = datetime(day.year, day.month, day.day, 23, 50, tzinfo=timezone.utc)
+                with patch.object(scan, 'YEAR', (day - timedelta(364), day)), patch.object(scan, 'now', return_value=at), patch.object(scan, 'fetch', side_effect=fetch), \
+                        patch.object(scan, 'discover', side_effect=lambda kind, limit: users if kind == 'user' else {'o': dict(id='o', login='team', name='', avatarUrl='')}), \
+                        patch.object(scan, 'request', return_value=[]), patch.object(scan, 'graphql', return_value=dict(nodes=[])):
+                    scan.scan(1000)
+                db = scan.open_db()
+                self.assertEqual(db.execute('select count(*) from people').fetchone()[0], 71)
+                got.append((len(read - {'busy'}), db.execute("select raw from people where id = 'q0'").fetchone()[0]))
+                db.close()
+        return got
+
+    def test_everyone_is_read_once_a_week(self):
+        read = [n for n, _ in self.days([0] + [1] * 14)]
+        self.assertEqual(read[0], 70)
+        self.assertEqual((sum(read[1:8]), sum(read[8:15])), (70, 70))
+        self.assertLess(max(read[1:]), 25)
+
+    def test_someone_who_starts_is_never_missed(self):
+        for gaps in ([0] + [1] * 16, [0] + [2] * 9, [0, 1, 5, 3, 1, 4, 2, 7], [0, 9, 9]):
+            scans = [date(2026, 12, 1) + timedelta(sum(gaps[:n + 1])) for n in range(len(gaps))]
+            for n in range(1, (scans[-1] - scans[0]).days - 7):
+                self.assertEqual(self.days(gaps, scans[0] + timedelta(n))[-1][1], 1, (gaps, n))
+
+    def test_an_organization_is_always_up_to_date(self):
+        for n in range(1, 8):
+            start = date(2026, 12, 1) + timedelta(n)
+            self.assertEqual(self.days([0] + [1] * n, start, member=True)[-1][1], 1)
+
+
 class Guards(unittest.TestCase):
     """A poor scan never replaces a good one."""
     def scan(self, limit, before, found):

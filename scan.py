@@ -234,6 +234,12 @@ def due_today(i, saved, first):
     return bool(private) and not any(n for d, n in days.items() if d >= str(first)) and (crc32(i.encode()) + YEAR[1].toordinal()) % 7 == 0
 
 
+def can_wait(i, saved, checked):
+    """Whether to leave someone with nothing all year for another day. They are read once a week, a seventh of them each day,
+    or when a week has passed: the recent days read then still reach back to the last time."""
+    return i in saved and not saved[i][0] and (crc32(i.encode()) + YEAR[1].toordinal()) % 7 != 0 and checked[:10] >= str(YEAR[1] - timedelta(OVERLAP))
+
+
 def add_recent(n, saved, first, last):
     """Move someone's saved year to today with their days from `first`, or return None when the whole year has to be read again.
 
@@ -364,6 +370,7 @@ def keep_older(db):
 
 def scan(limit):
     began, db = now(), open_db()
+    began_at = iso(began)
     step('finding people')
     users = {i: u for i, u in discover('user', limit).items() if not opted_out(u['login'], i)}
     step('finding organizations')
@@ -433,7 +440,10 @@ def scan(limit):
         batches('recent days', [i for i in ids if i in saved and i not in due], 40, lambda part: count_recent(part, first, save_recent, again))
         batches('whole year', again + [i for i in ids if i not in saved or i in due], 20, lambda part: count(part, save, failed))
 
-    count_all(list(users))
+    checked = dict(db.execute('select id, checked from people'))
+    waiting = {i for i in users if can_wait(i, saved, checked.get(i) or '')}
+    print(f'nothing all year, read another day: {len(waiting)}', flush=True)
+    count_all([i for i in users if i not in waiting])
     step('waiting for public members')
     thread.join()
     if errors:
@@ -445,7 +455,8 @@ def scan(limit):
         for name in CLAIM.findall(u['company'] or ''):
             if name.lower() in by_login:
                 links.setdefault((by_login[name.lower()], i), 'profile')
-    count_all([i for i in {p for _, p in links} if i not in results and i not in failed])
+    count_all([i for i in {p for _, p in links} if i not in results and i not in failed])  # also those waiting: an organization's total is always today's
+    save([users[i] | dict(days={}, total=0, private=0, checked=checked[i]) for i in waiting if i not in results and i not in failed])
     step('which organization each person counts for')
     # Nobody counts twice: someone in several organizations counts for the one they name, or for none.
     named, companies = {}, {}
@@ -479,7 +490,7 @@ def scan(limit):
         db.executemany('insert into people values(?,?,?,?,?,?,?,?,?,?,?,?)', list(keep.values()) + [
             (i, n['login'], n['name'], n['avatarUrl'], in_saudi(n['location']),
              n['total'], n['private'], automated(n['days']), len(named.get(i, ())),
-             json.dumps(n['days']) if n['total'] else None, iso(now()), city(n['location'])) for i, n in results.items()])
+             json.dumps(n['days']) if n['total'] else None, n.get('checked') or began_at, city(n['location'])) for i, n in results.items()])
         db.execute('delete from older where person not in (select id from people)')  # opted out or gone
         db.executemany('insert into orgs values(?,?,?,?)',
                        [(i, o['login'], o['name'], o['avatarUrl']) for i, o in orgs.items()])

@@ -53,7 +53,7 @@ def calendar(r, last):
         half, x = divmod(week, wide)
         paths[half][level[v]] += f'M{10 * x} {10 * day}h8v8h-8z'
         if on.day == 1 and not (half and x > wide - 3):
-            if x > wide - 3:  # no room at the end of the first half: the name starts the second
+            if x > wide - 2:  # no room at the end of the first half: the name starts the second
                 half, x = 1, 0
             names[half] += f'<span style="grid-column-start:{x + 1}">{MONTHS[on.month - 1][:3]}</span>'
     top = first + timedelta(len(days) - 1 - days[::-1].index(max(days)))
@@ -71,10 +71,14 @@ def one_page(r, data, badge):
     figures = [(f"{r['total']:,}", 'contributions in the last 365 days, public and private'), (f"{r['recent'][0]:,}", 'of them in the last 30 days'),
                (f"{r['each']:,}", 'contributions per person'), (f"{r['active'][2]}", 'days of the 365 with at least one contribution')]
     most = max(*r['months'], 1)
-    months = ''.join(f'<li><span>{MONTHS[(last.month + i) % 12]}</span><i{" class=peak" if v == most else ""} style="--w:{v / most:.3f}"></i><b class="fig">{v:,}</b></li>' for i, v in enumerate(r['months']))
-    note = f'{MONTHS[last.month - 1]} runs to {say(str(last))}.'
-    if first.month == last.month and first.year < last.year:  # the 365 days begin in the month they end in
-        note = f'{MONTHS[last.month % 12]} includes the days since {say(str(first))}, so the months can add up to slightly more than the 365 days. ' + note
+    count = len(r['months'])  # 12, or 13 when the oldest month is held in full
+    ends = [divmod(last.year * 12 + last.month - count + i, 12) for i in range(count)]
+    names = [MONTHS[m] if count <= 12 else f'{MONTHS[m][:3]} {y}' for y, m in ends]  # with 13, the first and the last have the same name
+    months = ''.join(f'<li><span>{names[i]}</span><i{" class=peak" if v == most else ""} style="--w:{v / most:.3f}"></i><b class="fig">{v:,}</b></li>' for i, v in enumerate(r['months']))
+    note = f'{names[-1]} runs to {say(str(last))}.'
+    if first < last - timedelta(364):
+        begin = f'{names[0]} includes the days since' if (first.year, first.month - 1) != ends[0] else 'The months begin on'
+        note = f'{begin} {say(str(first))}, so they can add up to more than the 365 days. ' + note
     if is_city:
         orgs = {o['login']: o for o in data['orgs']}
         top = [orgs[t[0]] for t in r.get('top', ()) if t[0] in orgs]
@@ -122,7 +126,7 @@ def about(r, url, data):
     """What the page of one organization or city says, for search engines (schema.org)."""
     country, here = {'@type': 'Country', 'name': 'Saudi Arabia'}, url + path(r)
     thing = {'@type': 'City', 'name': r['name'], 'alternateName': r['ar'], 'containedInPlace': country} if 'ar' in r else \
-        {'@type': 'Organization', 'name': title(r), 'url': f"https://github.com/{r['login']}", 'logo': r['avatar'], 'areaServed': country}
+        {'@type': 'Organization', 'name': title(r), 'sameAs': f"https://github.com/{r['login']}", 'logo': r['avatar'], 'areaServed': country}
     return [{'@type': 'WebPage', '@id': here, 'url': here, 'name': title(r), 'description': summary(r, len(data['cities' if 'ar' in r else 'orgs'])), 'inLanguage': 'en',
              'dateModified': data['meta']['updated'][:10], 'isPartOf': {'@id': url + '#site'}, 'about': thing}]
 
@@ -130,7 +134,7 @@ def about(r, url, data):
 def ranking(kind, url, data):
     names = {'orgs': 'Organizations in Saudi Arabia by GitHub contributions', 'cities': 'Cities in Saudi Arabia by GitHub contributions'}
     return {'@type': 'ItemList', '@id': f'{url}all#{kind}', 'name': names[kind], 'numberOfItems': len(data[kind]), 'itemListOrder': 'https://schema.org/ItemListOrderDescending',
-            'itemListElement': [{'@type': 'ListItem', 'position': r['rank'], 'name': title(r), 'url': url + path(r)} for r in data[kind]]}
+            'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': title(r), 'url': url + path(r)} for i, r in enumerate(data[kind], 1)]}
 
 
 def answers(data):

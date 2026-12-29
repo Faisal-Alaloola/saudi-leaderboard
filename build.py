@@ -124,7 +124,7 @@ def for_machines(data, charts=None):
                  ('Get on the list', 'join', 'what to change on a GitHub profile'))),
              '', '## Data', '', f'- [orgs.json]({RAW}orgs.json): every number on the leaderboard', f'- [history.csv]({RAW}history.csv): the rank, total and people of each organization, day by day',
              '', '## Common questions', '', *(f'- {line}' for line in search.answers(data)),
-             *(['', '## The year in charts', '', charts['lede'], '', *(f'- {title}: {f"{line} {who}".strip()}. {about}' for title, about, _, line, who in charts['findings'].values())] if charts else []),
+             *(['', '## The year in charts', '', charts['lede'], '', *(f"- {title}: {line.replace('Each block is one person. ', '')} ({who})" for title, _, _, line, who in charts['findings'].values() if line)] if charts else []),
              '', '## Organizations', '', *(f"{o['rank']}. [{clean(o['name'] or o['login'])}](https://github.com/{o['login']}): {total(o)}. [Page]({URL}{search.path(o)})" for o in data['orgs']),
              '', '## Cities', '', *(f"{c['rank']}. {c['name']}: {total(c)}. Arabic name: {c['ar']}. [Page]({URL}{search.path(c)})" for c in data['cities']), '']
     return '\n'.join(lines)
@@ -133,8 +133,8 @@ def for_machines(data, charts=None):
 def as_text(data):
     """The rankings for browsers and search engines that don't run the script of the page."""
     def rows(kind):
-        return ''.join(f"<li><bdi>{escape((r['name'] or r['login']).strip())}</bdi>: {r['total']:,} contributions, {r['size']:,} people "
-                       f'<a class="lk" href="{search.path(r)}.html">Page</a></li>' for r in data[kind])
+        return ''.join(f'<li><a class="lk" href="{search.path(r)}.html"><bdi>{escape((r["name"] or r["login"]).strip())}</bdi>: '
+                       f"{r['total']:,} contributions</a>, {r['size']:,} people</li>" for r in data[kind])
     return ('<noscript><style>main{display:none}.plain ol{list-style:decimal;margin:16px 0 48px;padding-inline-start:40px;line-height:1.9}</style><div class="wrap plain">'
             f"<h2>Organizations</h2><ol>{rows('orgs')}</ol><h2>Cities</h2><ol>{rows('cities')}</ol></div></noscript>")
 

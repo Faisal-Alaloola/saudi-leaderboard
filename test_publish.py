@@ -232,7 +232,6 @@ class Published(unittest.TestCase):
             self.assertIn(f'<meta name="description" content="{said}">', page)
             self.assertIn(f'<link rel="canonical" href="{build.URL}{where}">', page)
             self.assertEqual(page.count('h8v8h-8z'), 365)  # a square for every day
-            self.assertEqual(re.findall(r'grid-column-start:\d+">(\w+)<', page), [m[:3] for m in search.MONTHS])
             crumbs, about = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1])['@graph']
             self.assertEqual((len(crumbs['itemListElement']), about['about']['name'], about['url']), (3, r['name'], build.URL + where))
             self.assertIn(build.URL + where, listed)
@@ -240,6 +239,25 @@ class Published(unittest.TestCase):
             self.assertIn(f'({build.URL}{where})', machines)
             self.assertFalse(re.search(r'{{|<!--(TOP|FOOT|BODY|linked data|all pages)', page))
             self.assertEqual({h for h in re.findall(r'(?:href|src)="/([\w/.-]+?)(?:\?\d+)?(?:#[^"]*)?"', page) if not (self.public / h).exists()} - {'insights.html'}, set())
+
+    def test_the_months_of_a_page_are_right_on_any_day(self):
+        data = {'meta': {}, 'badges': {}, 'orgs': [], 'cities': []}
+        for end in (date(2026, 12, 28) + timedelta(5 * k) for k in range(150)):
+            for count in (12, 13):
+                begin = date(end.year - 1, end.month, 1) if count == 13 else end - timedelta(364)
+                data['meta'] = {'first': str(begin), 'last': str(end)}
+                org = dict(login='team', name='Team', avatar='', rank=1, total=365, size=2, each=182, recent=[30], active=[30, 90, 365], badges=[], days=' '.join(['1'] * 365), months=[*range(1, count + 1)])
+                data['orgs'] = [org]
+                page = search.one_page(org, data, 'KEY')
+                bars = re.findall(r'<li><span>(.*?)</span>', page)
+                self.assertEqual((len(bars), bars[-1][:3], bars[-2][:3]), (count, f'{end:%b}', f'{end.replace(day=1) - timedelta(1):%b}'), end)
+                self.assertEqual(len(set(bars)), count)
+                self.assertIn(f'{bars[-1]} runs to {end.day} ', page)
+                self.assertEqual('add up to more' in page, count == 13, end)
+                left, right = ([int(x) for x in re.findall(r'grid-column-start:(\d+)', half)] for half in page.split('class="cal-m"')[1:])
+                for places in (left, right):
+                    self.assertTrue(all(b - a > 2 for a, b in zip(places, places[1:])), (end, places))  # no two names over each other
+                self.assertEqual(page.count('h8v8h-8z'), 365)
 
     def test_names_are_safe_in_the_new_pages(self):
         with self.copy() as folder:

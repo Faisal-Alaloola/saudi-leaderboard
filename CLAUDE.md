@@ -19,6 +19,7 @@ A static site that ranks organizations and cities in Saudi Arabia by GitHub cont
 - `<!--slot name-->…<!--/slot-->` marks a text that `build.py` can replace. Keep the markers.
 - Some code in `site/index.html` handles kinds of lists that aren't used now. Leave it in place.
 - Insights has its own styles and header in `site/insights.template.html`, and its numbers are inside the page. It names organizations, never people, and its titles stay true when the ranking changes.
+- Nothing moves while a page loads or after a click: what comes late (fonts, numbers, answers from GitHub) finds its place kept, and a button that says "Copied" keeps its width. The fallback fonts in `site/index.html` are sized like the real ones, so measure them again if a font changes.
 - Class names are often built in JavaScript, so search the script before calling a style unused.
 - The profile check in `site/join.template.html` repeats `counts_for` from `scan.py`. Change both together.
 

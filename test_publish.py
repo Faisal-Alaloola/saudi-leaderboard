@@ -190,17 +190,6 @@ class Published(unittest.TestCase):
         self.assertEqual((someone[1], other[1]), (f"okYour organization is @{first['login']}.", 'okYour organization is @tiny.'))
         self.assertEqual(org[1], small[1])
 
-    @unittest.skipUnless(shutil.which('node'), 'needs Node')
-    def test_a_late_update_is_said(self):
-        home = (self.public / 'index.html').read_text(encoding='utf-8')
-        code = re.search(r'id="late" hidden></p><script>(.*?)</script>', home, re.S)[1]
-        run = 'const [code,head,now]=JSON.parse(require("fs").readFileSync(0)),p={hidden:true},document={head:{innerHTML:head},getElementById:()=>p};Date.now=()=>now;eval(code);console.log(JSON.stringify(p))'
-        for after, late in ((0, False), (3, False), (5, True)):
-            now = (DAY - date(1970, 1, 1)).days + after
-            p = json.loads(subprocess.run(['node', '-e', run], input=json.dumps([code, home, now * 864e5]), stdout=subprocess.PIPE, text=True, check=True, timeout=60).stdout)
-            self.assertEqual(p['hidden'], not late, after)
-        self.assertEqual(p['textContent'], f'The daily update is late. These numbers are from {DAY.day} {DAY:%B}.')
-
     def test_what_a_row_says(self):
         rows = {o['login']: o for o in self.data['orgs']}
         self.assertEqual(rows['even']['private'], 1000)

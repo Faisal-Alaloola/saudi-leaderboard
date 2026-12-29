@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
+<meta name="theme-color" content="#0d0e11">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg?3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?3">
 <link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://avatars.githubusercontent.com">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-latin-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -666,7 +668,7 @@ function badges(r){const shelf=el('div','shelf'),card=el('div','card');
  return el('section','bx',el('div','bx-t',el('div','',el('h3','bx-h',`${count} ${count===1?'badge':'badges'}`),el('p','small bx-p',D.meta.badges)),seeAll(el('button','tl'))),el('div','bx-g',shelf,card))}
 // The share card is drawn in the browser, once for the preview and once, larger, for the image that gets saved. Sizes are in hundredths of its width.
 const DISPLAY='"Bricolage Grotesque","IBM Plex Sans Arabic",sans-serif',TEXT='"IBM Plex Sans Arabic",sans-serif',pictures=new Map;
-const load=k=>{if(!pictures.has(k)){const i=new Image;i.src=badgeFile(k);pictures.set(k,i.decode().then(()=>i))}return pictures.get(k)};
+const load=k=>{if(!pictures.has(k)){const i=new Image;i.src=badgeFile(k);pictures.set(k,i.decode().then(()=>i,()=>{pictures.delete(k);return el('canvas')}))}return pictures.get(k)};  // one that didn't come leaves a gap, and is asked for again next time
 // The picture from GitHub, or nothing (the card then shows the initials) if GitHub does not answer in time.
 // A late picture is put on the card when it comes. One that failed is asked for again when the window opens again.
 const missing=new Set,face=r=>{const k='@'+r.login;if(!pictures.has(k)){const i=new Image;i.crossOrigin='anonymous';i.src=r.avatar.replace('s=80','s=460');
@@ -701,7 +703,7 @@ function easel(c,tall){let W=tall?2160:2400,H=tall?2700:1260;c.width=W;c.height=
   x.lineWidth=3.1;x.strokeStyle='#5ba368';x.stroke(PALM);x.lineWidth=3;x.strokeStyle='#c4ebca';x.stroke(PROMPT);x.restore();
   x.fillStyle=ink;font(600,foot,DISPLAY);line('Saudi Arabia GitHub Leaderboard',left+tile+foot*.55,fy,foot,1.2)};
  return {x,u,high:H/u,font,line,even,box,who,sign}}
-const typefaces=text=>Promise.all([[700,DISPLAY],[600,DISPLAY],[600,TEXT],[500,TEXT],[400,TEXT]].map(([w,f])=>document.fonts.load(`${w} 40px ${f}`,text+'#1')));
+const typefaces=text=>Promise.all([[700,DISPLAY],[600,DISPLAY],[600,TEXT],[500,TEXT],[400,TEXT]].map(([w,f])=>document.fonts.load(`${w} 40px ${f}`,text+'#1'))).catch(()=>{});
 async function paint(c){if(sharing.other)return paintBoth(c);const {r,k,tall,list}=sharing,person=list==='people',of=`${n(D[list].length)} ${noun(list,2)}`,turn=asked,
   hero=(r.badges||[]).find(b=>b[0]===k),rest=(r.badges||[]).filter(b=>b!==hero),name=label(r).trim(),top=r.rank<=10,best=person&&!top&&topShare(r),b=hero&&D.badges[k];
  const wanted=[hero,...(tall?[]:rest.slice(0,5))].filter(Boolean).map(x=>load(x[0])),[logos,own]=await Promise.all([Promise.all(wanted),face(r),typefaces(name)]);if(turn!==asked)return;
@@ -924,7 +926,7 @@ function elsewhere(need){const all=tabs.filter(v=>v!==view&&match(v,need).length
 function marked(text){const need=wanted(),flat=fold(text),i=need?flat.indexOf(need):-1;return i<0||flat.length!==text.length?[text]:[text.slice(0,i),el('mark','',text.slice(i,i+need.length)),text.slice(i+need.length)]}
 const match=(v,need)=>D[v].filter(r=>hit(r,need));
 // The address of a GitHub page works too.
-const wanted=()=>fold(q.trim()).replace(/^(?:https?:\/\/)?(?:www\.)?github\.com\/([^/?#]*).*$/,'$1').replace(/^@/,'');
+const wanted=()=>fold(q.trim()).replace(/^(?:https?:\/\/)?(?:www\.)?github\.com\/(?:orgs\/)?([^/?#]*).*$/,'$1').replace(/^@/,'');
 const hit=(r,need)=>(r.key||(r.key=fold([r.login,r.name,r.ar].join(' ')))).includes(need);
 const listed=()=>{const need=wanted();return ranking().filter(r=>(!need||hit(r,need))&&(view!=='people'||!by||(orgOf.get(r.login)||{}).login===by))};
 // Draws the list and the controls above it for what is chosen now.
@@ -1054,7 +1056,7 @@ if(D){
  $('reset').onclick=()=>{reset();turn();$('sort').focus({preventScroll:true})};$('wide').onclick=()=>{reset();turn()};
  $('clear').onclick=()=>{start();show(view);turn();$('find').focus()};
  if(location.hash==='#how')location.replace('how.html');  // where the explanation used to be
- draw();document.querySelector('main').className='';route();addEventListener('hashchange',route);
+ draw();document.querySelector('main').className='';route();addEventListener('hashchange',()=>{const had=document.activeElement!==document.body;route();if(had&&document.activeElement===document.body)document.querySelector('tr.is-on .nm')?.focus({preventScroll:true})});  // the link that was followed may be gone
  // The address stays, because it holds the filters.
  const notes=()=>{$('note').firstElementChild.open=true;$('note').scrollIntoView()};if(location.hash==='#note')notes();
  for(const a of document.querySelectorAll('a[href="#note"]'))a.onclick=e=>{e.preventDefault();notes()}}

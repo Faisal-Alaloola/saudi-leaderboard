@@ -486,6 +486,10 @@ button.s-ib{cursor:pointer;border:0;background:none}.s-id:not(.s-go) button.s-ib
 <div class="open" id="lead">
 <div class="say"><h1>Who’s shipping in Saudi Arabia&nbsp;🇸🇦</h1>
 <p class="lede"><!--slot lede-->Organizations, ranked by their people’s GitHub contributions over the last 365 days, public and private.<!--/slot--></p></div>
+<script>
+// Windows has no flags and would show the letters "SA": then the title goes without
+{const x=document.createElement('canvas').getContext('2d'),w=t=>x.measureText(t).width,h=document.querySelector('h1').lastChild;if(Math.abs(w('🇸🇦')-w('🇸')-w('🇦'))<.1)h.data=h.data.replace('\u00a0🇸🇦','')}
+</script>
 <div class="seek"><label class="say-fig" for="find"><!--slot find-->Find your organization<!--/slot--></label>
 <div class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"></path></svg><input id="find" type="search" dir="auto" placeholder="Organization or city" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="tl" id="done" hidden>Done</button></div>
 <p class="small" id="when"><noscript>Charts, badges and search need JavaScript.</noscript></p><script>document.getElementById('when').textContent='Loading the ranking.'</script>
@@ -554,8 +558,6 @@ button.s-ib{cursor:pointer;border:0;background:none}.s-id:not(.s-go) button.s-ib
 </div>
 <script src="data.js"></script>
 <script>
-// Windows has no flags and would show the letters "SA": then the title goes without
-{const x=document.createElement('canvas').getContext('2d'),w=t=>x.measureText(t).width,h=document.querySelector('h1').lastChild;if(Math.abs(w('🇸🇦')-w('🇸')-w('🇦'))<.1)h.data=h.data.replace('\u00a0🇸🇦','')}
 // D is what build.py wrote to data.js: meta, orgs, cities and badges.
 const $=id=>document.getElementById(id),n=x=>Number(x).toLocaleString('en'),STEP=25,MOST=200,D=window.DATA;
 if(!D||!(D.cities||[]).length)$('tab-cities').remove();
@@ -783,7 +785,7 @@ function row(r){const org=view==='orgs',city=view==='cities',at=place.get(r),eac
   av=city?'':picture(org?'av av-o':'av',r),
   nm=el('button','nm',el('bdi','',...marked(label(r))),icon('chev',16,'chev')),
   who=el('div','',nm,...(city?[]:[el('span','us','@',...marked(r.login))])),name=el('th','',el('div','who',av,who));
- nm.type='button';nm.setAttribute('aria-expanded',false);name.scope='row';const part=score(r)/score(ranking()[0]);line.style.setProperty('--s',part>=.01?part:0);  // less would look like a stray dot
+ nm.type='button';nm.setAttribute('aria-expanded',false);name.scope='row';const top=score(ranking()[0]),part=top>0?score(r)/top:0;line.style.setProperty('--s',part>=.01?part:0);  // less would look like a stray dot
  if(!city&&at<=3)who.before(crowned(av,at));
  const o=view==='people'&&orgOf.get(r.login);if(o)who.append(el('span','nt',picture('av av-o',o),el('bdi','',label(o))))
  if(r.removed)who.append(el('span','nt',n(r.removed)+' subtracted as estimated automation'));
@@ -942,7 +944,7 @@ function draw(){const org=view==='orgs',need=wanted(),rows=listed(),team=view!==
   if(k===sort)h.setAttribute('aria-sort','descending');
   else if(k){const b=el('button','sort',t);b.type='button';b.title='Rank by '+SORTS[k][0].toLowerCase();b.onclick=()=>{rankBy(k);$('sort').focus({preventScroll:true})};h.replaceChildren(b)}if(org&&t==='People')h.replaceChildren(whoCounts(t));return h})));
  if(team){from=0;shown=rows.length}  // few enough to show them all
- const now=[view,sort,span,size].join();$('table').classList.toggle('grow',!!grown&&grown!==now);grown=now;  // the bars grow when another ranking is chosen, not while the page loads or someone types
+ const now=[view,sort,span,size].join();$('table').classList.toggle('grow',!!navigator.userActivation?.hasBeenActive&&!need&&grown!==now);grown=now;  // the bars grow when another ranking is chosen, not while the page loads or someone types
  $('table').tBodies[0].replaceChildren(...rows.slice(from,from+shown).map(row));
  $('prev').hidden=!from;$('moves').hidden=$('counted').hidden=view!=='orgs'||!rows.length;
  $('prev').firstChild.textContent=`Load ${n(Math.min(STEP,from))} before`;

@@ -115,7 +115,7 @@ def for_machines(data):
     lines = [f'# {NAME}', '',
              '> Organizations and cities in Saudi Arabia, ranked by the GitHub contributions of their people over the last 365 days, public and private.', '',
              f"Updated {data['meta']['updated'][:10]}. An organization's score is the sum of the people who count for it: public members with no other organization, "
-             'and people whose profile names it with @ in the company field. It needs at least 2 people and is not listed while one of them makes 95% or more of its score. '
+             'and people whose profile names it with @ in the company field, if they are public members or in Saudi Arabia. It needs a Saudi location and at least 2 people, and is not listed while one of them makes 95% or more of its score. '
              'Steady automated activity is subtracted. Contributions measure activity, not quality, and private ones cannot be verified. '
              'This is an independent project, not affiliated with GitHub or any government body.', '',
              '## Pages', '', *(f'- [{title}]({URL}{page}): {what}' for title, page, what in (

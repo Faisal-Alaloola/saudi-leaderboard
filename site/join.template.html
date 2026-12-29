@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#0d0e11">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg?3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?3">
@@ -76,7 +77,7 @@
 <p>Open your organization, then People, and switch yourself from Private to Public. You still count if Company gets changed or misspelled, as long as it’s your only organization.</p><div class="ac"><a class="btn" href="https://github.com/settings/organizations" target="_blank" rel="noopener">Open my organizations<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500H3.500v9h9V10M9.500 3h3.500v3.500M12.800 3.200 7.500 8.500"></path></svg><span class="sr"> (opens GitHub in a new tab)</span></a></div></div></li><li><span class="mk" aria-hidden="true">5</span><div class="st"><div class="hd"><h3>Ask an owner to add its location</h3><span class="tg">Once for everyone</span></div>
 <p>The organization’s own GitHub profile needs a Saudi location too. Only an owner can add it.</p><blockquote class="ms">Can you add “Saudi Arabia” as the location on our GitHub organization? It puts us on the Saudi Arabia GitHub Leaderboard, and only an owner can do it. Open this page, choose Settings next to our organization and fill in Location:
 https://github.com/settings/organizations</blockquote><div class="ac"><button type="button" class="btn" id="message"><span aria-live="polite">Copy message</span></button><a class="btn" href="https://github.com/settings/organizations" target="_blank" rel="noopener">I’m an owner, take me there<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500H3.500v9h9V10M9.500 3h3.500v3.500M12.800 3.200 7.500 8.500"></path></svg><span class="sr"> (opens GitHub in a new tab)</span></a></div></div></li><li><span class="mk" aria-hidden="true">6</span><div class="st"><div class="hd"><h3>Get one more person</h3><span class="tg">2 people minimum</span></div>
-<p>An organization appears once 2 people count for it and one of them isn’t 95% or more of its score. Send a teammate this page.</p><div class="ac"><button type="button" class="btn" id="page"><span aria-live="polite">Copy link to this page</span></button></div></div></li></ol></div></section>
+<p>An organization appears once 2 people count for it and nobody makes 95% or more of its score. Send a teammate this page.</p><div class="ac"><button type="button" class="btn" id="page"><span aria-live="polite">Copy link to this page</span></button></div></div></li></ol></div></section>
 <section class="jb nx"><h2>Then wait for the next update</h2><p>The list is rebuilt from GitHub. It was last updated on {{updated}}.</p>
 <details class="rule"><summary>Still not there?<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg></summary><ul class="hp">
 <li><b>Your number looks too low.</b> Commits count only if their email is on your GitHub account. <a class="lk" href="https://github.com/settings/emails" target="_blank" rel="noopener">Open email settings</a></li>
@@ -87,15 +88,16 @@ https://github.com/settings/organizations</blockquote><div class="ac"><button ty
 <script>
 /*SUN JS*/
 // The check follows the rules of the scan: the patterns come from places.py, and an organization is chosen as counts_for does in scan.py.
-const RULES=Object.fromEntries(Object.entries({{rules}}).map(([k,p])=>[k,new RegExp(k==='alone'?'^(?:'+p+')$':p,k==='claim'?'giu':'iu')]));
+let RULES;const rules=()=>RULES||=Object.fromEntries(Object.entries({{rules}}).map(([k,p])=>[k,new RegExp(k==='alone'?'^(?:'+p+')$':p,k==='claim'?'giu':'iu')]));
 const saudi=t=>{t=(t||'').trim();return RULES.sure.test(t)||RULES.alone.test(t)||RULES.city.test(t)&&!RULES.elsewhere.test(t)};
 const ask=async path=>{const r=await fetch('https://api.github.com/'+path,{headers:{Accept:'application/vnd.github+json'}});if(r.status===404)return null;if(!r.ok)throw r.status;return r.json()};
 const SIGNS={ok:'m3.500 8.500 3 3 6-7',no:'m4 4 8 8m0-8-8 8',as:'M8 7.500v4M8 4.500v.010'};
 function line(kind,...parts){const li=document.createElement('li'),p=document.createElement('p'),name=t=>{const b=document.createElement('bdi');b.textContent=t;return b};li.className=kind;
  li.innerHTML=`<svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${SIGNS[kind]}"/></svg>`;p.append(...parts.map(x=>Array.isArray(x)?name(x[0]):x));li.append(p);return li}
-async function look(login){const u=await ask('users/'+login);if(!u)return [line('no','GitHub has no account called ',['@'+login],'.')];
+async function look(login){try{rules()}catch{return [line('no','This browser is too old for this check. Update it, or use another one.')]}
+ const u=await ask('users/'+login);if(!u)return [line('no','GitHub has no account called ',['@'+login],'.')];
  const at=(u.location||'').trim(),where=saudi(at)?line('ok','The location counts: ',[at],'.'):at?line('no','The location doesn’t say it is in Saudi Arabia: ',[at],'. Add the country, or write your city.'):line('no','The location is empty. Write Saudi Arabia or your city.');
- if(u.type==='Organization')return [where,line('as','This is an organization. It is listed once two of its people count for it.')];
+ if(u.type==='Organization')return [where,line('as','This is an organization. It is listed once 2 people count for it and nobody makes 95% or more of its score.')];
  const company=(u.company||'').trim(),names=[...new Set([...company.matchAll(RULES.claim)].map(m=>m[1].toLowerCase()))],orgs=((await ask(`users/${login}/orgs`))||[]).map(o=>o.login.toLowerCase()),seen={};
  for(const k of names.slice(0,5))seen[k]=await ask('orgs/'+k);
  const real=names.filter(k=>seen[k]),all=new Set([...orgs,...real]),pick=all.size===1?[...all][0]:real.length===1?real[0]:names.length===1?names[0]:null,out=[where];

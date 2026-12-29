@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#0d0e11">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -471,6 +472,8 @@ button.s-ib{cursor:pointer;border:0;background:none}.s-id:not(.s-go) button.s-ib
 #counted,#moves{margin-top:20px}#counted:not([hidden])+#moves{margin-top:10px}#counted .lk{font-weight:500}
 @container lb (min-width:760px){#counted+#moves{margin-top:20px!important}}
 </style>
+</head>
+<body>
 <div class="lb">
 <header class="wrap">
 <div class="top"><p class="site say-fig"><svg class="palm" viewBox="2.4 3.7 28.7 25.5" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20.1 23.06V10.6M20.1 10.6C17.23 6.91 11.9 7.73 10.67 13.47M20.1 10.6C22.97 6.91 28.3 7.73 29.53 13.47M20.1 10.6C19.28 7.32 16.82 5.27 13.95 5.27M20.1 10.6C20.92 7.32 23.38 5.27 26.25 5.27" stroke="#5ba368" stroke-width="3.1"/><path d="M3.9 17.2l4.4 4.5-4.4 4.5M12.8 27.7H27.4" stroke="#c4ebca" stroke-width="3"/></g></svg><span>Saudi Arabia <span>GitHub Leaderboard</span></span></p>
@@ -1062,4 +1065,5 @@ if(D){
  for(const a of document.querySelectorAll('a[href="#note"]'))a.onclick=e=>{e.preventDefault();notes()}}
 else{$('when').textContent='The ranking could not be loaded. Please try again later.';$('when').className='small';for(const e of document.querySelectorAll('main,.promo'))e.hidden=true}
 </script>
+</body>
 </html>

@@ -143,6 +143,14 @@ class Published(unittest.TestCase):
         self.assertEqual([l for l in again if ',R,' in l], [])
         self.assertEqual(len(again), len(first) - 1)
 
+    @unittest.skipUnless(shutil.which('node'), 'needs Node')
+    def test_no_script_has_a_mistake_in_its_syntax(self):
+        code = [s for p in sorted(self.public.rglob('*.html')) for s in re.findall(r'<script>(.*?)</script>', p.read_text(encoding='utf-8'), re.S)]
+        self.assertGreater(len(code), 3)
+        run = 'const vm=require("vm");for(const s of JSON.parse(require("fs").readFileSync(0)))new vm.Script(s)'
+        done = subprocess.run(['node', '-e', run], input=json.dumps(code), stderr=subprocess.PIPE, text=True, timeout=60)
+        self.assertEqual(done.returncode, 0, done.stderr)
+
     def test_public_pages_have_every_file_they_load(self):
         for page in ('index.html', 'join.html', 'how.html'):
             text = (self.public / page).read_text(encoding='utf-8')

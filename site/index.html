@@ -55,7 +55,7 @@ body{margin:0}
 .seg{display:inline-flex;gap:2px}
 .seg button{min-width:44px;min-height:44px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:500;color:var(--soft)}
 .seg button:hover{background:var(--raised);color:var(--strong)}
-.seg button[aria-pressed="true"]{background:var(--strong);color:var(--ground)}
+.seg button[aria-pressed="true"]{background:var(--raised);color:var(--strong);box-shadow:inset 0 0 0 1px var(--edge)}
 .mins{display:flex;align-items:center;gap:8px;min-width:0}
 .lb .pick{appearance:none;flex:0 1 auto;min-width:0;max-width:260px;padding-inline-end:38px!important;text-overflow:ellipsis;background:right 14px center/16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23808894'%3E%3Cpath d='M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z'/%3E%3C/svg%3E")}
 .lb .pick:hover{background-color:var(--raised)}.pick option{background:var(--ground);color:var(--ink)}
@@ -112,6 +112,15 @@ body{margin:0}
 .cr{position:relative;flex:none}.cr>svg{position:absolute;top:-13px;inset-inline-start:-10px;width:26px;transform:rotate(-20deg);pointer-events:none}
 .cr>.av:not(.av-o)+svg{top:-12px;inset-inline-start:-6px}
 .cr-1{--c:#ffc83d;--d:#d9921a}.cr-2{--c:#dfe4ea;--d:#98a3b0}.cr-3{--c:#dd935d;--d:#9f5b2e}
+/* The line under a row is a bar: its length is the row's score next to the first one's */
+.rk{position:relative}.sh{position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--s)*min(100cqw - var(--sides,48px),1240px));border-radius:0 1px 1px 0;background:var(--c,var(--edge));transform-origin:0 0;pointer-events:none}.is-on .sh{visibility:hidden}
+@container lb (max-width:350px){.sh{--sides:32px}}
+@media (prefers-reduced-motion:no-preference){
+.grow .sh{animation:wide .7s cubic-bezier(.23,1,.32,1) backwards}@keyframes wide{from{transform:scaleX(0)}}
+/* A row that someone opens plays its year once: the months rise, and the ranks and days appear from January on */
+.play .rod i{transform-origin:0 100%;animation:rise .5s cubic-bezier(.23,1,.32,1) backwards}@keyframes rise{from{transform:scaleY(0)}}
+.play :is(.rl,.cal){animation:from-jan .8s cubic-bezier(.23,1,.32,1) backwards}@keyframes from-jan{from{clip-path:inset(-24px 100% -24px -24px)}to{clip-path:inset(-24px)}}
+}
 .nt .av{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-inline-end:6px}
 .nt{overflow-wrap:anywhere;display:block;font-size:12px;line-height:1.5;color:var(--soft);margin-top:2px}
 .ch{display:inline-flex;align-items:center;gap:2px;font-size:14px;line-height:20px;color:var(--soft);white-space:nowrap}
@@ -244,19 +253,25 @@ html:has(dialog[open]){overflow:hidden}
 .lb .pages a{white-space:nowrap;display:flex;flex:1;align-items:center;justify-content:center;min-height:44px;padding:0 6px;border-radius:10px}
 .lb .pages a:hover{color:var(--strong);text-decoration:none}
 .lb .pages a[aria-current]{background:var(--ground);color:var(--strong);box-shadow:0 1px 3px #0002}
-.lb .top:has(.pages){flex-wrap:wrap;gap:4px 12px}
+.lb .top:has(.pages){flex-wrap:wrap;gap:12px}
+/* Going to another page: the header stays, and the mark in the menu slides to the new page */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.top{view-transition-name:top}.pages [aria-current]{view-transition-name:here}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.25s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+.lb ::selection{background:var(--peak);color:var(--ground)}
 .pages~.nav{order:2}.lb .top .site{flex:1 1 0}
 
 /* Way into another page */
 .lb .promo{display:none;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px;margin-bottom:40px;border-radius:16px;background:var(--surface);transition:background .15s}
 .lb .promo:hover{background:var(--raised);text-decoration:none}
 .promo h2{font-size:24px;line-height:1.15}.promo p{margin-top:6px!important;font-size:16px;color:var(--soft);max-width:38rem;text-wrap:pretty}
-.promo .go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--strong);color:var(--ground)}
+.promo .go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--raised);color:var(--strong);transition:background .15s,color .15s}.promo:hover .go{background:var(--strong);color:var(--ground)}.promo .go svg{transition:transform .2s cubic-bezier(.23,1,.32,1)}.promo:hover .go svg{transform:translateX(3px)}
 .promo .spark{display:none}
 
 @container lb (min-width:760px){
-.lb .promo{display:grid;grid-template-columns:minmax(0,1fr) 140px auto;gap:28px;padding:28px 32px;margin-bottom:64px}
-.lb .promo h2{font-size:28px}.promo .spark{display:flex;width:auto;height:64px;gap:4px;margin:0}
+.lb .promo{display:grid;grid-template-columns:minmax(0,1fr) 140px auto;gap:28px;padding:16px 24px;margin-bottom:32px}
+.lb .promo h2{font-size:22px}.promo p{margin-top:2px!important;font-size:15px}.promo .spark{display:flex;width:auto;height:44px;gap:3px;margin:0}
+.sh{--sides:96px}
 .pages{order:0;width:auto;margin-inline-start:auto;margin-inline-end:8px}
 .lb .top:has(.pages){gap:12px;flex-wrap:nowrap}
 .lb tr.is-on>:first-child,.lb tr.is-on>.tt{box-shadow:none}
@@ -317,9 +332,10 @@ html:has(dialog[open]){overflow:hidden}
 }
 @container lb (min-width:1000px){
 .site{font-size:16px}.lb h1{font-size:88px;max-width:8em}.say{gap:24px}
-.lb .promo{grid-template-columns:minmax(0,1fr) 220px auto;gap:40px}.lb .promo h2{font-size:32px}
-.open{grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:64px;align-items:end;padding:72px 0 88px}.seek{max-width:none}
+.lb .promo{grid-template-columns:minmax(0,1fr) 160px auto;gap:32px}.promo p{max-width:none}
+.open{grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:64px;align-items:end;padding:48px 0 44px}.seek{max-width:none}
 }
+@media (max-height:900px){@container lb (min-width:1000px){.lb .say h1{font-size:76px}}}  /* on a laptop the ranking starts on the first screen */
 @media (prefers-reduced-motion:reduce){.lb *{transition:none!important}}
 /* A phone on its side: the picture of the share window leaves room for its buttons */
 @media (max-height:500px){.dlg-g{align-items:start}.pv{min-height:0}.pv canvas,.pv .tall{width:auto;max-width:100%;max-height:60vh}}
@@ -331,9 +347,11 @@ html:has(dialog[open]){overflow:hidden}
 #lead{gap:12px;padding:12px 0 8px}#lead h1{font-size:28px}#lead .lede,.loaded #when,.lb .jo-w{display:none}
 #table thead th{height:0;padding:0;border:0;font-size:0;line-height:0}#table thead :is(.sort,.why){display:none}
 .seek{grid-template-columns:minmax(0,1fr) auto;align-items:center}.seek .find,.seek #when{grid-column:1/-1}.lb .seek .jo{grid-area:1/2;margin:0;font-size:14px}.seek .find{min-height:52px}
-.lb .ctl{flex-wrap:nowrap;gap:8px;margin-inline:-24px;padding:10px 24px 6px;overflow-x:auto;scrollbar-width:none}.ctl::-webkit-scrollbar{display:none}
+.lb .ctl{flex-wrap:nowrap;gap:8px;margin-inline:-24px;padding:10px 24px 12px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}.ctl::-webkit-scrollbar{display:none}
 .lb .ctl>*,.lb .ctl>.mins:first-child,.lb .ctl>.mins:first-child .pick{flex:none}.ctl>*{white-space:nowrap}#by .pick{max-width:170px}.lb .ctl .keys{margin-inline-start:4px}
 .rk{width:44px}.tt{width:92px}.lb td,.lb tbody th{padding:12px 0}.lb .row.slim{margin-top:6px}
+.rk .ch-none{display:none}  /* only a change is worth a line here */
+#lead{padding:20px 0 12px}#lead h1{font-size:32px}#lead .say{margin-bottom:14px}
 /* An organization's username shows when its row is open, or when the search matched it */
 .o:not(.is-on) .us:not(:has(mark)){display:none}
 /* The year starts at its newest days: right to left puts the slider there */
@@ -536,6 +554,8 @@ button.s-ib{cursor:pointer;border:0;background:none}.s-id:not(.s-go) button.s-ib
 </div>
 <script src="data.js"></script>
 <script>
+// Windows has no flags and would show the letters "SA": then the title goes without
+{const x=document.createElement('canvas').getContext('2d'),w=t=>x.measureText(t).width,h=document.querySelector('h1').lastChild;if(Math.abs(w('🇸🇦')-w('🇸')-w('🇦'))<.1)h.data=h.data.replace('\u00a0🇸🇦','')}
 // D is what build.py wrote to data.js: meta, orgs, cities and badges.
 const $=id=>document.getElementById(id),n=x=>Number(x).toLocaleString('en'),STEP=25,MOST=200,D=window.DATA;
 if(!D||!(D.cities||[]).length)$('tab-cities').remove();
@@ -757,16 +777,18 @@ function share(r,open,other){const d=$('card'),all=other?[]:r.badges||[];for(con
 // How many of the people linked to an organization are counted for it.
 function tally(r){const s=`${n(people(r))} of ${n(r.linked)} linked people counted`,e=el('span','',el('span','sr',s)),t=el('span','',`${n(people(r))} of ${n(r.linked)}`);t.setAttribute('aria-hidden','true');e.title=s;e.append(t);return e}
 // One row of the table. The details of an open row are added under it by toggle.
-function row(r){const org=view==='orgs',city=view==='cities',at=place.get(r),each=SORTS.each[1],tr=el('tr',(at<=3?'lead3':'')+(org?' o':'')),
+let grown;  // the ranking whose bars have grown
+$('table').addEventListener('click',e=>{const next=e.target.closest('tr')?.nextElementSibling;if(next?.matches('.det'))next.classList.add('play')});
+function row(r){const org=view==='orgs',city=view==='cities',at=place.get(r),each=SORTS.each[1],tr=el('tr',(at<=3?'lead3':'')+(org?' o':'')),line=el('i','sh'+(at<=3?' cr-'+at:'')),
   av=city?'':picture(org?'av av-o':'av',r),
   nm=el('button','nm',el('bdi','',...marked(label(r))),icon('chev',16,'chev')),
   who=el('div','',nm,...(city?[]:[el('span','us','@',...marked(r.login))])),name=el('th','',el('div','who',av,who));
- nm.type='button';nm.setAttribute('aria-expanded',false);name.scope='row';
+ nm.type='button';nm.setAttribute('aria-expanded',false);name.scope='row';const part=score(r)/score(ranking()[0]);line.style.setProperty('--s',part>=.01?part:0);  // less would look like a stray dot
  if(!city&&at<=3)who.before(crowned(av,at));
  const o=view==='people'&&orgOf.get(r.login);if(o)who.append(el('span','nt',picture('av av-o',o),el('bdi','',label(o))))
  if(r.removed)who.append(el('span','nt',n(r.removed)+' subtracted as estimated automation'));
  if(org)who.append(el('span','nt slim',`${people(r)===r.linked?'':n(people(r))+' of '}${n(r.linked)} people \u00b7 ${n(each(r))} each`),few(r,'slim'));else if(city)who.append(el('span','nt slim',`${n(r.size)} people \u00b7 ${n(each(r))} each`));
- tr.append(el('td','rk',el('span',at>999?'fig long':'fig',n(at)),el('span','slim',change(r))),el('td','wide',change(r)),name,...(org?[el('td','wide bc',few(r,''))]:[]),el('td','wide',spark(r.months)));
+ tr.append(el('td','rk',el('span',at>999?'fig long':'fig',n(at)),el('span','slim',change(r)),line),el('td','wide',change(r)),name,...(org?[el('td','wide bc',few(r,''))]:[]),el('td','wide',spark(r.months)));
  if(org||city)tr.append(el('td','wide num',city?n(r.size):tally(r)),el('td','wide num',n(sort==='each'?total(r):each(r))));
  tr.append(el('td','tt num',el('span',score(r)>=1e6?'fig long':'fig',shows(score(r))),el('div','slim',spark(r.months))));
  tr.onclick=e=>{if(!e.target.closest('a')&&!String(getSelection()))toggle(open===r?null:r)};tr.row=r;return tr}
@@ -920,6 +942,7 @@ function draw(){const org=view==='orgs',need=wanted(),rows=listed(),team=view!==
   if(k===sort)h.setAttribute('aria-sort','descending');
   else if(k){const b=el('button','sort',t);b.type='button';b.title='Rank by '+SORTS[k][0].toLowerCase();b.onclick=()=>{rankBy(k);$('sort').focus({preventScroll:true})};h.replaceChildren(b)}if(org&&t==='People')h.replaceChildren(whoCounts(t));return h})));
  if(team){from=0;shown=rows.length}  // few enough to show them all
+ const now=[view,sort,span,size].join();$('table').classList.toggle('grow',!!grown&&grown!==now);grown=now;  // the bars grow when another ranking is chosen, not while the page loads or someone types
  $('table').tBodies[0].replaceChildren(...rows.slice(from,from+shown).map(row));
  $('prev').hidden=!from;$('moves').hidden=$('counted').hidden=view!=='orgs'||!rows.length;
  $('prev').firstChild.textContent=`Load ${n(Math.min(STEP,from))} before`;

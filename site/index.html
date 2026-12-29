@@ -606,7 +606,7 @@ const menu=matchMedia('(pointer:coarse)').matches&&!!navigator.share;
 async function copy(button,text,hash){const s=button.querySelector('span');let ok='Link copied';
  try{await navigator.clipboard.writeText(location.href.split('#')[0]+hash)}catch{ok='Copy the page address'}s.textContent=ok;setTimeout(()=>s.textContent=text,2400)}
 // Raise the number at the end when a badge's file changes, so that browsers load it again.
-const badgeFile=k=>`badges/${k}.svg?4`;
+const badgeFile=k=>`badges/${k}.svg?4`;  // raise the number with any change to a badge picture: browsers keep them for a year
 // A badge logo with how many times it was earned.
 function logo(k,times,cls){const i=el('img'),e=el('span','bdg'+(cls||''),i);i.alt='';i.width=i.height=96;i.loading='lazy';i.src=badgeFile(k);e.dataset.badge=k;e.dataset.times=times;
  if(times>1){const x=el('span','mx','x'+times);x.style.background=D.badges[k].tint;e.append(x)}return e}

@@ -200,6 +200,16 @@ class Published(unittest.TestCase):
             self.assertTrue(50 < len(re.search(r'<meta name="description" content="(.*?)">', text)[1]) < 165, name)
             self.assertNotIn('noindex', text)
 
+    def test_nothing_moves_when_the_fonts_come(self):
+        for name in ('index', 'how', 'join', '404'):
+            text = (self.public / f'{name}.html').read_text(encoding='utf-8')
+            fonts = re.findall(r'<link rel="preload" href="/?(fonts/[\w-]+\.woff2)" as="font" type="font/woff2" crossorigin>', text)
+            self.assertEqual(len(fonts), 3, name)
+            self.assertTrue(all((self.public / f).exists() for f in fonts))
+            self.assertEqual(len(re.findall(r'@font-face{font-family:"(?:Bricolage|Plex) Fallback".*?size-adjust:.*?ascent-override:', text)), 4, name)
+            for stack in re.findall(r'[:\d] ?("(?:Bricolage Grotesque|IBM Plex Sans Arabic)",[^;}]*)', text.split('</style>')[0]):
+                self.assertRegex(stack, r'^"[^"]+","(Bricolage|Plex) Fallback"')  # the look-alike comes right after the font
+
     def test_short_links(self):
         self.assertEqual(build.short_links('<a href="index.html"><a href="index.html#cities"><a href="how.html#note"><a href="https://a.com/x.html">'),
                          '<a href="/"><a href="/#cities"><a href="/how#note"><a href="https://a.com/x.html">')

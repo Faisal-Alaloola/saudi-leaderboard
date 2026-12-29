@@ -2,7 +2,8 @@
 {
   "name": "saudi-leaderboard",
   "compatibility_date": "2026-12-27",
-  "build": { "command": "python3 -B build.py --short-links" },
+  // the tests run first: when one fails, nothing is sent and the site stays as it was
+  "build": { "command": "python3 -B -m unittest discover -q && python3 -B build.py --short-links" },
   "assets": { "directory": "./public", "not_found_handling": "404-page" },
   "routes": [{ "pattern": "gh-leaderboard.com", "custom_domain": true }],
   // only at its own address
